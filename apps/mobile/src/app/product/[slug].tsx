@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   Pressable,
-  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -10,19 +9,38 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ArrowDown2, ArrowLeft } from 'iconsax-react-nativejs';
+import { ArrowLeft, Star1 } from 'iconsax-react-nativejs';
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useProduct } from '../../api/queries';
-import type { ProductDetail, ProductVariant } from '../../api/types';
+import { useProduct, useProducts } from '../../api/queries';
+import type { ProductDetail, ProductQuery, ProductVariant } from '../../api/types';
 import { PillButton, Chip } from '../../components/button';
 import { ImageBackdrop } from '../../components/image-backdrop';
-import { CountUp, FadeUp, Skeleton, useFlyToCart } from '../../components/motion';
+import {
+  Accordion,
+  CountUp,
+  FadeUp,
+  ParallaxLayer,
+  ParallaxScrollView,
+  Skeleton,
+  useFlyToCart,
+} from '../../components/motion';
+import { ProductTile } from '../../components/product-tile';
 import { QuantityStepper } from '../../components/quantity-stepper';
 import { EmptyState } from '../../components/states';
-import { Body, BodyStrong, DisplayLg, Label, Title } from '../../components/text';
+import { Body, BodyStrong, DisplayLg, Label, Meta, Title } from '../../components/text';
 import { useT } from '../../lib/i18n';
 import { discountPercent, formatMoney, multiplyMoney } from '../../lib/money';
+import {
+  clampQuantity,
+  filledStars,
+  formatRating,
+  initialVariant,
+  isInStock,
+  maxQuantity,
+  RATING_SCALE,
+  relatedProducts,
+} from '../../lib/product';
 import { useCart } from '../../store/cart';
 import { lineFromVariant } from '../../store/lines';
 import { colors, fonts, radius, size, spacing } from '../../theme';
@@ -30,6 +48,8 @@ import { colors, fonts, radius, size, spacing } from '../../theme';
 const GALLERY_ASPECT = 0.8;
 const ADDED_MS = 1500;
 const BACK_SIZE = 44;
+const RELATED_SHARE = 0.6;
+const RELATED_FETCH = 8;
 
 function Gallery({ product }: { readonly product: ProductDetail }) {
   const { width } = useWindowDimensions();
@@ -42,7 +62,7 @@ function Gallery({ product }: { readonly product: ProductDetail }) {
   };
 
   return (
-    <View style={{ height }}>
+    <ParallaxLayer height={height}>
       <FlatList
         data={pages}
         keyExtractor={(_, index) => String(index)}
@@ -61,26 +81,57 @@ function Gallery({ product }: { readonly product: ProductDetail }) {
           ))}
         </View>
       ) : null}
-    </View>
+    </ParallaxLayer>
   );
 }
 
 function Section({ title, body }: { readonly title: string; readonly body: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <View style={styles.section}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen((current) => !current)}
-        style={styles.sectionHead}
-      >
-        <BodyStrong>{title}</BodyStrong>
-        <View style={open ? styles.flipped : null}>
-          <ArrowDown2 size={size.iconMd} color={colors.ink} variant="Linear" />
-        </View>
-      </Pressable>
-      {open ? <Body tone="muted">{body}</Body> : null}
+    <Accordion title={<BodyStrong>{title}</BodyStrong>} label={title}>
+      <Body tone="muted">{body}</Body>
+    </Accordion>
+  );
+}
+
+function RatingSummary({ rating }: { readonly rating: number | null }) {
+  const t = useT('product');
+  if (rating === null) return null;
+  const filled = filledStars(rating);
+  const value = formatRating(rating);
+  return (
+    <View style={styles.rating} accessible accessibilityLabel={t('rating', { rating: value })}>
+      <View style={styles.stars}>
+        {Array.from({ length: RATING_SCALE }, (_, index) => (
+          <Star1 key={index} size={size.iconMd} color={colors.ink} variant={index < filled ? 'Bold' : 'Linear'} />
+        ))}
+      </View>
+      <BodyStrong>{t('rating', { rating: value })}</BodyStrong>
+    </View>
+  );
+}
+
+function Related({ product }: { readonly product: ProductDetail }) {
+  const t = useT('product');
+  const { width } = useWindowDimensions();
+  const query = useMemo<ProductQuery>(() => ({ petType: product.petType, size: RELATED_FETCH }), [product.petType]);
+  const { products } = useProducts(query);
+  const items = relatedProducts(products, product);
+  if (items.length === 0) return null;
+  const tileWidth = Math.round(width * RELATED_SHARE);
+  return (
+    <View style={styles.related}>
+      <Title style={styles.relatedTitle}>{t('related')}</Title>
+      <FlatList
+        data={items}
+        keyExtractor={(item) => item.id}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        snapToInterval={tileWidth + spacing[3]}
+        decelerationRate="fast"
+        contentContainerStyle={styles.relatedList}
+        ItemSeparatorComponent={() => <View style={styles.relatedGap} />}
+        renderItem={({ item }) => <ProductTile product={item} width={tileWidth} variant="shelf" />}
+      />
     </View>
   );
 }
@@ -93,7 +144,7 @@ function Detail({ product }: { readonly product: ProductDetail }) {
   const add = useCart((state) => state.add);
   const { fly } = useFlyToCart();
   const anchor = useRef<View>(null);
-  const [variantId, setVariantId] = useState(product.defaultVariantId);
+  const [variantId, setVariantId] = useState(() => initialVariant(product)?.id ?? product.defaultVariantId);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -109,8 +160,15 @@ function Detail({ product }: { readonly product: ProductDetail }) {
   if (variant === undefined) return <EmptyState title={t('notFound')} detail="" />;
 
   const percent = discountPercent(variant.price, variant.compareAtPrice);
+  const available = isInStock(variant);
+
+  const selectVariant = (next: ProductVariant) => {
+    setVariantId(next.id);
+    setQuantity((current) => clampQuantity(current, next));
+  };
 
   const addToCart = () => {
+    if (!available) return;
     add(lineFromVariant(product, variant), quantity);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     fly(anchor, product.backdrop);
@@ -119,12 +177,13 @@ function Detail({ product }: { readonly product: ProductDetail }) {
 
   return (
     <View style={styles.screen}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: size.tabBarHeight + insets.bottom + spacing[8] }}>
+      <ParallaxScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: size.tabBarHeight + insets.bottom + spacing[8] }}>
         <Gallery product={product} />
         <View style={styles.body}>
           <FadeUp>
             <DisplayLg>{product.name}</DisplayLg>
           </FadeUp>
+          <RatingSummary rating={product.rating} />
           <FadeUp index={1} style={styles.priceRow}>
             <Title>{formatMoney(variant.price)}</Title>
             {variant.compareAtPrice !== null ? (
@@ -147,21 +206,25 @@ function Detail({ product }: { readonly product: ProductDetail }) {
                   key={candidate.id}
                   label={candidate.name}
                   selected={candidate.id === variant.id}
-                  onPress={() => setVariantId(candidate.id)}
+                  disabled={!isInStock(candidate)}
+                  accessibilityLabel={isInStock(candidate) ? candidate.name : `${candidate.name}, ${t('outOfStock')}`}
+                  onPress={() => selectVariant(candidate)}
                 />
               ))}
             </View>
+            {available ? null : <Meta tone="danger">{t('outOfStock')}</Meta>}
           </View>
           <View style={styles.block}>
             <Label>{t('quantity')}</Label>
-            <QuantityStepper value={quantity} onChange={setQuantity} />
+            <QuantityStepper value={quantity} onChange={setQuantity} max={maxQuantity(variant)} />
           </View>
           <Section title={t('details')} body={product.description} />
           <Section title={t('ingredients')} body={t('ingredientsBody')} />
           <Section title={t('feeding')} body={t('feedingBody')} />
           <Section title={t('delivery')} body={t('deliveryBody')} />
         </View>
-      </ScrollView>
+        <Related product={product} />
+      </ParallaxScrollView>
 
       <Pressable
         accessibilityRole="button"
@@ -178,7 +241,12 @@ function Detail({ product }: { readonly product: ProductDetail }) {
           <Title>{formatMoney(multiplyMoney(variant.price, quantity))}</Title>
         </View>
         <View ref={anchor} collapsable={false} style={styles.barButton}>
-          <PillButton label={added ? t('added') : t('addToCart')} onPress={addToCart} style={styles.fill} />
+          <PillButton
+            label={available ? (added ? t('added') : t('addToCart')) : t('outOfStock')}
+            disabled={!available}
+            onPress={addToCart}
+            style={styles.fill}
+          />
         </View>
       </View>
     </View>
@@ -221,9 +289,12 @@ const styles = StyleSheet.create({
   discountText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 11 },
   block: { gap: spacing[2] },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
-  section: { borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: spacing[3], gap: spacing[2] },
-  sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: size.touchTarget },
-  flipped: { transform: [{ rotate: '180deg' }] },
+  rating: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  stars: { flexDirection: 'row', gap: spacing[1] },
+  related: { gap: spacing[4], paddingTop: spacing[4] },
+  relatedTitle: { paddingHorizontal: spacing[4] },
+  relatedList: { paddingHorizontal: spacing[4] },
+  relatedGap: { width: spacing[3] },
   dots: { position: 'absolute', bottom: spacing[3], alignSelf: 'center', flexDirection: 'row', gap: spacing[2] },
   dot: { width: 6, height: 6, borderRadius: radius.full, backgroundColor: colors.ink, opacity: 0.3 },
   dotActive: { opacity: 1, width: 10, height: 10 },

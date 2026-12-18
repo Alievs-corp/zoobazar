@@ -139,7 +139,10 @@
     "feedingBody": "Heyvanın çəkisinə uyğun verin. Təmiz su həmişə əlçatan olsun.",
     "deliveryBody": "Saat 15:00-dək verilən sifarişlər Bakıda eyni gün çatdırılır.",
     "wishlist": "Sevimlilərə əlavə et",
-    "notFound": "Bu məhsul mövcud deyil."
+    "notFound": "Bu məhsul mövcud deyil.",
+    "outOfStock": "Stokda yoxdur",
+    "rating": "5 üzərindən {rating}",
+    "related": "Bunlar da xoşunuza gələ bilər"
   },
   "cart": {
     "title": "Səbətiniz",

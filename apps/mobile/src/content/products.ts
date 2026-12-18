@@ -20,8 +20,15 @@ interface Seed {
   readonly petType: PetType;
   readonly backdrop: BackdropKey;
   readonly description: string;
-  readonly variants: readonly { readonly name: string; readonly price: string; readonly compareAt: string | null }[];
+  readonly variants: readonly {
+    readonly name: string;
+    readonly price: string;
+    readonly compareAt: string | null;
+    readonly stock?: number;
+  }[];
 }
+
+const DEFAULT_MOCK_STOCK = 25;
 
 const SEEDS: readonly Seed[] = [
   {
@@ -32,7 +39,7 @@ const SEEDS: readonly Seed[] = [
     description: 'Freeze dried salmon chunks for cats. One ingredient, plenty of flavour.',
     variants: [
       { name: '100 g', price: '6.90', compareAt: '8.50' },
-      { name: '400 g', price: '21.50', compareAt: '26.00' },
+      { name: '400 g', price: '21.50', compareAt: '26.00', stock: 0 },
     ],
   },
   {
@@ -117,7 +124,7 @@ function buildVariants(seedIndex: number, seed: Seed): readonly ProductVariant[]
     name: variant.name,
     price: variant.price,
     compareAtPrice: variant.compareAt,
-    stock: 25,
+    stock: variant.stock ?? DEFAULT_MOCK_STOCK,
   }));
 }
 
