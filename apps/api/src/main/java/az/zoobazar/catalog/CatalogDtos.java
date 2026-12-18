@@ -1,0 +1,139 @@
+package az.zoobazar.catalog;
+
+import az.zoobazar.common.Money;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+public final class CatalogDtos {
+
+    private CatalogDtos() {
+    }
+
+    public record CategoryResponse(
+            UUID id,
+            UUID parentId,
+            String name,
+            String slug,
+            String imageUrl,
+            PetType petType,
+            int sortOrder,
+            boolean active,
+            List<CategoryResponse> children) {
+
+        public static CategoryResponse flat(Category c) {
+            return new CategoryResponse(
+                    c.getId(),
+                    c.getParent() == null ? null : c.getParent().getId(),
+                    c.getName(),
+                    c.getSlug(),
+                    c.getImageUrl(),
+                    c.getPetType(),
+                    c.getSortOrder(),
+                    c.isActive(),
+                    List.of());
+        }
+    }
+
+    public record NamedRef(UUID id, String name, String slug) {
+    }
+
+    public record ProductSummary(
+            UUID id,
+            String slug,
+            String name,
+            NamedRef brand,
+            NamedRef category,
+            PetType petType,
+            String imageUrl,
+            BigDecimal minPrice,
+            double rating,
+            int ratingCount,
+            ProductStatus status) {
+
+        public static ProductSummary from(Product p) {
+            return new ProductSummary(
+                    p.getId(),
+                    p.getSlug(),
+                    p.getName(),
+                    p.getBrand() == null
+                            ? null
+                            : new NamedRef(p.getBrand().getId(), p.getBrand().getName(), p.getBrand().getSlug()),
+                    new NamedRef(p.getCategory().getId(), p.getCategory().getName(), p.getCategory().getSlug()),
+                    p.getPetType(),
+                    p.getImages().isEmpty() ? null : p.getImages().get(0),
+                    Money.of(p.getMinPrice()),
+                    p.getRating().doubleValue(),
+                    p.getRatingCount(),
+                    p.getStatus());
+        }
+    }
+
+    public record VariantResponse(
+            UUID id,
+            String sku,
+            String name,
+            BigDecimal price,
+            BigDecimal compareAtPrice,
+            int stock,
+            BigDecimal weight,
+            String barcode,
+            boolean active) {
+
+        public static VariantResponse from(ProductVariant v) {
+            return new VariantResponse(
+                    v.getId(),
+                    v.getSku(),
+                    v.getName(),
+                    Money.of(v.getPrice()),
+                    v.getCompareAtPrice() == null ? null : Money.of(v.getCompareAtPrice()),
+                    v.getStock(),
+                    v.getWeight(),
+                    v.getBarcode(),
+                    v.isActive());
+        }
+    }
+
+    public record ProductDetail(
+            UUID id,
+            String slug,
+            String name,
+            String description,
+            ProductStatus status,
+            PetType petType,
+            List<String> images,
+            Map<String, String> attributes,
+            NamedRef brand,
+            NamedRef category,
+            NamedRef vendor,
+            double rating,
+            int ratingCount,
+            BigDecimal minPrice,
+            List<VariantResponse> variants) {
+
+        public static ProductDetail from(Product p, boolean onlyActiveVariants) {
+            return new ProductDetail(
+                    p.getId(),
+                    p.getSlug(),
+                    p.getName(),
+                    p.getDescription(),
+                    p.getStatus(),
+                    p.getPetType(),
+                    List.copyOf(p.getImages()),
+                    Map.copyOf(p.getAttributes()),
+                    p.getBrand() == null
+                            ? null
+                            : new NamedRef(p.getBrand().getId(), p.getBrand().getName(), p.getBrand().getSlug()),
+                    new NamedRef(p.getCategory().getId(), p.getCategory().getName(), p.getCategory().getSlug()),
+                    new NamedRef(p.getVendor().getId(), p.getVendor().getName(), p.getVendor().getSlug()),
+                    p.getRating().doubleValue(),
+                    p.getRatingCount(),
+                    Money.of(p.getMinPrice()),
+                    p.getVariants().stream()
+                            .filter(v -> !onlyActiveVariants || v.isActive())
+                            .map(VariantResponse::from)
+                            .toList());
+        }
+    }
+}

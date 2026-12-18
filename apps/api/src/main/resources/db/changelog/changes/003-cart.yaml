@@ -1,0 +1,284 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-delivery_zones
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: delivery_zones
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_delivery_zones
+              - column:
+                  name: name
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fee
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: free_threshold
+                  type: decimal(12,2)
+              - column:
+                  name: eta_days
+                  type: int
+                  defaultValueNumeric: 2
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 003-coupons
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: coupons
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_coupons
+              - column:
+                  name: code
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: value
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: min_order
+                  type: decimal(12,2)
+              - column:
+                  name: usage_limit
+                  type: int
+              - column:
+                  name: used_count
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: valid_from
+                  type: timestamp with time zone
+              - column:
+                  name: valid_to
+                  type: timestamp with time zone
+              - column:
+                  name: vendor_id
+                  type: uuid
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: coupons
+            columnNames: code
+            constraintName: uq_coupons_code
+        - addForeignKeyConstraint:
+            baseTableName: coupons
+            baseColumnNames: vendor_id
+            constraintName: fk_coupons_vendor_id
+            referencedTableName: vendors
+            referencedColumnNames: id
+            onDelete: SET NULL
+  - changeSet:
+      id: 003-carts
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: carts
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_carts
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: coupon_code
+                  type: varchar(40)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: carts
+            columnNames: user_id
+            constraintName: uq_carts_user_id
+        - addForeignKeyConstraint:
+            baseTableName: carts
+            baseColumnNames: user_id
+            constraintName: fk_carts_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+  - changeSet:
+      id: 003-cart_items
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: cart_items
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_cart_items
+              - column:
+                  name: cart_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: variant_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_price
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: cart_items
+            columnNames: cart_id, variant_id
+            constraintName: uq_cart_items_cart_variant
+        - addForeignKeyConstraint:
+            baseTableName: cart_items
+            baseColumnNames: cart_id
+            constraintName: fk_cart_items_cart_id
+            referencedTableName: carts
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: cart_items
+            baseColumnNames: variant_id
+            constraintName: fk_cart_items_variant_id
+            referencedTableName: product_variants
+            referencedColumnNames: id
+            onDelete: CASCADE
+  - changeSet:
+      id: 003-wishlists
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: wishlists
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_wishlists
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: wishlists
+            columnNames: user_id, product_id
+            constraintName: uq_wishlists_user_product
+        - addForeignKeyConstraint:
+            baseTableName: wishlists
+            baseColumnNames: user_id
+            constraintName: fk_wishlists_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: wishlists
+            baseColumnNames: product_id
+            constraintName: fk_wishlists_product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            onDelete: CASCADE

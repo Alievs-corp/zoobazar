@@ -1,0 +1,465 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-orders
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: orders
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_orders
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: number
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(24)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payment_status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payment_method
+                  type: varchar(24)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: address_snapshot
+                  type: varchar(1000)
+              - column:
+                  name: subtotal
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: discount
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: delivery_fee
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: coupon_code
+                  type: varchar(40)
+              - column:
+                  name: expires_at
+                  type: timestamp with time zone
+              - column:
+                  name: idempotency_key
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: orders
+            columnNames: number
+            constraintName: uq_orders_number
+        - addUniqueConstraint:
+            tableName: orders
+            columnNames: user_id, idempotency_key
+            constraintName: uq_orders_user_idempotency
+        - addForeignKeyConstraint:
+            baseTableName: orders
+            baseColumnNames: user_id
+            constraintName: fk_orders_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_orders_user
+            tableName: orders
+            unique: false
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            indexName: idx_orders_status_expires
+            tableName: orders
+            unique: false
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: expires_at
+  - changeSet:
+      id: 004-sub_orders
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: sub_orders
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_sub_orders
+              - column:
+                  name: order_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: vendor_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subtotal
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: commission
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payout_amount
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: sub_orders
+            baseColumnNames: order_id
+            constraintName: fk_sub_orders_order_id
+            referencedTableName: orders
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: sub_orders
+            baseColumnNames: vendor_id
+            constraintName: fk_sub_orders_vendor_id
+            referencedTableName: vendors
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_sub_orders_order
+            tableName: sub_orders
+            unique: false
+            columns:
+              - column:
+                  name: order_id
+        - createIndex:
+            indexName: idx_sub_orders_vendor
+            tableName: sub_orders
+            unique: false
+            columns:
+              - column:
+                  name: vendor_id
+  - changeSet:
+      id: 004-order_items
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: order_items
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_order_items
+              - column:
+                  name: sub_order_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: variant_id
+                  type: uuid
+              - column:
+                  name: product_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: variant_name
+                  type: varchar(160)
+              - column:
+                  name: sku
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_price
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: line_total
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: order_items
+            baseColumnNames: sub_order_id
+            constraintName: fk_order_items_sub_order_id
+            referencedTableName: sub_orders
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: order_items
+            baseColumnNames: variant_id
+            constraintName: fk_order_items_variant_id
+            referencedTableName: product_variants
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            indexName: idx_order_items_sub_order
+            tableName: order_items
+            unique: false
+            columns:
+              - column:
+                  name: sub_order_id
+  - changeSet:
+      id: 004-payments
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: payments
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_payments
+              - column:
+                  name: order_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: method
+                  type: varchar(24)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_reference
+                  type: varchar(120)
+              - column:
+                  name: amount
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: currency
+                  type: varchar(3)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: idempotency_key
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: checkout_url
+                  type: varchar(1000)
+              - column:
+                  name: raw_payload_ref
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: payments
+            columnNames: idempotency_key
+            constraintName: uq_payments_idempotency_key
+        - addForeignKeyConstraint:
+            baseTableName: payments
+            baseColumnNames: order_id
+            constraintName: fk_payments_order_id
+            referencedTableName: orders
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_payments_order
+            tableName: payments
+            unique: false
+            columns:
+              - column:
+                  name: order_id
+        - createIndex:
+            indexName: uq_payments_provider_reference
+            tableName: payments
+            unique: true
+            columns:
+              - column:
+                  name: provider
+              - column:
+                  name: provider_reference
+  - changeSet:
+      id: 004-refunds
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: refunds
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_refunds
+              - column:
+                  name: payment_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider_reference
+                  type: varchar(120)
+              - column:
+                  name: reason
+                  type: varchar(500)
+              - column:
+                  name: idempotency_key
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: refunds
+            columnNames: idempotency_key
+            constraintName: uq_refunds_idempotency_key
+        - addForeignKeyConstraint:
+            baseTableName: refunds
+            baseColumnNames: payment_id
+            constraintName: fk_refunds_payment_id
+            referencedTableName: payments
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - addForeignKeyConstraint:
+            baseTableName: refunds
+            baseColumnNames: order_id
+            constraintName: fk_refunds_order_id
+            referencedTableName: orders
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_refunds_payment
+            tableName: refunds
+            unique: false
+            columns:
+              - column:
+                  name: payment_id
+        - createIndex:
+            indexName: idx_refunds_order
+            tableName: refunds
+            unique: false
+            columns:
+              - column:
+                  name: order_id
