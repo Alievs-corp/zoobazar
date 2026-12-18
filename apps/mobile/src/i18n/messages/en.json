@@ -121,7 +121,19 @@
       "price_desc": "Price: high to low"
     },
     "quickAdd": "Add {name} to cart",
-    "from": "From {price}"
+    "from": "From {price}",
+    "filters": "Filters",
+    "filtersCount": "Filters ({count})",
+    "brand": "Brand",
+    "price": "Price",
+    "priceUnder": "Under {max}",
+    "priceBetween": "{min} to {max}",
+    "priceOver": "Over {min}",
+    "inStock": "In stock only",
+    "clearFilters": "Clear filters",
+    "showResults": "Show results",
+    "emptyFiltered": "Nothing matches these filters",
+    "emptyFilteredDetail": "Try removing a filter."
   },
   "product": {
     "addToCart": "Add to Cart",

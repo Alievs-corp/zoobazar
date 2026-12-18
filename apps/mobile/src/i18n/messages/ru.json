@@ -121,7 +121,19 @@
       "price_desc": "Цена: по убыванию"
     },
     "quickAdd": "Добавить {name} в корзину",
-    "from": "от {price}"
+    "from": "от {price}",
+    "filters": "Фильтры",
+    "filtersCount": "Фильтры ({count})",
+    "brand": "Бренд",
+    "price": "Цена",
+    "priceUnder": "До {max}",
+    "priceBetween": "От {min} до {max}",
+    "priceOver": "Больше {min}",
+    "inStock": "Только в наличии",
+    "clearFilters": "Сбросить фильтры",
+    "showResults": "Показать результаты",
+    "emptyFiltered": "Ничего не найдено по этим фильтрам",
+    "emptyFilteredDetail": "Попробуйте убрать один из фильтров."
   },
   "product": {
     "addToCart": "В корзину",

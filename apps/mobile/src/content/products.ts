@@ -1,4 +1,5 @@
 import type {
+  BrandRef,
   Category,
   Page,
   PetType,
@@ -8,6 +9,7 @@ import type {
   ProductVariant,
 } from '../api/types';
 import type { BackdropKey } from '../theme/backdrops';
+import { matchesQuery } from '../lib/catalog-filters';
 import { compareMoney } from '../lib/money';
 
 function uuid(group: string, index: number): string {
@@ -29,6 +31,12 @@ interface Seed {
 }
 
 const DEFAULT_MOCK_STOCK = 25;
+
+const MOCK_BRANDS: readonly BrandRef[] = [
+  { id: uuid('d', 1), name: 'Happy Paws', slug: 'happy-paws' },
+  { id: uuid('d', 2), name: 'Wild Bite', slug: 'wild-bite' },
+  { id: uuid('d', 3), name: 'Zoo Kitchen', slug: 'zoo-kitchen' },
+];
 
 const SEEDS: readonly Seed[] = [
   {
@@ -144,6 +152,7 @@ export const MOCK_PRODUCTS: readonly ProductDetail[] = SEEDS.map((seed, index) =
     price: first.price,
     compareAtPrice: first.compareAtPrice,
     rating: 4.6,
+    brand: MOCK_BRANDS[index % MOCK_BRANDS.length] ?? null,
     description: seed.description,
     images: [],
     variants,
@@ -164,6 +173,7 @@ export function toSummary(detail: ProductDetail): ProductSummary {
     price: detail.price,
     compareAtPrice: detail.compareAtPrice,
     rating: detail.rating,
+    brand: detail.brand ?? null,
   };
 }
 
@@ -173,13 +183,13 @@ export function findMockProduct(slug: string): ProductDetail | null {
   return MOCK_PRODUCTS.find((product) => product.slug === slug) ?? null;
 }
 
+function mockInStock(product: ProductSummary): boolean {
+  const detail = MOCK_PRODUCTS.find((candidate) => candidate.id === product.id);
+  return detail?.variants.some((variant) => variant.stock > 0) ?? false;
+}
+
 export function filterMockProducts(query: ProductQuery): Page<ProductSummary> {
-  const needle = query.q?.trim().toLowerCase() ?? '';
-  let result = MOCK_SUMMARIES.filter(
-    (product) =>
-      (query.petType === undefined || product.petType === query.petType) &&
-      (needle === '' || product.name.toLowerCase().includes(needle)),
-  );
+  let result = MOCK_SUMMARIES.filter((product) => matchesQuery(product, query, mockInStock));
   if (query.sort === 'price_asc') result = [...result].sort((a, b) => compareMoney(a.price, b.price));
   if (query.sort === 'price_desc') result = [...result].sort((a, b) => compareMoney(b.price, a.price));
   return { content: result, page: 0, size: result.length, totalElements: result.length, totalPages: 1 };

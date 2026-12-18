@@ -29,6 +29,12 @@ export interface Category {
   readonly sortOrder: number;
 }
 
+export interface BrandRef {
+  readonly id: Uuid;
+  readonly name: string;
+  readonly slug: string;
+}
+
 export interface ProductSummary {
   readonly id: Uuid;
   readonly slug: string;
@@ -42,6 +48,7 @@ export interface ProductSummary {
   readonly price: Money;
   readonly compareAtPrice: Money | null;
   readonly rating: number | null;
+  readonly brand?: BrandRef | null;
 }
 
 export interface ProductVariant {
@@ -66,6 +73,10 @@ export interface ProductQuery {
   readonly category?: string;
   readonly petType?: PetType;
   readonly sort?: ProductSort;
+  readonly brand?: string;
+  readonly minPrice?: Money;
+  readonly maxPrice?: Money;
+  readonly inStock?: boolean;
   readonly size?: number;
 }
 

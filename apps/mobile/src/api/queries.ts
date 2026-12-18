@@ -4,6 +4,7 @@ import { buildHomeFallback } from '../content/home-fallback';
 import { MOCK_ORDERS, MOCK_REORDER, MOCK_TRENDING, findMockOrder } from '../content/orders';
 import { filterMockProducts, findMockProduct, mockCategories } from '../content/products';
 import { useT } from '../lib/i18n';
+import { productSearchParams } from '../lib/catalog-filters';
 import { useLocale } from '../lib/locale';
 import { apiRequest } from './client';
 import type {
@@ -64,16 +65,7 @@ export function useProducts(query: ProductQuery, enabled: boolean = true) {
     enabled,
     initialPageParam: 0,
     queryFn: ({ pageParam }) =>
-      apiRequest<Page<ProductSummary>>('/products', {
-        query: {
-          q: query.q,
-          category: query.category,
-          petType: query.petType,
-          sort: query.sort,
-          size: query.size ?? 20,
-          page: pageParam,
-        },
-      }),
+      apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(query, pageParam) }),
     getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
   });
 
@@ -87,6 +79,7 @@ export function useProducts(query: ProductQuery, enabled: boolean = true) {
     products,
     isLoading: enabled && result.isPending,
     isFallback: result.data === undefined && result.isError,
+    isError: result.isError,
     hasNextPage: result.hasNextPage,
     isFetchingNextPage: result.isFetchingNextPage,
     fetchNextPage: () => void result.fetchNextPage(),
