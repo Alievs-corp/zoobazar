@@ -10,3 +10,5 @@ export { FlyToCartProvider, useFlyToCart, BounceOnChange } from './fly-to-cart';
 export { Celebration } from './celebration';
 export { Accordion } from './accordion';
 export { ParallaxScrollView, ParallaxLayer } from './parallax';
+export { RollNumber } from './roll-number';
+export { CollapseItem } from './collapse-item';

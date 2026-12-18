@@ -169,7 +169,8 @@
     "checkout": "Checkout",
     "remove": "Remove {name}",
     "freeDeliveryMore": "Add {amount} more for free delivery",
-    "freeDeliveryReached": "You get free delivery"
+    "freeDeliveryReached": "You get free delivery",
+    "deliveryEstimate": "Same day delivery in Baku for orders before 15:00."
   },
   "checkout": {
     "title": "Checkout",

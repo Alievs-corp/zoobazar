@@ -169,7 +169,8 @@
     "checkout": "Sifarişi rəsmiləşdir",
     "remove": "{name} sil",
     "freeDeliveryMore": "Pulsuz çatdırılma üçün daha {amount} əlavə edin",
-    "freeDeliveryReached": "Çatdırılma pulsuzdur"
+    "freeDeliveryReached": "Çatdırılma pulsuzdur",
+    "deliveryEstimate": "Saat 15:00-dək verilən sifarişlər Bakıda eyni gün çatdırılır."
   },
   "checkout": {
     "title": "Sifariş",
