@@ -1,0 +1,42 @@
+{
+  "title": "Заказы",
+  "subtitle": "Отслеживайте и выполняйте заказы покупателей",
+  "searchPlaceholder": "Поиск по номеру или покупателю",
+  "allStatuses": "Все статусы",
+  "columns": {
+    "number": "Заказ",
+    "customer": "Покупатель",
+    "status": "Статус",
+    "payment": "Оплата",
+    "items": "Позиций",
+    "total": "Сумма",
+    "createdAt": "Оформлен"
+  },
+  "emptyTitle": "Заказы не найдены",
+  "emptyDescription": "Заказы появятся здесь, когда покупатели оформят покупки.",
+  "statusUpdated": "Статус заказа обновлен",
+  "statusUpdateFailed": "Не удалось обновить статус",
+  "detail": {
+    "title": "Заказ",
+    "items": "Товары",
+    "product": "Товар",
+    "vendor": "Продавец",
+    "unitPrice": "Цена за единицу",
+    "quantity": "Кол-во",
+    "lineTotal": "Сумма",
+    "subtotal": "Подытог",
+    "discount": "Скидка",
+    "deliveryFee": "Доставка",
+    "total": "Итого",
+    "customer": "Покупатель и доставка",
+    "status": "Статус",
+    "changeStatus": "Изменить статус",
+    "apply": "Применить",
+    "finalStatus": "Заказ находится в конечном статусе.",
+    "timeline": "История",
+    "confirmTitle": "Изменить статус заказа",
+    "confirmDescription": "Заказ будет переведен в статус: {{status}}.",
+    "back": "К заказам",
+    "loadFailed": "Не удалось загрузить заказ"
+  }
+}
