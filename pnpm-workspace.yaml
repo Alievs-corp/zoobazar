@@ -1,0 +1,9 @@
+packages:
+  - 'apps/mobile'
+  - 'apps/admin'
+  - 'packages/*'
+allowBuilds:
+  esbuild: true
+  '@swc/core': false
+  unrs-resolver: false
+  '@parcel/watcher': false

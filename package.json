@@ -1,0 +1,22 @@
+{
+  "name": "zoobazar",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.11.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:mobile": "pnpm --filter @zoobazar/mobile start",
+    "dev:admin": "pnpm --filter @zoobazar/admin dev",
+    "dev:api": "cd apps/api && ./gradlew bootRun",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "test:api": "cd apps/api && ./gradlew test",
+    "check:no-comments": "node scripts/check-no-comments.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

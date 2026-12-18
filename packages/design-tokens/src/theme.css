@@ -1,0 +1,47 @@
+@theme {
+  --color-ink: #1e1e1e;
+  --color-charcoal: #373737;
+  --color-graphite: #4a4a4a;
+  --color-stone: #717171;
+  --color-mist: #d1cccb;
+
+  --color-cream: #fdf0de;
+  --color-cream-deep: #f6e3c8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f7f5;
+  --color-border: #e8e3dc;
+  --color-border-strong: #cfc8be;
+
+  --color-orange-400: #ff6a2b;
+  --color-orange-500: #ff4d06;
+  --color-orange-600: #ec3602;
+  --color-orange-700: #c42c00;
+
+  --color-pink-400: #ff7fae;
+  --color-pink-500: #f9568f;
+  --color-pink-600: #cc4688;
+  --color-pink-soft: #fba9c8;
+
+  --color-sky-300: #7ddefb;
+  --color-sky-500: #1e9be8;
+  --color-sky-600: #1480c4;
+
+  --color-purple-500: #7e59ab;
+  --color-purple-600: #664690;
+
+  --color-yellow-400: #ffd23f;
+
+  --color-success: #1f9d55;
+  --color-warning: #f5a623;
+  --color-danger: #d93025;
+  --color-info: #1e9be8;
+
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
