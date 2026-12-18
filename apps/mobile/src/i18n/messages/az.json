@@ -294,5 +294,49 @@
     "title": "Səhifə tapılmadı",
     "detail": "Bu səhifə mövcud deyil.",
     "home": "Ana səhifəyə qayıt"
+  },
+  "gallery": {
+    "title": "Komponent qalereyası",
+    "replay": "Animasiyanı təkrarla",
+    "groups": {
+      "foundations": "Əsaslar",
+      "components": "Komponentlər",
+      "motion": "Hərəkət"
+    },
+    "sections": {
+      "colours": "Rəng",
+      "typography": "Tipoqrafiya",
+      "primaryButton": "Əsas düymə",
+      "orangeButton": "Narıncı düymə",
+      "pillChip": "Həb çip",
+      "productTile": "Məhsul kartı",
+      "card": "Kart",
+      "badge": "Nişan",
+      "input": "Giriş sahəsi",
+      "sheet": "Panel",
+      "stepper": "Say seçici",
+      "fadeUp": "Yuxarı görünmə",
+      "pressFeedback": "Toxunma reaksiyası",
+      "marquee": "Sürüşən zolaq",
+      "tabSwitch": "Tab keçidi",
+      "wobble": "Stiker yırğalanması",
+      "skeleton": "Skeletdən məzmuna",
+      "countUp": "Sayğac",
+      "celebration": "Sifariş təsdiqləndi"
+    },
+    "typeSample": "Nahar hazırdır",
+    "scriptSample": "ləzzətli!",
+    "shopNow": "Alış-veriş et",
+    "cardTitle": "Bakıda eyni gün",
+    "cardBody": "Saat 15:00-dək sifariş edin, bu gün çatdırılsın.",
+    "addOne": "Bir əlavə et",
+    "pressMe": "Basıb saxlayın",
+    "inputLabel": "Telefon nömrəsi",
+    "inputPlaceholder": "+994 50 000 00 00",
+    "inputInvalid": "+994 50",
+    "inputError": "Düzgün telefon nömrəsi daxil edin.",
+    "openSheet": "Paneli aç",
+    "sheetTitle": "Menyu paneli",
+    "sheetBody": "Bağlamaq üçün aşağı sürüşdürün və ya kənara toxunun."
   }
 }

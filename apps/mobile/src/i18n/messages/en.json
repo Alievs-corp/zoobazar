@@ -294,5 +294,49 @@
     "title": "Page not found",
     "detail": "This page does not exist.",
     "home": "Go home"
+  },
+  "gallery": {
+    "title": "Component gallery",
+    "replay": "Replay motion",
+    "groups": {
+      "foundations": "Foundations",
+      "components": "Components",
+      "motion": "Motion"
+    },
+    "sections": {
+      "colours": "Colour",
+      "typography": "Typography",
+      "primaryButton": "Primary button",
+      "orangeButton": "Orange button",
+      "pillChip": "Pill chip",
+      "productTile": "Product tile",
+      "card": "Card",
+      "badge": "Badge",
+      "input": "Input",
+      "sheet": "Sheet",
+      "stepper": "Quantity stepper",
+      "fadeUp": "Fade up",
+      "pressFeedback": "Press feedback",
+      "marquee": "Marquee strip",
+      "tabSwitch": "Tab switch",
+      "wobble": "Sticker wobble",
+      "skeleton": "Skeleton to content",
+      "countUp": "Count-up",
+      "celebration": "Order confirmed"
+    },
+    "typeSample": "Dinner is served",
+    "scriptSample": "yum!",
+    "shopNow": "Shop Now",
+    "cardTitle": "Same day in Baku",
+    "cardBody": "Order before 15:00 and it arrives today.",
+    "addOne": "Add one",
+    "pressMe": "Press and hold",
+    "inputLabel": "Phone number",
+    "inputPlaceholder": "+994 50 000 00 00",
+    "inputInvalid": "+994 50",
+    "inputError": "Enter a valid phone number.",
+    "openSheet": "Open sheet",
+    "sheetTitle": "Menu sheet",
+    "sheetBody": "Drag down or tap outside to close."
   }
 }
