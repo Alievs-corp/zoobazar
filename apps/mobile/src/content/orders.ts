@@ -1,4 +1,4 @@
-import type { OrderDetail, OrderItem, OrderStatus, ReorderProduct } from '../api/types';
+import type { OrderDetail, OrderItem, OrderStatus, PaymentMethod, ReorderProduct } from '../api/types';
 import { multiplyMoney, sumMoney } from '../lib/money';
 import { MOCK_PRODUCTS } from './products';
 
@@ -33,6 +33,7 @@ function buildOrder(
   status: OrderStatus,
   createdAt: string,
   productIndexes: readonly number[],
+  paymentMethod: PaymentMethod = 'CARD',
 ): OrderDetail {
   const items = itemsFor(index, productIndexes);
   const subtotal = sumMoney(items.map((item) => multiplyMoney(item.unitPrice, item.quantity)));
@@ -40,6 +41,7 @@ function buildOrder(
     id: orderId(index),
     number: `ZB-${1000 + index}`,
     status,
+    paymentMethod,
     total: subtotal,
     subtotal,
     discount: '0.00',
@@ -51,6 +53,8 @@ function buildOrder(
 }
 
 export const MOCK_ORDERS: readonly OrderDetail[] = [
+  buildOrder(5, 'PENDING_PAYMENT', '2026-12-18T08:15:00Z', [1]),
+  buildOrder(4, 'PROCESSING', '2026-12-17T16:40:00Z', [6, 7], 'CASH_ON_DELIVERY'),
   buildOrder(3, 'SHIPPED', '2026-12-16T10:30:00Z', [0, 3]),
   buildOrder(2, 'DELIVERED', '2026-12-04T14:10:00Z', [2, 4, 1]),
   buildOrder(1, 'COMPLETED', '2026-11-20T09:05:00Z', [5]),
@@ -77,7 +81,5 @@ export const MOCK_REORDER: readonly ReorderProduct[] = MOCK_PRODUCTS.slice(0, 5)
   },
   lastOrderedAt: `2026-11-${String(20 - index).padStart(2, '0')}T09:00:00Z`,
 }));
-
-export const ORDER_FLOW: readonly OrderStatus[] = ['PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED'];
 
 export const MOCK_TRENDING: readonly string[] = ['salmon', 'beef', 'treats', 'tuna', 'hay'];

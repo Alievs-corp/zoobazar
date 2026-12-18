@@ -163,6 +163,8 @@ export type OrderStatus =
   | 'COMPLETED'
   | 'CANCELLED';
 
+export type PaymentMethod = 'CARD' | 'CASH_ON_DELIVERY';
+
 export interface OrderItem {
   readonly id: Uuid;
   readonly productId: Uuid;
@@ -186,6 +188,7 @@ export interface OrderSummary {
 }
 
 export interface OrderDetail extends OrderSummary {
+  readonly paymentMethod: PaymentMethod;
   readonly subtotal: Money;
   readonly discount: Money;
   readonly deliveryFee: Money;

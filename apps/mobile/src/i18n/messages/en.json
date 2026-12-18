@@ -187,6 +187,15 @@
     "timeline": "Progress",
     "confirmed": "Order confirmed",
     "confirmedDetail": "Thank you. We are getting it ready.",
+    "cancel": "Cancel order",
+    "cancelConfirm": "Cancel this order?",
+    "cancelYes": "Yes, cancel",
+    "cancelKeep": "Keep order",
+    "cancelFailed": "We could not cancel this order. Try again or contact support.",
+    "paymentMethod": {
+      "CARD": "Paid by card",
+      "CASH_ON_DELIVERY": "Cash on delivery"
+    },
     "status": {
       "PENDING_PAYMENT": "Awaiting payment",
       "PAID": "Paid",
