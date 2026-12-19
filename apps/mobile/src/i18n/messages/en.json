@@ -139,7 +139,10 @@
     "feedingBody": "Feed according to your pet weight. Fresh water should always be available.",
     "deliveryBody": "Same day delivery in Baku for orders before 15:00.",
     "wishlist": "Add to wishlist",
-    "notFound": "This product is not available."
+    "notFound": "This product is not available.",
+    "outOfStock": "Out of stock",
+    "rating": "{rating} out of 5",
+    "related": "You may also like"
   },
   "cart": {
     "title": "Your cart",

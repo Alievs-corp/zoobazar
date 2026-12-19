@@ -90,19 +90,23 @@ export interface ChipProps {
   readonly selected?: boolean;
   readonly onPress?: () => void;
   readonly tone?: 'ink' | 'soft';
+  readonly disabled?: boolean;
+  readonly accessibilityLabel?: string;
 }
 
-export function Chip({ label, selected = false, onPress, tone = 'ink' }: ChipProps) {
+export function Chip({ label, selected = false, onPress, tone = 'ink', disabled = false, accessibilityLabel }: ChipProps) {
   const filled = selected;
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityState={{ selected }}
-      accessibilityLabel={label}
+      accessibilityState={{ selected, disabled }}
+      accessibilityLabel={accessibilityLabel ?? label}
+      disabled={disabled}
       onPress={onPress}
       style={[
         styles.chip,
         filled ? styles.chipSelected : tone === 'soft' ? styles.chipSoft : styles.chipIdle,
+        disabled ? styles.disabled : null,
       ]}
     >
       <Label style={{ color: filled ? colors.white : colors.ink }}>{label}</Label>

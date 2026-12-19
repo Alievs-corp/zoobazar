@@ -8,3 +8,5 @@ export { Wobble } from './wobble';
 export { Sheet } from './sheet';
 export { FlyToCartProvider, useFlyToCart, BounceOnChange } from './fly-to-cart';
 export { Celebration } from './celebration';
+export { Accordion } from './accordion';
+export { ParallaxScrollView, ParallaxLayer } from './parallax';
