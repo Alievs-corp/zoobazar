@@ -30,7 +30,7 @@
     "next": "Next page",
     "pageOf": "Page {{page}} of {{total}}"
   },
-  "breadcrumbs": { "label": "Breadcrumbs", "new": "New", "details": "Details" },
+  "breadcrumbs": { "label": "Breadcrumbs", "new": "New", "import": "Import", "details": "Details" },
   "topbar": {
     "searchPlaceholder": "Search products or orders",
     "language": "Language",
@@ -56,7 +56,13 @@
     "tooMany": "This list is too long",
     "shelfSize": "Choose from 1 to 20",
     "marqueeEmpty": "Add text to the black or the blue strip",
-    "endsAfterStart": "The end must be after the start"
+    "endsAfterStart": "The end must be after the start",
+    "slugTaken": "This slug is already used by another product",
+    "skuTaken": "A variant SKU is already used by another product",
+    "notFound": "It no longer exists; choose another",
+    "tooSmall": "The value is too small",
+    "tooLarge": "The value is too large",
+    "vendorRequired": "Select a vendor"
   },
   "richText": { "toolbar": "Text formatting", "bold": "B", "italic": "I", "list": "List" },
   "imageUploader": {

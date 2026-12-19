@@ -30,7 +30,7 @@
     "next": "Növbəti səhifə",
     "pageOf": "Səhifə {{page}} / {{total}}"
   },
-  "breadcrumbs": { "label": "Naviqasiya yolu", "new": "Yeni", "details": "Ətraflı" },
+  "breadcrumbs": { "label": "Naviqasiya yolu", "new": "Yeni", "import": "İdxal", "details": "Ətraflı" },
   "topbar": {
     "searchPlaceholder": "Məhsul və ya sifariş axtar",
     "language": "Dil",
@@ -56,7 +56,13 @@
     "tooMany": "Bu siyahı çox uzundur",
     "shelfSize": "1-dən 20-dək seçin",
     "marqueeEmpty": "Qara və ya mavi zolağa mətn əlavə edin",
-    "endsAfterStart": "Bitmə vaxtı başlamadan sonra olmalıdır"
+    "endsAfterStart": "Bitmə vaxtı başlamadan sonra olmalıdır",
+    "slugTaken": "Bu slug artıq başqa məhsulda istifadə olunur",
+    "skuTaken": "Variantın SKU-su artıq başqa məhsulda istifadə olunur",
+    "notFound": "Artıq mövcud deyil; başqasını seçin",
+    "tooSmall": "Dəyər çox kiçikdir",
+    "tooLarge": "Dəyər çox böyükdür",
+    "vendorRequired": "Satıcı seçin"
   },
   "richText": { "toolbar": "Mətn formatı", "bold": "B", "italic": "I", "list": "Siyahı" },
   "imageUploader": {

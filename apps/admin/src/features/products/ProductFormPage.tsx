@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Controller, FormProvider, useFieldArray, useForm } from 'react-hook-form'
+import { Controller, FormProvider, useFieldArray, useForm, type FieldPath } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Add, Trash } from 'iconsax-react'
@@ -15,13 +15,17 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useApiQuery } from '@/hooks/useApiQuery'
 import { extractErrorMessage } from '@/services/apiClient'
+import { mapServerErrors } from '@/services/serverErrors'
+import { useAppSelector } from '@/store'
 import { slugify } from '@/utils/format'
-import { PET_TYPES, PRODUCT_STATUSES, type Brand, type Category, type Product } from '@/types/catalog'
+import { PET_TYPES, PRODUCT_STATUSES, type Brand, type Category, type Product, type VendorOption } from '@/types/catalog'
 import { productsService } from './productsService'
 import {
+  PRODUCT_CONFLICTS,
   emptyProductForm,
   emptyVariant,
   formToInput,
+  productErrorPath,
   productFormSchema,
   productToForm,
   type ProductFormValues,
@@ -31,9 +35,11 @@ interface ProductFormProps {
   product: Product | null
   categories: Category[]
   brands: Brand[]
+  vendors: VendorOption[]
+  chooseVendor: boolean
 }
 
-function ProductForm({ product, categories, brands }: ProductFormProps) {
+function ProductForm({ product, categories, brands, vendors, chooseVendor }: ProductFormProps) {
   const { t, i18n } = useTranslation('products')
   const navigate = useNavigate()
   const language = (['az', 'en', 'ru'] as const).find((code) => code === i18n.resolvedLanguage) ?? 'az'
@@ -52,14 +58,23 @@ function ProductForm({ product, categories, brands }: ProductFormProps) {
   const variants = useFieldArray({ control, name: 'variants' })
 
   const submit = form.handleSubmit(async (values) => {
+    if (chooseVendor && product === null && values.vendorId === '') {
+      form.setError('vendorId', { type: 'required', message: 'validation.vendorRequired' }, { shouldFocus: true })
+      return
+    }
     try {
       const input = formToInput(values)
-      if (product) await productsService.update(product.id, input)
+      if (product) await productsService.update(product.id, input, product)
       else await productsService.create(input)
       toast.success(t('saved'))
       navigate('/products')
     } catch (error) {
-      toast.error(extractErrorMessage(error, t('saveFailed')))
+      const mapped = mapServerErrors(error, productErrorPath, PRODUCT_CONFLICTS)
+      mapped.fields.forEach((field, index) =>
+        form.setError(field.path as FieldPath<ProductFormValues>, { type: 'server', message: field.message }, { shouldFocus: index === 0 }),
+      )
+      if (mapped.fields.length > 0 && mapped.unmatched.length === 0) toast.error(t('fixErrors'))
+      else toast.error(mapped.unmatched[0] ?? extractErrorMessage(error, t('saveFailed')))
     }
   })
 
@@ -209,6 +224,15 @@ function ProductForm({ product, categories, brands }: ProductFormProps) {
               <CardTitle>{t('form.organisation')}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
+              {chooseVendor && product === null && (
+                <SelectField
+                  name="vendorId"
+                  label={t('form.vendor')}
+                  required
+                  placeholder={t('form.selectVendor')}
+                  options={vendors.map((vendor) => ({ value: vendor.id, label: vendor.name }))}
+                />
+              )}
               <SelectField
                 name="status"
                 label={t('form.status')}
@@ -254,12 +278,15 @@ function ProductForm({ product, categories, brands }: ProductFormProps) {
 export default function ProductFormPage() {
   const { id } = useParams()
   const { t } = useTranslation('products')
+  const role = useAppSelector((state) => state.auth.user?.role)
+  const chooseVendor = role !== 'VENDOR'
   const product = useApiQuery(['product', id ?? 'new'], async () => (id ? productsService.get(id) : null))
   const categories = useApiQuery(['categories'], () => productsService.categories())
   const brands = useApiQuery(['brands'], () => productsService.brands())
+  const vendors = useApiQuery(['vendors', chooseVendor], async () => (chooseVendor ? productsService.vendors() : []))
 
-  const loading = product.isLoading || categories.isLoading || brands.isLoading
-  const failed = product.error ?? categories.error ?? brands.error
+  const loading = product.isLoading || categories.isLoading || brands.isLoading || vendors.isLoading
+  const failed = product.error ?? categories.error ?? brands.error ?? vendors.error
 
   return (
     <div>
@@ -274,6 +301,7 @@ export default function ProductFormPage() {
               product.refetch()
               categories.refetch()
               brands.refetch()
+              vendors.refetch()
             }}
           >
             {t('actions.retry', { ns: 'common' })}
@@ -286,6 +314,8 @@ export default function ProductFormPage() {
           product={product.data ?? null}
           categories={categories.data ?? []}
           brands={brands.data ?? []}
+          vendors={vendors.data ?? []}
+          chooseVendor={chooseVendor}
         />
       )}
     </div>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Add, Trash } from 'iconsax-react'
+import { Add, DocumentUpload, Trash } from 'iconsax-react'
 import DataTable from '@/components/common/DataTable'
 import type { DataTableColumn } from '@/components/common/dataTableUtils'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -162,12 +162,20 @@ export default function ProductsPage() {
         title={t('title')}
         description={t('subtitle')}
         actions={
-          <Button asChild>
-            <Link to="/products/new">
-              <Add size={18} color="currentColor" />
-              {t('create')}
-            </Link>
-          </Button>
+          <>
+            <Button variant="outline" asChild>
+              <Link to="/products/import">
+                <DocumentUpload size={18} color="currentColor" />
+                {t('import.open')}
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link to="/products/new">
+                <Add size={18} color="currentColor" />
+                {t('create')}
+              </Link>
+            </Button>
+          </>
         }
       />
       <DataTable
