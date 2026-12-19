@@ -1,5 +1,6 @@
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import { useOrders } from '../../api/queries';
 import type { OrderSummary } from '../../api/types';
 import { FadeIn, PressableScale, Skeleton } from '../../components/motion';
@@ -13,6 +14,7 @@ import { formatMoney } from '../../lib/money';
 import { colors, radius, shadow, spacing } from '../../theme';
 
 const SKELETON_ROWS = 3;
+const SKELETON_HEIGHT = 112;
 
 function Row({ order }: { readonly order: OrderSummary }) {
   const t = useT('orders');
@@ -21,7 +23,7 @@ function Row({ order }: { readonly order: OrderSummary }) {
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={t('number', { number: order.number })}
+      accessibilityLabel={`${t('number', { number: order.number })}, ${t(`status.${order.status}`)}`}
       onPress={() => router.push({ pathname: '/orders/[id]', params: { id: order.id } })}
       style={styles.card}
     >
@@ -40,7 +42,12 @@ function Row({ order }: { readonly order: OrderSummary }) {
 
 export default function OrdersScreen() {
   const t = useT('orders');
-  const { orders, isLoading } = useOrders();
+  const { orders, isLoading, isRefreshing, refresh } = useOrders();
+
+  const pull = () => {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    refresh();
+  };
 
   return (
     <View style={styles.screen}>
@@ -48,21 +55,20 @@ export default function OrdersScreen() {
       {isLoading ? (
         <View style={styles.list}>
           {Array.from({ length: SKELETON_ROWS }, (_, index) => (
-            <Skeleton key={index} height={112} radius={radius.xl} />
+            <Skeleton key={index} height={SKELETON_HEIGHT} radius={radius.xl} />
           ))}
         </View>
       ) : (
-        <FlatList
-          data={orders}
-          keyExtractor={(order) => order.id}
-          contentContainerStyle={styles.list}
-          ListEmptyComponent={<EmptyState title={t('empty')} detail={t('emptyDetail')} />}
-          renderItem={({ item }) => (
-            <FadeIn>
-              <Row order={item} />
-            </FadeIn>
-          )}
-        />
+        <FadeIn style={styles.screen}>
+          <FlatList
+            data={orders}
+            keyExtractor={(order) => order.id}
+            contentContainerStyle={styles.list}
+            refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={pull} tintColor={colors.ink} />}
+            ListEmptyComponent={<EmptyState title={t('empty')} detail={t('emptyDetail')} />}
+            renderItem={({ item }) => <Row order={item} />}
+          />
+        </FadeIn>
       )}
     </View>
   );

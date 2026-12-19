@@ -187,6 +187,15 @@
     "timeline": "Gedişat",
     "confirmed": "Sifariş təsdiqləndi",
     "confirmedDetail": "Təşəkkür edirik. Sifarişi hazırlayırıq.",
+    "cancel": "Sifarişi ləğv et",
+    "cancelConfirm": "Bu sifariş ləğv edilsin?",
+    "cancelYes": "Bəli, ləğv et",
+    "cancelKeep": "Sifarişi saxla",
+    "cancelFailed": "Sifarişi ləğv edə bilmədik. Yenidən cəhd edin və ya dəstəyə yazın.",
+    "paymentMethod": {
+      "CARD": "Kartla ödənilib",
+      "CASH_ON_DELIVERY": "Çatdırılmada nağd"
+    },
     "status": {
       "PENDING_PAYMENT": "Ödəniş gözlənilir",
       "PAID": "Ödənilib",

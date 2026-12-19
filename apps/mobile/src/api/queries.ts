@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { buildHomeFallback } from '../content/home-fallback';
 import { MOCK_ORDERS, MOCK_REORDER, MOCK_TRENDING, findMockOrder } from '../content/orders';
 import { filterMockProducts, findMockProduct, mockCategories } from '../content/products';
@@ -112,7 +112,12 @@ export function useOrders() {
   });
   const orders: readonly OrderSummary[] =
     query.data?.content ?? (query.isError ? MOCK_ORDERS : []);
-  return { orders, isLoading: query.isPending };
+  return {
+    orders,
+    isLoading: query.isPending,
+    isRefreshing: query.isRefetching,
+    refresh: () => void query.refetch(),
+  };
 }
 
 export function useOrder(id: string) {
@@ -122,6 +127,17 @@ export function useOrder(id: string) {
   });
   const order: OrderDetail | null = query.data ?? (query.isError ? findMockOrder(id) : null);
   return { order, isLoading: query.isPending };
+}
+
+export function useCancelOrder(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
+    onSuccess: (order) => {
+      client.setQueryData(queryKeys.order(id), order);
+      void client.invalidateQueries({ queryKey: queryKeys.orders });
+    },
+  });
 }
 
 export function useReorderProducts() {
