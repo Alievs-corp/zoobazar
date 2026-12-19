@@ -21,6 +21,13 @@ for (const [path, mod] of Object.entries(modules)) {
 
 export const LANGUAGE_STORAGE_KEY = 'appLanguage'
 
+export function syncDocumentLanguage(language: string | undefined): void {
+  if (typeof document === 'undefined' || !language) return
+  document.documentElement.lang = language.split('-')[0] ?? language
+}
+
+i18n.on('languageChanged', syncDocumentLanguage)
+
 void i18n
   .use(LanguageDetector)
   .use(initReactI18next)
