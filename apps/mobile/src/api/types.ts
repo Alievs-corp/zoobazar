@@ -66,7 +66,7 @@ export interface ProductDetail extends ProductSummary {
   readonly variants: readonly ProductVariant[];
 }
 
-export type ProductSort = 'popular' | 'price_asc' | 'price_desc';
+export type ProductSort = 'popular' | 'newest' | 'rating' | 'price_asc' | 'price_desc';
 
 export interface ProductQuery {
   readonly q?: string;

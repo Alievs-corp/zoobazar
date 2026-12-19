@@ -1,15 +1,15 @@
 import { useMemo } from 'react';
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { buildHomeFallback } from '../content/home-fallback';
 import { MOCK_ORDERS, MOCK_REORDER, MOCK_TRENDING, findMockOrder } from '../content/orders';
 import { filterMockProducts, findMockProduct, mockCategories } from '../content/products';
 import { useT } from '../lib/i18n';
 import { productSearchParams } from '../lib/catalog-filters';
+import { applyHomeContent, parseAnnouncement, parseHomeBlocks } from '../lib/home-content';
 import { useLocale } from '../lib/locale';
 import { apiRequest } from './client';
 import type {
   Category,
-  HomeContent,
   OrderDetail,
   OrderSummary,
   Page,
@@ -18,10 +18,13 @@ import type {
   ProductQuery,
   ProductSummary,
   ReorderProduct,
+  Shelf,
 } from './types';
 
 export const queryKeys = {
-  home: (locale: string) => ['content', 'home', locale] as const,
+  home: ['content', 'home'] as const,
+  announcement: ['content', 'announcement'] as const,
+  shelf: (query: ProductQuery, locale: string) => ['content', 'shelf', locale, query] as const,
   products: (query: ProductQuery, locale: string) => ['products', 'list', locale, query] as const,
   product: (slug: string, locale: string) => ['products', 'detail', locale, slug] as const,
   categories: (locale: string) => ['categories', locale] as const,
@@ -35,15 +38,52 @@ export function useHomeContent() {
   const t = useT();
   const locale = useLocale();
   const fallback = useMemo(() => buildHomeFallback(t), [t]);
-  const query = useQuery({
-    queryKey: queryKeys.home(locale),
-    queryFn: () => apiRequest<HomeContent>('/content/home'),
+  const blocksQuery = useQuery({
+    queryKey: queryKeys.home,
+    queryFn: () => apiRequest<unknown>('/content/home'),
   });
+  const announcementQuery = useQuery({
+    queryKey: queryKeys.announcement,
+    queryFn: () => apiRequest<unknown>('/content/announcement'),
+  });
+  const blocks = useMemo(() => parseHomeBlocks(blocksQuery.data, locale), [blocksQuery.data, locale]);
+  const shelfQueries = useQueries({
+    queries: (blocks.shelves ?? []).map((spec) => ({
+      queryKey: queryKeys.shelf(spec.query, locale),
+      queryFn: () =>
+        apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(spec.query, 0) }),
+    })),
+  });
+
+  const shelves = useMemo<readonly Shelf[] | null>(() => {
+    if (blocks.shelves === null) return null;
+    const loaded = blocks.shelves.flatMap((spec, index) => {
+      const products = shelfQueries[index]?.data?.content ?? [];
+      return products.length === 0 ? [] : [{ id: spec.id, title: spec.title, products }];
+    });
+    return loaded.length === 0 ? null : loaded;
+  }, [blocks.shelves, shelfQueries]);
+
+  const content = useMemo(
+    () =>
+      applyHomeContent(
+        fallback,
+        blocks,
+        shelves,
+        announcementQuery.isSuccess ? parseAnnouncement(announcementQuery.data, locale) : null,
+      ),
+    [fallback, blocks, shelves, announcementQuery.isSuccess, announcementQuery.data, locale],
+  );
+
   return {
-    content: query.data ?? fallback,
-    isFallback: query.data === undefined,
-    isRefreshing: query.isRefetching,
-    refresh: () => void query.refetch(),
+    content,
+    isFallback: blocksQuery.data === undefined,
+    isRefreshing: blocksQuery.isRefetching || announcementQuery.isRefetching,
+    refresh: () => {
+      void blocksQuery.refetch();
+      void announcementQuery.refetch();
+      shelfQueries.forEach((shelf) => void shelf.refetch());
+    },
   };
 }
 
