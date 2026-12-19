@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { TruckFast, Trash } from 'iconsax-react-nativejs';
 import { PillButton } from '../../components/button';
+import { CouponSection } from '../../components/coupon-section';
 import { ImageBackdrop } from '../../components/image-backdrop';
 import { CollapseItem, ProgressBar } from '../../components/motion';
 import { QuantityStepper } from '../../components/quantity-stepper';
@@ -9,9 +10,10 @@ import { EmptyState } from '../../components/states';
 import { Body, BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
 import { FREE_DELIVERY_THRESHOLD } from '../../content/constants';
 import { useT } from '../../lib/i18n';
-import { formatMoney, progressToward, remainingFor } from '../../lib/money';
+import { formatMoney, isPositive, progressToward, remainingFor } from '../../lib/money';
 import { lineTotal, type CartLine } from '../../store/cart-math';
 import { useCart, useCartTotals } from '../../store/cart';
+import { useCartPricing } from '../../store/cart-pricing';
 import { colors, radius, shadow, size, spacing } from '../../theme';
 
 const THUMB = 72;
@@ -46,6 +48,7 @@ export default function CartScreen() {
   const router = useRouter();
   const lines = useCart((state) => state.lines);
   const { subtotal } = useCartTotals();
+  const pricing = useCartPricing();
 
   if (lines.length === 0) {
     return (
@@ -61,6 +64,9 @@ export default function CartScreen() {
 
   const remaining = remainingFor(FREE_DELIVERY_THRESHOLD, subtotal);
   const reached = remaining === '0.00';
+  const priced = pricing.priced;
+  const discount = priced !== null && isPositive(priced.discount) ? priced.discount : null;
+  const total = priced?.total ?? subtotal;
 
   return (
     <View style={styles.screen}>
@@ -79,18 +85,27 @@ export default function CartScreen() {
           <TruckFast size={size.iconMd} color={colors.ink} variant="Linear" />
           <Body style={styles.estimateText}>{t('deliveryEstimate')}</Body>
         </CollapseItem>
+        <CollapseItem>
+          <CouponSection pricing={pricing} />
+        </CollapseItem>
         <CollapseItem style={styles.summary}>
           <View style={styles.summaryRow}>
             <Body>{t('subtotal')}</Body>
-            <BodyStrong>{formatMoney(subtotal)}</BodyStrong>
+            <BodyStrong>{formatMoney(priced?.subtotal ?? subtotal)}</BodyStrong>
           </View>
+          {discount === null ? null : (
+            <View style={styles.summaryRow}>
+              <Body>{t('discount')}</Body>
+              <BodyStrong>{`-${formatMoney(discount)}`}</BodyStrong>
+            </View>
+          )}
           <View style={styles.summaryRow}>
             <Body>{t('delivery')}</Body>
             <Body tone="muted">{reached ? t('freeDeliveryReached') : t('deliveryAtCheckout')}</Body>
           </View>
           <View style={[styles.summaryRow, styles.totalRow]}>
             <CardTitle>{t('total')}</CardTitle>
-            <CardTitle>{formatMoney(subtotal)}</CardTitle>
+            <CardTitle style={pricing.updating ? styles.updating : undefined}>{formatMoney(total)}</CardTitle>
           </View>
         </CollapseItem>
       </ScrollView>
@@ -129,4 +144,5 @@ const styles = StyleSheet.create({
   totalRow: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing[3] },
   bar: { padding: spacing[4], borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.white },
   checkout: { alignSelf: 'stretch' },
+  updating: { opacity: 0.5 },
 });

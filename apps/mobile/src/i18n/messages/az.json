@@ -170,7 +170,28 @@
     "remove": "{name} sil",
     "freeDeliveryMore": "Pulsuz çatdırılma üçün daha {amount} əlavə edin",
     "freeDeliveryReached": "Çatdırılma pulsuzdur",
-    "deliveryEstimate": "Saat 15:00-dək verilən sifarişlər Bakıda eyni gün çatdırılır."
+    "deliveryEstimate": "Saat 15:00-dək verilən sifarişlər Bakıda eyni gün çatdırılır.",
+    "couponLabel": "Kupon kodu",
+    "couponPlaceholder": "Kupon kodu",
+    "couponApply": "Tətbiq et",
+    "couponApplied": "Kupon tətbiq olundu",
+    "couponChecking": "Qiymətlər yoxlanılır",
+    "couponSignIn": "Kupondan istifadə üçün daxil olun.",
+    "couponRemove": "{code} kuponunu sil",
+    "couponRemoveShort": "Sil",
+    "couponProblem": {
+      "notFound": "Bu kupon tapılmadı.",
+      "notActive": "Bu kupon hələ aktiv deyil.",
+      "expired": "Bu kuponun vaxtı keçib.",
+      "usedUp": "Bu kuponun istifadə limiti bitib.",
+      "notApplicable": "Bu kupon səbətdəki məhsullara aid deyil.",
+      "belowMinimum": "Sifariş məbləği bu kupon üçün minimumdan azdır.",
+      "rejected": "Bu kupondan istifadə etmək olmur.",
+      "cartUnavailable": "Səbətdəki bəzi məhsullar bu sayda artıq yoxdur. Səbəti yeniləyib yenidən cəhd edin.",
+      "signIn": "Kupondan istifadə üçün yenidən daxil olun.",
+      "network": "Bağlantı yoxdur. İnterneti yoxlayıb yenidən cəhd edin.",
+      "failed": "Kuponu yoxlaya bilmədik. Yenidən cəhd edin."
+    }
   },
   "checkout": {
     "title": "Sifariş",

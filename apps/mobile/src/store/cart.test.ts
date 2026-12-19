@@ -69,4 +69,13 @@ describe('cart store', () => {
     clear();
     expect(useCart.getState().lines).toHaveLength(0);
   });
+
+  it('keeps the coupon code until the cart is cleared', () => {
+    const { add, setCoupon, clear } = useCart.getState();
+    add(SALMON, 1);
+    setCoupon('PET10');
+    expect(useCart.getState().couponCode).toBe('PET10');
+    clear();
+    expect(useCart.getState().couponCode).toBeNull();
+  });
 });
