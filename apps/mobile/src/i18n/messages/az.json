@@ -121,7 +121,19 @@
       "price_desc": "Qiymət: bahadan ucuza"
     },
     "quickAdd": "{name} səbətə at",
-    "from": "{price}-dən"
+    "from": "{price}-dən",
+    "filters": "Filtrlər",
+    "filtersCount": "Filtrlər ({count})",
+    "brand": "Brend",
+    "price": "Qiymət",
+    "priceUnder": "{max}-dək",
+    "priceBetween": "{min} – {max}",
+    "priceOver": "{min}-dən yuxarı",
+    "inStock": "Yalnız stokda olanlar",
+    "clearFilters": "Filtrləri təmizlə",
+    "showResults": "Nəticələri göstər",
+    "emptyFiltered": "Bu filtrlərə uyğun heç nə yoxdur",
+    "emptyFilteredDetail": "Bir filtri silməyə cəhd edin."
   },
   "product": {
     "addToCart": "Səbətə at",
