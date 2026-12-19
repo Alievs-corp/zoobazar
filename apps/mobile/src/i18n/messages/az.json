@@ -259,6 +259,8 @@
     "problem": {
       "invalidPhone": "9 rəqəmli Azərbaycan nömrəsi yazın, məsələn 50 123 45 67.",
       "invalidCode": "6 rəqəmli kodu yazın.",
+      "codeWrong": "Kod səhvdir. SMS-i yoxlayıb yenidən yazın.",
+      "codeExpired": "Kodun vaxtı keçib. Yeni kod göndərin.",
       "codeRejected": "Kod səhvdir və ya vaxtı keçib. Yoxlayın və ya yeni kod göndərin.",
       "tooManyRequests": "Çox kod istənildi. Bir neçə dəqiqədən sonra yenə cəhd edin.",
       "tooManyAttempts": "Çox səhv kod daxil edildi. Yeni kod göndərin.",

@@ -259,6 +259,8 @@
     "problem": {
       "invalidPhone": "Enter a 9 digit Azerbaijani number, for example 50 123 45 67.",
       "invalidCode": "Enter the 6 digit code.",
+      "codeWrong": "This code is wrong. Check the SMS and try again.",
+      "codeExpired": "This code has expired. Send a new one.",
       "codeRejected": "This code is wrong or has expired. Check it or send a new one.",
       "tooManyRequests": "Too many codes requested. Try again in a few minutes.",
       "tooManyAttempts": "Too many wrong codes. Send a new code.",
