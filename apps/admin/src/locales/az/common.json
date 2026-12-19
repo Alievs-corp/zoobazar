@@ -50,7 +50,13 @@
     "integer": "Tam ədəd daxil edin",
     "min0": "Mənfi ola bilməz",
     "slug": "Kiçik hərflər, rəqəmlər və defis istifadə edin",
-    "variantRequired": "Ən azı bir variant əlavə edin"
+    "variantRequired": "Ən azı bir variant əlavə edin",
+    "url": "https:// ilə başlayan ünvan daxil edin",
+    "tooLong": "Bu mətn çox uzundur",
+    "tooMany": "Bu siyahı çox uzundur",
+    "shelfSize": "1-dən 20-dək seçin",
+    "marqueeEmpty": "Qara və ya mavi zolağa mətn əlavə edin",
+    "endsAfterStart": "Bitmə vaxtı başlamadan sonra olmalıdır"
   },
   "richText": { "toolbar": "Mətn formatı", "bold": "B", "italic": "I", "list": "Siyahı" },
   "imageUploader": {

@@ -6,10 +6,24 @@ The home screen is server-driven. The API stores each piece as a row in `content
 
 | Endpoint | Returns |
 |---|---|
-| `GET /content/home` | Active `HERO`, `SHELF` and `MARQUEE` blocks, in `sortOrder`. The app also reads `FOOTER` here, which the API does not send yet: `ContentService.HOME_TYPES` needs `FOOTER` added |
+| `GET /content/home` | Active `HERO`, `SHELF`, `MARQUEE` and `FOOTER` blocks, in `sortOrder`. `FOOTER` is added to `ContentService.HOME_TYPES` in #91 |
 | `GET /content/announcement` | The first active `ANNOUNCEMENT` block, or `null` when there is none |
 
 Each block is `{ id, key, type, payload, sortOrder }`. Scheduling (`startsAt`, `endsAt`) and `active` are applied by the API, not by the app.
+
+## Admin endpoints
+
+The admin content builder (`apps/admin/src/features/content`) edits blocks through `/admin/content/blocks`, for `STAFF` and `ADMIN` only (#91):
+
+| Method | Path | Does |
+|---|---|---|
+| `GET` | `/admin/content/blocks?type=` | Every block, enabled or not, with `active`, `startsAt` and `endsAt` |
+| `POST` | `/admin/content/blocks` | Create. The new block goes last in its type |
+| `PUT` | `/admin/content/blocks/{id}` | Replace a block. The type cannot change |
+| `DELETE` | `/admin/content/blocks/{id}` | Delete |
+| `PUT` | `/admin/content/blocks/order` | `{ type, ids }`: the new order of every block of one type |
+
+The API validates each payload against the tables below and writes every change to the audit log. A `PAGE` needs a `key`, which is its address; other keys are generated when left empty. The admin writes text as one string per language and requires Azerbaijani for required fields.
 
 ## Text
 
@@ -40,13 +54,15 @@ The shelf names a query, not a list of products, so it stays current without edi
 | Field | Type | Required |
 |---|---|---|
 | `title` | text | yes |
-| `petType` | `CAT`, `DOG`, `BIRD`, `FISH`, `SMALL` or `ACCESSORY` | no |
+| `petType` | the catalogue `PetType`: `DOG`, `CAT`, `BIRD`, `FISH`, `SMALL_PET`, `REPTILE` or `OTHER` | no |
 | `category` | category slug | no |
 | `brand` | brand slug | no |
 | `sort` | `newest`, `popular`, `rating`, `price_asc` or `price_desc` | no, default `newest` |
 | `size` | 1 to 20 | no, default 10 |
 
 A shelf whose query returns no products is not shown.
+
+The mobile app still names pet types its own way (`SMALL`, `ACCESSORY`) and does not know `SMALL_PET`, `REPTILE` or `OTHER`, so it drops that filter today. Aligning the app's `PetType` with the catalogue is part of the API contract decision on #78.
 
 ### `MARQUEE`: the two rotated strips
 

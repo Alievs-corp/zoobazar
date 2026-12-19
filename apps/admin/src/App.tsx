@@ -14,6 +14,7 @@ import OrdersPage from '@/features/orders/OrdersPage'
 import OrderDetailPage from '@/features/orders/OrderDetailPage'
 import ModulePage from '@/features/modules/ModulePage'
 import { MODULES } from '@/features/modules/modules'
+import ContentBuilderPage from '@/features/content/ContentBuilderPage'
 import type { Section } from '@/utils/permissions'
 
 function Guarded({ section, children }: { section: Section; children: ReactNode }) {
@@ -84,6 +85,30 @@ function AppRoutes() {
         }
       />
       <Route path="/content" element={<Navigate to="/content/home" replace />} />
+      <Route
+        path="/content/home"
+        element={
+          <Guarded section="content">
+            <ContentBuilderPage key="home" scope="home" />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/content/announcement"
+        element={
+          <Guarded section="content">
+            <ContentBuilderPage key="announcement" scope="announcement" />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/content/pages"
+        element={
+          <Guarded section="content">
+            <ContentBuilderPage key="pages" scope="pages" />
+          </Guarded>
+        }
+      />
       {MODULES.map((module) => (
         <Route
           key={module.key}

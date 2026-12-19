@@ -50,7 +50,13 @@
     "integer": "Enter a whole number",
     "min0": "Must not be negative",
     "slug": "Use lowercase letters, digits and hyphens",
-    "variantRequired": "Add at least one variant"
+    "variantRequired": "Add at least one variant",
+    "url": "Enter an address starting with https://",
+    "tooLong": "This text is too long",
+    "tooMany": "This list is too long",
+    "shelfSize": "Choose from 1 to 20",
+    "marqueeEmpty": "Add text to the black or the blue strip",
+    "endsAfterStart": "The end must be after the start"
   },
   "richText": { "toolbar": "Text formatting", "bold": "B", "italic": "I", "list": "List" },
   "imageUploader": {

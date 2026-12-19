@@ -64,12 +64,9 @@ export const ADMIN = {
     detail: (id: string) => `/admin/coupons/${id}`,
   },
   content: {
-    heroSlides: '/admin/content/hero-slides',
-    shelves: '/admin/content/shelves',
-    marquee: '/admin/content/marquee',
-    announcement: '/admin/content/announcement',
-    footer: '/admin/content/footer',
-    pages: '/admin/content/pages',
+    blocks: '/admin/content/blocks',
+    block: (id: string) => `/admin/content/blocks/${id}`,
+    order: '/admin/content/blocks/order',
   },
   notifications: {
     list: '/admin/notifications',
