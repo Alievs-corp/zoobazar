@@ -1,9 +1,9 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Trash } from 'iconsax-react-nativejs';
+import { TruckFast, Trash } from 'iconsax-react-nativejs';
 import { PillButton } from '../../components/button';
 import { ImageBackdrop } from '../../components/image-backdrop';
-import { ProgressBar } from '../../components/motion';
+import { CollapseItem, ProgressBar } from '../../components/motion';
 import { QuantityStepper } from '../../components/quantity-stepper';
 import { EmptyState } from '../../components/states';
 import { Body, BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
@@ -27,7 +27,7 @@ function Line({ line }: { readonly line: CartLine }) {
         <CardTitle numberOfLines={2}>{line.name}</CardTitle>
         <Meta>{line.variantName}</Meta>
         <BodyStrong>{formatMoney(lineTotal(line))}</BodyStrong>
-        <QuantityStepper value={line.quantity} onChange={(next) => setQuantity(line.variantId, next)} />
+        <QuantityStepper value={line.quantity} onChange={(next) => setQuantity(line.variantId, next)} roll />
       </View>
       <Pressable
         accessibilityRole="button"
@@ -71,9 +71,15 @@ export default function CartScreen() {
           <ProgressBar ratio={progressToward(FREE_DELIVERY_THRESHOLD, subtotal)} />
         </View>
         {lines.map((line) => (
-          <Line key={line.variantId} line={line} />
+          <CollapseItem key={line.variantId}>
+            <Line line={line} />
+          </CollapseItem>
         ))}
-        <View style={styles.summary}>
+        <CollapseItem style={styles.estimate}>
+          <TruckFast size={size.iconMd} color={colors.ink} variant="Linear" />
+          <Body style={styles.estimateText}>{t('deliveryEstimate')}</Body>
+        </CollapseItem>
+        <CollapseItem style={styles.summary}>
           <View style={styles.summaryRow}>
             <Body>{t('subtotal')}</Body>
             <BodyStrong>{formatMoney(subtotal)}</BodyStrong>
@@ -86,7 +92,7 @@ export default function CartScreen() {
             <CardTitle>{t('total')}</CardTitle>
             <CardTitle>{formatMoney(subtotal)}</CardTitle>
           </View>
-        </View>
+        </CollapseItem>
       </ScrollView>
       <View style={styles.bar}>
         <PillButton label={t('checkout')} arrow onPress={() => router.push('/checkout')} style={styles.checkout} />
@@ -110,6 +116,15 @@ const styles = StyleSheet.create({
     gap: spacing[3],
     ...shadow.card,
   },
+  estimate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius.md,
+    backgroundColor: colors.cream,
+  },
+  estimateText: { flex: 1 },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   totalRow: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing[3] },
   bar: { padding: spacing[4], borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.white },

@@ -169,7 +169,8 @@
     "checkout": "Оформить заказ",
     "remove": "Удалить {name}",
     "freeDeliveryMore": "Добавьте ещё {amount} для бесплатной доставки",
-    "freeDeliveryReached": "Доставка бесплатна"
+    "freeDeliveryReached": "Доставка бесплатна",
+    "deliveryEstimate": "Заказы до 15:00 доставляем по Баку в тот же день."
   },
   "checkout": {
     "title": "Оформление",

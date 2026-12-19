@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Add, Minus } from 'iconsax-react-nativejs';
 import { useT } from '../lib/i18n';
-import { colors, radius, size, spacing } from '../theme';
+import { colors, radius, size, spacing, typography } from '../theme';
+import { RollNumber } from './motion';
 import { BodyStrong } from './text';
 
 export interface QuantityStepperProps {
@@ -9,9 +10,10 @@ export interface QuantityStepperProps {
   readonly onChange: (next: number) => void;
   readonly min?: number;
   readonly max?: number;
+  readonly roll?: boolean;
 }
 
-export function QuantityStepper({ value, onChange, min = 1, max = 99 }: QuantityStepperProps) {
+export function QuantityStepper({ value, onChange, min = 1, max = 99, roll = false }: QuantityStepperProps) {
   const t = useT('product');
   return (
     <View style={styles.row}>
@@ -24,9 +26,15 @@ export function QuantityStepper({ value, onChange, min = 1, max = 99 }: Quantity
       >
         <Minus size={size.iconMd} color={colors.ink} variant="Linear" />
       </Pressable>
-      <BodyStrong style={styles.value} accessibilityLiveRegion="polite">
-        {String(value)}
-      </BodyStrong>
+      {roll ? (
+        <View style={styles.valueBox}>
+          <RollNumber value={value} style={[typography.bodyStrong, styles.rolled]} />
+        </View>
+      ) : (
+        <BodyStrong style={styles.value} accessibilityLiveRegion="polite">
+          {String(value)}
+        </BodyStrong>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('increase')}
@@ -53,4 +61,6 @@ const styles = StyleSheet.create({
   },
   disabled: { opacity: 0.4 },
   value: { minWidth: spacing[8], textAlign: 'center' },
+  valueBox: { minWidth: spacing[8], alignItems: 'center' },
+  rolled: { color: colors.ink, textAlign: 'center' },
 });
