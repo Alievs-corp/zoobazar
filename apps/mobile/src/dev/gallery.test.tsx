@@ -9,6 +9,12 @@ const MOTION_INDEX = join(__dirname, '..', 'components', 'motion', 'index.ts');
 
 const mockGalleryLoads = jest.fn();
 
+jest.mock('expo-router', () => ({
+  Redirect: function Redirect() {
+    return null;
+  },
+}));
+
 jest.mock('./component-gallery', () => {
   mockGalleryLoads();
   return { ComponentGallery: function ComponentGallery() { return null; } };
