@@ -43,6 +43,7 @@ function AppStack() {
       <Stack.Screen name="orders/index" options={{ title: t('orders.title') }} />
       <Stack.Screen name="orders/[id]" options={{ title: t('orders.title') }} />
       <Stack.Screen name="sign-in" options={{ presentation: 'modal', animation: 'slide_from_bottom', title: t('auth.title') }} />
+      <Stack.Screen name="dev/gallery" options={{ title: t('gallery.title') }} />
       <Stack.Screen name="+not-found" options={{ title: t('notFound.title') }} />
     </Stack>
   );
