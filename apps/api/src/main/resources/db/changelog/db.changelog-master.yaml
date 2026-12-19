@@ -9,3 +9,5 @@ databaseChangeLog:
       file: db/changelog/changes/004-orders-payments.yaml
   - include:
       file: db/changelog/changes/005-engagement-content-audit.yaml
+  - include:
+      file: db/changelog/changes/006-product-translations.yaml

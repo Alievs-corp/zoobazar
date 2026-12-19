@@ -8,6 +8,7 @@ import az.zoobazar.catalog.ProductVariant;
 import az.zoobazar.catalog.ProductVariantRepository;
 import az.zoobazar.common.ApiException;
 import az.zoobazar.common.Money;
+import az.zoobazar.common.Translations;
 import az.zoobazar.user.UserRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -166,9 +167,9 @@ public class CartService {
                     item.getId(),
                     variant.getId(),
                     product.getId(),
-                    product.getName(),
+                    Translations.forRequest(product.getNameTranslations(), product.getName()),
                     product.getSlug(),
-                    variant.getName(),
+                    Translations.forRequest(variant.getNameTranslations(), variant.getName()),
                     variant.getSku(),
                     product.getImages().isEmpty() ? null : product.getImages().get(0),
                     Money.of(variant.getPrice()),
