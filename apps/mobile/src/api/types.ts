@@ -215,3 +215,31 @@ export interface TokenPair {
   readonly accessToken: string;
   readonly refreshToken: string;
 }
+
+export interface ServerCartItem {
+  readonly id: Uuid;
+  readonly variantId: Uuid;
+  readonly productId: Uuid;
+  readonly productName: string;
+  readonly productSlug: string;
+  readonly variantName: string;
+  readonly sku: string;
+  readonly imageUrl: string | null;
+  readonly unitPrice: Money;
+  readonly quantity: number;
+  readonly lineTotal: Money;
+  readonly stock: number;
+  readonly available: boolean;
+}
+
+export interface ServerCart {
+  readonly id: Uuid;
+  readonly items: readonly ServerCartItem[];
+  readonly itemCount: number;
+  readonly couponCode: string | null;
+  readonly couponError: string | null;
+  readonly subtotal: Money;
+  readonly discount: Money;
+  readonly total: Money;
+  readonly currency: string;
+}

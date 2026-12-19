@@ -15,3 +15,5 @@ export const SEARCH_DEBOUNCE_MS = 250;
 export const SEARCH_RESULT_PAGE_SIZE = 6;
 
 export const OTP_RESEND_COOLDOWN_MS = 60000;
+
+export const CART_SYNC_DEBOUNCE_MS = 400;

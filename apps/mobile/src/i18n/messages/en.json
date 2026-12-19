@@ -170,7 +170,28 @@
     "remove": "Remove {name}",
     "freeDeliveryMore": "Add {amount} more for free delivery",
     "freeDeliveryReached": "You get free delivery",
-    "deliveryEstimate": "Same day delivery in Baku for orders before 15:00."
+    "deliveryEstimate": "Same day delivery in Baku for orders before 15:00.",
+    "couponLabel": "Coupon code",
+    "couponPlaceholder": "Coupon code",
+    "couponApply": "Apply",
+    "couponApplied": "Coupon applied",
+    "couponChecking": "Checking prices",
+    "couponSignIn": "Sign in to use a coupon.",
+    "couponRemove": "Remove coupon {code}",
+    "couponRemoveShort": "Remove",
+    "couponProblem": {
+      "notFound": "We could not find this coupon.",
+      "notActive": "This coupon is not active yet.",
+      "expired": "This coupon has expired.",
+      "usedUp": "This coupon has been used up.",
+      "notApplicable": "This coupon does not apply to the items in your cart.",
+      "belowMinimum": "Your order is below the minimum for this coupon.",
+      "rejected": "This coupon cannot be used.",
+      "cartUnavailable": "Some items in your cart are no longer available in this quantity. Update your cart and try again.",
+      "signIn": "Sign in again to use a coupon.",
+      "network": "No connection. Check your internet and try again.",
+      "failed": "We could not check the coupon. Try again."
+    }
   },
   "checkout": {
     "title": "Checkout",
