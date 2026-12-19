@@ -1,13 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
-import { requestOtp, verifyOtp } from '../lib/auth';
-import { ApiError } from '../api/http';
 import { PillButton } from '../components/button';
 import { Body, DisplayLg } from '../components/text';
 import { TextField } from '../components/text-field';
+import { OTP_RESEND_COOLDOWN_MS } from '../content/constants';
+import { requestOtp, verifyOtp } from '../lib/auth';
+import { formatCountdown, useSecondsUntil } from '../lib/countdown';
 import { useT } from '../lib/i18n';
-import { isValidCode, isValidPhone, normalizePhone } from '../lib/phone';
+import {
+  OTP_LENGTH,
+  formatPhone,
+  isCompletePhone,
+  isValidCode,
+  maskPhoneInput,
+  nationalDigits,
+  otpDigits,
+  toE164,
+} from '../lib/phone';
+import { needsNewCode, requestProblem, verifyProblem, type SignInProblem } from '../lib/sign-in-errors';
 import { colors, spacing } from '../theme';
 
 type Step = 'phone' | 'code';
@@ -18,48 +29,76 @@ export default function SignInScreen() {
   const [step, setStep] = useState<Step>('phone');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<SignInProblem | null>(null);
   const [busy, setBusy] = useState(false);
+  const [resendAt, setResendAt] = useState(0);
+  const verifying = useRef(false);
+  const resendIn = useSecondsUntil(resendAt);
 
-  const failure = (cause: unknown) => {
-    setError(cause instanceof ApiError && cause.message !== '' ? cause.message : t('failed'));
-  };
+  const national = nationalDigits(phone);
+  const error = problem === null ? null : t(`problem.${problem}`);
 
   const sendCode = async () => {
-    const normalized = normalizePhone(phone);
-    if (!isValidPhone(normalized)) {
-      setError(t('invalidPhone'));
+    if (!isCompletePhone(national)) {
+      setProblem('invalidPhone');
       return;
     }
     setBusy(true);
-    setError(null);
+    setProblem(null);
     try {
-      await requestOtp(normalized);
-      setPhone(normalized);
+      await requestOtp(toE164(national));
+      setCode('');
+      setResendAt(Date.now() + OTP_RESEND_COOLDOWN_MS);
       setStep('code');
     } catch (cause) {
-      failure(cause);
+      setProblem(requestProblem(cause));
     } finally {
       setBusy(false);
     }
   };
 
-  const verify = async () => {
-    if (!isValidCode(code)) {
-      setError(t('invalidCode'));
+  const verify = async (value: string) => {
+    if (verifying.current) return;
+    if (!isValidCode(value)) {
+      setProblem('invalidCode');
       return;
     }
+    verifying.current = true;
     setBusy(true);
-    setError(null);
+    setProblem(null);
     try {
-      await verifyOtp(phone, code);
+      await verifyOtp(toE164(national), value);
       if (router.canGoBack()) router.back();
       else router.replace('/');
     } catch (cause) {
-      failure(cause);
+      const next = verifyProblem(cause);
+      setProblem(next);
+      if (needsNewCode(next)) {
+        setCode('');
+        setResendAt(0);
+      }
     } finally {
+      verifying.current = false;
       setBusy(false);
     }
+  };
+
+  const changeCode = (input: string) => {
+    const digits = otpDigits(input);
+    setCode(digits);
+    if (problem !== null) setProblem(null);
+    if (digits.length === OTP_LENGTH && digits !== code) void verify(digits);
+  };
+
+  const changePhone = (input: string) => {
+    setPhone(maskPhoneInput(input));
+    if (problem !== null) setProblem(null);
+  };
+
+  const backToPhone = () => {
+    setCode('');
+    setProblem(null);
+    setStep('phone');
   };
 
   return (
@@ -73,41 +112,42 @@ export default function SignInScreen() {
             <TextField
               label={t('phoneLabel')}
               value={phone}
-              onChangeText={setPhone}
+              onChangeText={changePhone}
               placeholder={t('phonePlaceholder')}
               keyboardType="phone-pad"
               autoComplete="tel"
               textContentType="telephoneNumber"
+              autoFocus
+              returnKeyType="done"
+              onSubmitEditing={() => void sendCode()}
               error={error}
             />
             <PillButton label={t('sendCode')} onPress={() => void sendCode()} busy={busy} />
           </View>
         ) : (
           <View style={styles.form}>
-            <Body tone="muted">{t('codeSubtitle', { phone })}</Body>
+            <Body tone="muted">{t('codeSubtitle', { phone: formatPhone(national) })}</Body>
             <TextField
               label={t('codeLabel')}
               value={code}
-              onChangeText={setCode}
+              onChangeText={changeCode}
               placeholder={t('codePlaceholder')}
               keyboardType="number-pad"
-              autoComplete="one-time-code"
+              autoComplete={Platform.OS === 'android' ? 'sms-otp' : 'one-time-code'}
               textContentType="oneTimeCode"
-              maxLength={6}
+              autoFocus
+              maxLength={OTP_LENGTH}
+              editable={!busy}
               error={error}
             />
-            <PillButton label={t('verify')} onPress={() => void verify()} busy={busy} />
-            <PillButton label={t('resend')} variant="outline" onPress={() => void sendCode()} disabled={busy} />
+            <PillButton label={t('verify')} onPress={() => void verify(code)} busy={busy} />
             <PillButton
-              label={t('changeNumber')}
-              variant="white"
-              onPress={() => {
-                setCode('');
-                setError(null);
-                setStep('phone');
-              }}
-              disabled={busy}
+              label={resendIn > 0 ? t('resendIn', { time: formatCountdown(resendIn) }) : t('resend')}
+              variant="outline"
+              onPress={() => void sendCode()}
+              disabled={busy || resendIn > 0}
             />
+            <PillButton label={t('changeNumber')} variant="white" onPress={backToPhone} disabled={busy} />
           </View>
         )}
       </ScrollView>
