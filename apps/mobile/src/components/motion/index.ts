@@ -1,4 +1,4 @@
-export { useReducedMotion } from './use-reduced-motion';
+export { useReducedMotion, useReducedMotionSetting } from './use-reduced-motion';
 export { FadeUp } from './fade-up';
 export { PressableScale } from './pressable-scale';
 export { Marquee } from './marquee';

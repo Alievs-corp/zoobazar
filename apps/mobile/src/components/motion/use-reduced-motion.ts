@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+export function useReducedMotionSetting(): boolean | null {
+  const [reduced, setReduced] = useState<boolean | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -17,4 +17,8 @@ export function useReducedMotion(): boolean {
   }, []);
 
   return reduced;
+}
+
+export function useReducedMotion(): boolean {
+  return useReducedMotionSetting() ?? false;
 }

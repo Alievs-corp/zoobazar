@@ -208,6 +208,9 @@
       "CARD": "Оплата картой",
       "CASH_ON_DELIVERY": "Наличными при доставке"
     },
+    "orderNumber": "Номер заказа",
+    "trackOrder": "Отследить заказ",
+    "continueShopping": "Продолжить покупки",
     "status": {
       "PENDING_PAYMENT": "Ожидает оплаты",
       "PAID": "Оплачен",
