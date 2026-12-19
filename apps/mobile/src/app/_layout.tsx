@@ -39,6 +39,7 @@ function AppStack() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="product/[slug]" options={{ headerShown: false, animation: 'slide_from_right' }} />
       <Stack.Screen name="checkout" options={{ presentation: 'modal', animation: 'slide_from_bottom', title: t('checkout.title') }} />
+      <Stack.Screen name="order-confirmed" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen name="orders/index" options={{ title: t('orders.title') }} />
       <Stack.Screen name="orders/[id]" options={{ title: t('orders.title') }} />
       <Stack.Screen name="sign-in" options={{ presentation: 'modal', animation: 'slide_from_bottom', title: t('auth.title') }} />

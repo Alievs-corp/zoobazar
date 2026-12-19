@@ -208,6 +208,9 @@
       "CARD": "Paid by card",
       "CASH_ON_DELIVERY": "Cash on delivery"
     },
+    "orderNumber": "Order number",
+    "trackOrder": "Track order",
+    "continueShopping": "Continue shopping",
     "status": {
       "PENDING_PAYMENT": "Awaiting payment",
       "PAID": "Paid",

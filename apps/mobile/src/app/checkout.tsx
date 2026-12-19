@@ -50,7 +50,7 @@ export default function CheckoutScreen() {
   const placeOrder = () => {
     const orderId = MOCK_ORDERS[0]?.id ?? '';
     clear();
-    router.replace({ pathname: '/orders/[id]', params: { id: orderId, placed: '1' } });
+    router.replace({ pathname: '/order-confirmed', params: { id: orderId } });
   };
 
   return (

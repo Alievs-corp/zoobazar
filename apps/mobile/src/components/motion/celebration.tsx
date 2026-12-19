@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import Animated, {
@@ -10,8 +10,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { celebrationMode } from '../../lib/celebrations';
 import { colors } from '../../theme';
-import { useReducedMotion } from './use-reduced-motion';
+import { useReducedMotionSetting } from './use-reduced-motion';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -71,33 +72,41 @@ function ConfettiPiece({ piece, burst }: { readonly piece: Piece; readonly burst
   );
 }
 
-export function Celebration({ size = BOX }: { readonly size?: number }) {
-  const reduced = useReducedMotion();
-  const draw = useSharedValue(reduced ? 1 : 0);
+export interface CelebrationProps {
+  readonly size?: number;
+  readonly firstView?: boolean;
+}
+
+export function Celebration({ size = BOX, firstView = true }: CelebrationProps) {
+  const mode = celebrationMode(useReducedMotionSetting(), firstView);
+  const draw = useSharedValue(mode === 'static' ? 1 : 0);
   const burst = useSharedValue(0);
+  const started = useRef(false);
   const pieces = useMemo(buildPieces, []);
 
   useEffect(() => {
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    if (reduced) {
+    if (mode === 'pending' || started.current) return;
+    started.current = true;
+    if (firstView) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    if (mode === 'static') {
       draw.value = 1;
       return;
     }
     draw.value = withTiming(1, { duration: CHECK_MS, easing: Easing.out(Easing.cubic) });
     burst.value = withDelay(CHECK_MS / 2, withTiming(1, { duration: BURST_MS, easing: Easing.out(Easing.quad) }));
-  }, [reduced, draw, burst]);
+  }, [mode, firstView, draw, burst]);
 
   const animatedProps = useAnimatedProps(() => ({ strokeDashoffset: PATH_LENGTH * 2 * (1 - draw.value) }));
 
   return (
     <View style={[styles.box, { width: size, height: size }]}>
-      {reduced ? null : (
+      {mode === 'animated' ? (
         <View style={styles.origin} pointerEvents="none">
           {pieces.map((piece, index) => (
             <ConfettiPiece key={index} piece={piece} burst={burst} />
           ))}
         </View>
-      )}
+      ) : null}
       <Svg width={size} height={size} viewBox="0 0 120 120">
         <Circle cx="60" cy="60" r="56" fill={colors.success} />
         <AnimatedPath

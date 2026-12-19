@@ -208,6 +208,9 @@
       "CARD": "Kartla ödənilib",
       "CASH_ON_DELIVERY": "Çatdırılmada nağd"
     },
+    "orderNumber": "Sifariş nömrəsi",
+    "trackOrder": "Sifarişi izlə",
+    "continueShopping": "Alış-verişə davam et",
     "status": {
       "PENDING_PAYMENT": "Ödəniş gözlənilir",
       "PAID": "Ödənilib",
