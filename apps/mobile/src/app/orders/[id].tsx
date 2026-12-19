@@ -5,10 +5,10 @@ import { useCancelOrder, useOrder } from '../../api/queries';
 import type { OrderDetail } from '../../api/types';
 import { PillButton } from '../../components/button';
 import { ImageBackdrop } from '../../components/image-backdrop';
-import { Celebration, FadeIn, Skeleton } from '../../components/motion';
+import { FadeIn, Skeleton } from '../../components/motion';
 import { EmptyState } from '../../components/states';
 import { StatusChip } from '../../components/status-chip';
-import { Body, BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
+import { BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
 import { formatDate } from '../../lib/dates';
 import { useT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale';
@@ -66,7 +66,7 @@ function CancelOrder({ order }: { readonly order: OrderDetail }) {
 export default function OrderDetailScreen() {
   const t = useT('orders');
   const locale = useLocale();
-  const { id, placed } = useLocalSearchParams<{ id: string; placed?: string }>();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const { order, isLoading } = useOrder(id ?? '');
 
   if (isLoading) {
@@ -89,15 +89,6 @@ export default function OrderDetailScreen() {
     <FadeIn style={styles.screen}>
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <Stack.Screen options={{ title: t('number', { number: order.number }) }} />
-        {placed === '1' ? (
-          <View style={styles.celebration}>
-            <Celebration />
-            <Title style={styles.centred}>{t('confirmed')}</Title>
-            <Body tone="muted" style={styles.centred}>
-              {t('confirmedDetail')}
-            </Body>
-          </View>
-        ) : null}
         <View style={styles.head}>
           <StatusChip status={order.status} />
           <Meta>{t('placed', { date: formatDate(order.createdAt, locale) })}</Meta>
@@ -148,8 +139,6 @@ export default function OrderDetailScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.white },
   content: { padding: spacing[4], gap: spacing[6] },
-  celebration: { alignItems: 'center', gap: spacing[3] },
-  centred: { textAlign: 'center' },
   head: { gap: spacing[2] },
   group: { gap: spacing[3] },
   stage: { flexDirection: 'row', alignItems: 'center', gap: spacing[3] },
