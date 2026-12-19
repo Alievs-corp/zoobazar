@@ -1,6 +1,7 @@
 import type { BrandRef, Money, PetType, ProductQuery, ProductSort, ProductSummary } from '../api/types';
 import type { QueryValue } from '../api/http';
 import { compareMoney } from './money';
+import { matchesSearch } from './search';
 
 export const DEFAULT_PAGE_SIZE = 20;
 
@@ -63,9 +64,8 @@ export function productSearchParams(query: ProductQuery, page: number): Readonly
 }
 
 export function matchesQuery(product: ProductSummary, query: ProductQuery, inStock: (product: ProductSummary) => boolean): boolean {
-  const needle = query.q?.trim().toLowerCase() ?? '';
   if (query.petType !== undefined && product.petType !== query.petType) return false;
-  if (needle !== '' && !product.name.toLowerCase().includes(needle)) return false;
+  if (!matchesSearch(product.name, query.q ?? '')) return false;
   if (query.brand !== undefined && product.brand?.slug !== query.brand) return false;
   if (query.minPrice !== undefined && compareMoney(product.price, query.minPrice) < 0) return false;
   if (query.maxPrice !== undefined && compareMoney(product.price, query.maxPrice) > 0) return false;

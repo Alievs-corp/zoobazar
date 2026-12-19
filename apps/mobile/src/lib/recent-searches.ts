@@ -1,4 +1,5 @@
 import { RECENT_SEARCH_LIMIT } from '../content/constants';
+import { foldForSearch, normalizeSearchTerm } from './search';
 import { deviceStore, type KeyValueStore } from './storage';
 
 const KEY = 'search.recent';
@@ -16,9 +17,10 @@ export function readRecent(store: KeyValueStore = deviceStore): readonly string[
 }
 
 export function rememberSearch(term: string, store: KeyValueStore = deviceStore): readonly string[] {
-  const clean = term.trim();
+  const clean = normalizeSearchTerm(term);
   if (clean === '') return readRecent(store);
-  const next = [clean, ...readRecent(store).filter((entry) => entry.toLowerCase() !== clean.toLowerCase())].slice(
+  const key = foldForSearch(clean);
+  const next = [clean, ...readRecent(store).filter((entry) => foldForSearch(entry) !== key)].slice(
     0,
     RECENT_SEARCH_LIMIT,
   );
