@@ -255,9 +255,16 @@
     "verify": "Təsdiqlə",
     "resend": "Yenidən göndər",
     "changeNumber": "Nömrəni dəyiş",
-    "invalidPhone": "Düzgün telefon nömrəsi yazın.",
-    "invalidCode": "6 rəqəmli kodu yazın.",
-    "failed": "Daxil olmaq alınmadı. Yenidən cəhd edin."
+    "resendIn": "{time} sonra yenidən göndər",
+    "problem": {
+      "invalidPhone": "9 rəqəmli Azərbaycan nömrəsi yazın, məsələn 50 123 45 67.",
+      "invalidCode": "6 rəqəmli kodu yazın.",
+      "codeRejected": "Kod səhvdir və ya vaxtı keçib. Yoxlayın və ya yeni kod göndərin.",
+      "tooManyRequests": "Çox kod istənildi. Bir neçə dəqiqədən sonra yenə cəhd edin.",
+      "tooManyAttempts": "Çox səhv kod daxil edildi. Yeni kod göndərin.",
+      "network": "Bağlantı yoxdur. İnterneti yoxlayıb yenidən cəhd edin.",
+      "failed": "Daxil olmaq alınmadı. Yenidən cəhd edin."
+    }
   },
   "notFound": {
     "title": "Səhifə tapılmadı",
