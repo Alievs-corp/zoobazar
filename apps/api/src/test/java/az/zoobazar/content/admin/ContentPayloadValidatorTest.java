@@ -58,7 +58,7 @@ class ContentPayloadValidatorTest {
 
     @Test
     void shelf() {
-        valid(ContentType.SHELF, "{'title':'New','petType':'CAT','sort':'newest','size':10,'category':'dry','brand':'wild'}");
+        valid(ContentType.SHELF, "{'title':'New','petType':'SMALL_PET','sort':'newest','size':10,'category':'dry','brand':'wild'}");
         valid(ContentType.SHELF, "{'title':'New'}");
         rejected(ContentType.SHELF, "{'title':'New','petType':'DRAGON'}", "petType");
         rejected(ContentType.SHELF, "{'title':'New','sort':'random'}", "sort");

@@ -1,20 +1,23 @@
 package az.zoobazar.content.admin;
 
+import az.zoobazar.catalog.PetType;
 import az.zoobazar.common.ApiException;
 import az.zoobazar.content.ContentType;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public final class ContentPayloadValidator {
 
     public static final List<String> LANGUAGES = List.of("az", "en", "ru");
     public static final int MAX_SHELF_SIZE = 20;
 
-    private static final Set<String> PET_TYPES = Set.of("CAT", "DOG", "BIRD", "FISH", "SMALL", "ACCESSORY");
+    private static final Set<String> PET_TYPES = Arrays.stream(PetType.values()).map(Enum::name).collect(Collectors.toSet());
     private static final Set<String> SHELF_SORTS = Set.of("newest", "popular", "rating", "price_asc", "price_desc");
     private static final List<String> WEB_SCHEMES = List.of("https:", "http:");
     private static final int MAX_TEXT = 2000;
