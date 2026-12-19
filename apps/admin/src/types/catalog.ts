@@ -42,6 +42,7 @@ export interface Product {
 }
 
 export interface ProductInput {
+  vendorId: Uuid | null
   categoryId: Uuid
   brandId: Uuid | null
   name: LocalizedText
@@ -49,7 +50,7 @@ export interface ProductInput {
   description: LocalizedText
   status: ProductStatus
   petType: PetType
-  imageIds: Uuid[]
+  images: string[]
   variants: ProductVariant[]
 }
 
@@ -59,6 +60,11 @@ export interface Category {
 }
 
 export interface Brand {
+  id: Uuid
+  name: string
+}
+
+export interface VendorOption {
   id: Uuid
   name: string
 }

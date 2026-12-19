@@ -1,6 +1,7 @@
 import { paginate, sortBy } from './paginate'
 import type { Page } from '@/types/api'
-import type { Brand, Category, PetType, Product, ProductStatus } from '@/types/catalog'
+import type { Brand, Category, PetType, Product, ProductStatus, VendorOption } from '@/types/catalog'
+import type { ImportReport } from '@/features/products/productImport'
 import type { ProductListQuery } from '@/features/products/productsService'
 
 export function mockCategories(): Category[] {
@@ -109,4 +110,20 @@ export function mockProduct(id: string): Product {
   const found = products.find((product) => product.id === id) ?? products[0]
   if (!found) throw new Error('No mock products')
   return found
+}
+
+export function mockVendors(): VendorOption[] {
+  return [
+    { id: '00000000-0000-4000-8000-000000000001', name: 'ZooBazar Official' },
+    { id: '00000000-0000-4000-8000-000000000002', name: 'Pet Planet' },
+  ]
+}
+
+export function mockImportReport(text: string, dryRun: boolean): ImportReport {
+  const rows = text
+    .split(/\r?\n/)
+    .slice(1)
+    .filter((line) => line.trim() !== '')
+  const products = new Set(rows.map((line) => line.split(/[,;]/)[0]?.trim() ?? ''))
+  return { dryRun, imported: !dryRun, rows: rows.length, products: products.size, variants: rows.length, errors: [] }
 }

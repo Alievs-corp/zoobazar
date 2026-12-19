@@ -28,7 +28,7 @@ export function buildCrumbs(pathname: string): CrumbSpec[] {
 
   segments.slice(consumed).forEach((segment, index) => {
     crumbs.push({
-      labelKey: segment === 'new' ? 'common:breadcrumbs.new' : 'common:breadcrumbs.details',
+      labelKey: segment === 'new' || segment === 'import' ? `common:breadcrumbs.${segment}` : 'common:breadcrumbs.details',
       path: '/' + segments.slice(0, consumed + index + 1).join('/'),
     })
   })

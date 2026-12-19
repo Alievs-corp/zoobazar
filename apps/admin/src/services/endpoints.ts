@@ -19,6 +19,7 @@ export const ADMIN = {
     list: '/admin/products',
     detail: (id: string) => `/admin/products/${id}`,
     variants: (id: string) => `/admin/products/${id}/variants`,
+    variant: (id: string, variantId: string) => `/admin/products/${id}/variants/${variantId}`,
     import: '/admin/products/import',
   },
   categories: {
