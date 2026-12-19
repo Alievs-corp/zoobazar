@@ -1,0 +1,103 @@
+{
+  "app": { "name": "ZooBazar" },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "close": "Close",
+    "retry": "Try again",
+    "signOut": "Sign out"
+  },
+  "states": {
+    "errorTitle": "Something went wrong",
+    "errorDescription": "The data could not be loaded.",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "No records match the current filters."
+  },
+  "table": {
+    "searchPlaceholder": "Search",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "columns": "Columns",
+    "toggleColumns": "Toggle columns",
+    "exportCsv": "Export CSV",
+    "selectAll": "Select all rows",
+    "selectRow": "Select row",
+    "showing": "Showing {{from}}-{{to}} of {{total}}",
+    "rowsPerPage": "Rows per page",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "breadcrumbs": { "label": "Breadcrumbs", "new": "New", "details": "Details" },
+  "topbar": {
+    "searchPlaceholder": "Search products or orders",
+    "language": "Language",
+    "notifications": "Notifications",
+    "noNotifications": "No new notifications",
+    "userMenu": "User menu"
+  },
+  "roles": { "ADMIN": "Administrator", "STAFF": "Staff", "VENDOR": "Vendor", "USER": "Shopper" },
+  "locales": { "az": "Azerbaijani", "en": "English", "ru": "Russian" },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "phone": "Enter a phone number with country code",
+    "otp": "Enter the code from the message",
+    "money": "Enter an amount like 12.50",
+    "number": "Enter a number",
+    "integer": "Enter a whole number",
+    "min0": "Must not be negative",
+    "slug": "Use lowercase letters, digits and hyphens",
+    "variantRequired": "Add at least one variant"
+  },
+  "richText": { "toolbar": "Text formatting", "bold": "B", "italic": "I", "list": "List" },
+  "imageUploader": {
+    "tooLarge": "Images must be 5 MB or smaller",
+    "failed": "Upload failed",
+    "remove": "Remove image",
+    "uploading": "Uploading",
+    "add": "Add images"
+  },
+  "dateRange": { "from": "From", "to": "To" },
+  "productStatus": { "DRAFT": "Draft", "ACTIVE": "Active", "ARCHIVED": "Archived" },
+  "orderStatus": {
+    "PENDING_PAYMENT": "Pending payment",
+    "PAID": "Paid",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "REFUND_REQUESTED": "Refund requested",
+    "REFUNDED": "Refunded"
+  },
+  "paymentStatus": {
+    "CREATED": "Created",
+    "PENDING": "Pending",
+    "SUCCEEDED": "Succeeded",
+    "FAILED": "Failed",
+    "EXPIRED": "Expired"
+  },
+  "subOrderStatus": {
+    "NEW": "New",
+    "ACCEPTED": "Accepted",
+    "PACKED": "Packed",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "REJECTED": "Rejected"
+  },
+  "petType": {
+    "DOG": "Dogs",
+    "CAT": "Cats",
+    "BIRD": "Birds",
+    "FISH": "Fish",
+    "SMALL_PET": "Small pets",
+    "REPTILE": "Reptiles"
+  },
+  "modules": {
+    "columns": { "id": "ID", "name": "Name", "status": "Status", "createdAt": "Created" },
+    "scaffoldNote": "Scaffold wired to {{endpoint}}"
+  }
+}
