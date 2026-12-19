@@ -11,4 +11,14 @@ public interface ContentBlockRepository extends JpaRepository<ContentBlock, UUID
     List<ContentBlock> findByActiveTrueAndTypeInOrderBySortOrderAscCreatedAtAsc(Collection<ContentType> types);
 
     Optional<ContentBlock> findByKeyAndTypeAndActiveTrue(String key, ContentType type);
+
+    List<ContentBlock> findAllByOrderByTypeAscSortOrderAscCreatedAtAsc();
+
+    List<ContentBlock> findByTypeOrderBySortOrderAscCreatedAtAsc(ContentType type);
+
+    Optional<ContentBlock> findTopByTypeOrderBySortOrderDesc(ContentType type);
+
+    Optional<ContentBlock> findByKey(String key);
+
+    boolean existsByKey(String key);
 }
