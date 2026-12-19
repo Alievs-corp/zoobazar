@@ -27,7 +27,7 @@ public final class CatalogDtos {
             return new CategoryResponse(
                     c.getId(),
                     c.getParent() == null ? null : c.getParent().getId(),
-                    c.getName(),
+                    Translations.forRequest(c.getNameTranslations(), c.getName()),
                     c.getSlug(),
                     c.getImageUrl(),
                     c.getPetType(),
@@ -38,6 +38,10 @@ public final class CatalogDtos {
     }
 
     public record NamedRef(UUID id, String name, String slug) {
+
+        public static NamedRef of(Category c) {
+            return new NamedRef(c.getId(), Translations.forRequest(c.getNameTranslations(), c.getName()), c.getSlug());
+        }
     }
 
     public record ProductSummary(
@@ -61,7 +65,7 @@ public final class CatalogDtos {
                     p.getBrand() == null
                             ? null
                             : new NamedRef(p.getBrand().getId(), p.getBrand().getName(), p.getBrand().getSlug()),
-                    new NamedRef(p.getCategory().getId(), p.getCategory().getName(), p.getCategory().getSlug()),
+                    NamedRef.of(p.getCategory()),
                     p.getPetType(),
                     p.getImages().isEmpty() ? null : p.getImages().get(0),
                     Money.of(p.getMinPrice()),
@@ -132,7 +136,7 @@ public final class CatalogDtos {
                     p.getBrand() == null
                             ? null
                             : new NamedRef(p.getBrand().getId(), p.getBrand().getName(), p.getBrand().getSlug()),
-                    new NamedRef(p.getCategory().getId(), p.getCategory().getName(), p.getCategory().getSlug()),
+                    NamedRef.of(p.getCategory()),
                     new NamedRef(p.getVendor().getId(), p.getVendor().getName(), p.getVendor().getSlug()),
                     p.getRating().doubleValue(),
                     p.getRatingCount(),

@@ -21,4 +21,7 @@ public class Brand extends BaseEntity {
 
     @Column(name = "logo_url", length = 500)
     private String logoUrl;
+
+    @Column(name = "sort_order", nullable = false)
+    private int sortOrder;
 }

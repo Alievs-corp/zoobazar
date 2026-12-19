@@ -1,12 +1,14 @@
 package az.zoobazar.catalog;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import az.zoobazar.config.JpaAuditingConfig;
 import az.zoobazar.vendor.Vendor;
 import az.zoobazar.vendor.VendorRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -188,5 +190,32 @@ class ProductSpecificationsTest {
         assertThat(ProductSort.parse("price-asc")).isEqualTo(ProductSort.PRICE_ASC);
         assertThat(ProductSort.parse("nonsense")).isEqualTo(ProductSort.NEWEST);
         assertThat(ProductSort.parse(null)).isEqualTo(ProductSort.NEWEST);
+    }
+
+    @Test
+    void countsProductsPerCategoryAndBrand() {
+        products.flush();
+
+        assertThat(products.countByCategory())
+                .extracting(IdCount::getId, IdCount::getTotal)
+                .contains(
+                        tuple(cats.getId(), 2L),
+                        tuple(dogs.getId(), 2L),
+                        tuple(dogFood.getId(), 1L));
+        assertThat(products.countByBrand())
+                .extracting(IdCount::getId, IdCount::getTotal)
+                .containsExactly(tuple(royal.getId(), 1L));
+        assertThat(products.existsByBrandId(royal.getId())).isTrue();
+    }
+
+    @Test
+    void categoryNamesAndBrandOrderSurviveARoundTrip() {
+        dogs.setNameTranslations(Map.of("az", "Itlər", "ru", "Собаки"));
+        royal.setSortOrder(3);
+        categories.saveAndFlush(dogs);
+        brands.saveAndFlush(royal);
+
+        assertThat(categories.findById(dogs.getId()).orElseThrow().getNameTranslations()).containsEntry("ru", "Собаки");
+        assertThat(brands.findAllByOrderBySortOrderAscNameAsc()).last().extracting(Brand::getSortOrder).isEqualTo(3);
     }
 }

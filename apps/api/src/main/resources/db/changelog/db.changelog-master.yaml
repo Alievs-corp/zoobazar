@@ -11,3 +11,5 @@ databaseChangeLog:
       file: db/changelog/changes/005-engagement-content-audit.yaml
   - include:
       file: db/changelog/changes/006-product-translations.yaml
+  - include:
+      file: db/changelog/changes/007-category-names-brand-order.yaml
