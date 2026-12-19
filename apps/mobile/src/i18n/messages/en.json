@@ -322,8 +322,12 @@
       "wobble": "Sticker wobble",
       "skeleton": "Skeleton to content",
       "countUp": "Count-up",
-      "celebration": "Order confirmed"
+      "celebration": "Order confirmed",
+      "cartLine": "Cart line",
+      "accordion": "Accordion",
+      "parallax": "Page-level parallax"
     },
+    "removeLine": "Remove",
     "typeSample": "Dinner is served",
     "scriptSample": "yum!",
     "shopNow": "Shop Now",

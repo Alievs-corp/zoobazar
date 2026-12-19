@@ -322,8 +322,12 @@
       "wobble": "Покачивание стикера",
       "skeleton": "Скелетон и контент",
       "countUp": "Счёт",
-      "celebration": "Заказ подтверждён"
+      "celebration": "Заказ подтверждён",
+      "cartLine": "Строка корзины",
+      "accordion": "Аккордеон",
+      "parallax": "Параллакс страницы"
     },
+    "removeLine": "Удалить",
     "typeSample": "Ужин подан",
     "scriptSample": "вкусно!",
     "shopNow": "В магазин",

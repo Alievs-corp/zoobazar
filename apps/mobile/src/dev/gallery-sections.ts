@@ -27,6 +27,9 @@ export const GALLERY_SECTIONS = [
   { id: 'skeleton', group: 'motion', spec: 'Skeleton to content', covers: ['Skeleton', 'FadeIn'] },
   { id: 'countUp', group: 'motion', spec: 'Count-up', covers: ['CountUp', 'ProgressBar'] },
   { id: 'celebration', group: 'motion', spec: 'Order confirmed', covers: ['Celebration'] },
+  { id: 'cartLine', group: 'motion', spec: 'Cart line', covers: ['RollNumber', 'CollapseItem'] },
+  { id: 'accordion', group: 'motion', spec: 'Accordion', covers: ['Accordion'] },
+  { id: 'parallax', group: 'motion', spec: 'Page-level parallax', covers: ['ParallaxScrollView', 'ParallaxLayer'] },
 ] as const satisfies readonly GallerySection[];
 
 export type GallerySectionId = (typeof GALLERY_SECTIONS)[number]['id'];

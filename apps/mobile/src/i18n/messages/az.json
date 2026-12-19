@@ -322,8 +322,12 @@
       "wobble": "Stiker yırğalanması",
       "skeleton": "Skeletdən məzmuna",
       "countUp": "Sayğac",
-      "celebration": "Sifariş təsdiqləndi"
+      "celebration": "Sifariş təsdiqləndi",
+      "cartLine": "Səbət sətri",
+      "accordion": "Akkordeon",
+      "parallax": "Səhifə parallaksı"
     },
+    "removeLine": "Sil",
     "typeSample": "Nahar hazırdır",
     "scriptSample": "ləzzətli!",
     "shopNow": "Alış-veriş et",

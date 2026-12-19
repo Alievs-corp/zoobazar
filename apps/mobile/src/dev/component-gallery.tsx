@@ -4,15 +4,20 @@ import { Stack } from 'expo-router';
 import { Bag2, Home2 } from 'iconsax-react-nativejs';
 import { Band } from '../components/band';
 import { Chip, PillButton } from '../components/button';
+import { ImageBackdrop } from '../components/image-backdrop';
 import { Card } from '../components/card';
 import { CartBadge } from '../components/cart-badge';
 import { MarqueeStrips } from '../components/home/marquee-strips';
 import {
+  Accordion,
   BounceOnChange,
   Celebration,
+  CollapseItem,
   CountUp,
   FadeIn,
   FadeUp,
+  ParallaxLayer,
+  ParallaxScrollView,
   PressableScale,
   ProgressBar,
   Sheet,
@@ -342,6 +347,56 @@ function CelebrationDemo({ replay }: DemoProps) {
   );
 }
 
+const DEMO_LINES = ['first', 'second'] as const;
+const PARALLAX_VIEW = 200;
+const PARALLAX_LAYER = 160;
+
+function CartLineDemo({ t, replay }: DemoProps) {
+  const [quantity, setQuantity] = useState(1);
+  const [lines, setLines] = useState<readonly string[]>(DEMO_LINES);
+  useEffect(() => {
+    setQuantity(1);
+    setLines(DEMO_LINES);
+  }, [replay]);
+  return (
+    <View style={styles.stack}>
+      <QuantityStepper value={quantity} onChange={setQuantity} roll />
+      {lines.map((line) => (
+        <CollapseItem key={line}>
+          <Row>
+            <Body style={styles.grow}>{t('cardTitle')}</Body>
+            <Chip label={t('removeLine')} onPress={() => setLines((current) => current.filter((entry) => entry !== line))} />
+          </Row>
+        </CollapseItem>
+      ))}
+    </View>
+  );
+}
+
+function AccordionDemo({ t }: DemoProps) {
+  return (
+    <Accordion title={<CardTitle>{t('cardTitle')}</CardTitle>} label={t('cardTitle')}>
+      <Body tone="muted">{t('cardBody')}</Body>
+    </Accordion>
+  );
+}
+
+function ParallaxDemo({ t }: DemoProps) {
+  return (
+    <ParallaxScrollView nestedScrollEnabled style={styles.parallax}>
+      <ParallaxLayer height={PARALLAX_LAYER}>
+        <ImageBackdrop backdrop="orange" imageUrl={null} style={styles.parallaxImage} />
+      </ParallaxLayer>
+      <View style={styles.parallaxBody}>
+        <CardTitle>{t('cardTitle')}</CardTitle>
+        <Body tone="muted">{t('cardBody')}</Body>
+        <Body tone="muted">{t('cardBody')}</Body>
+        <Body tone="muted">{t('cardBody')}</Body>
+      </View>
+    </ParallaxScrollView>
+  );
+}
+
 const DEMOS: Readonly<Record<GallerySectionId, ComponentType<DemoProps>>> = {
   colours: ColoursDemo,
   typography: TypographyDemo,
@@ -362,6 +417,9 @@ const DEMOS: Readonly<Record<GallerySectionId, ComponentType<DemoProps>>> = {
   skeleton: SkeletonDemo,
   countUp: CountUpDemo,
   celebration: CelebrationDemo,
+  cartLine: CartLineDemo,
+  accordion: AccordionDemo,
+  parallax: ParallaxDemo,
 };
 
 export function ComponentGallery() {
@@ -415,4 +473,8 @@ const styles = StyleSheet.create({
   sheetBody: { padding: spacing[4], gap: spacing[3] },
   tab: { alignItems: 'center', gap: spacing[1], alignSelf: 'flex-start', padding: spacing[2] },
   centre: { alignItems: 'center' },
+  grow: { flex: 1 },
+  parallax: { height: PARALLAX_VIEW, borderRadius: radius.xl },
+  parallaxImage: { height: PARALLAX_LAYER * 2 },
+  parallaxBody: { padding: spacing[4], gap: spacing[2] },
 });
