@@ -9,3 +9,7 @@ export const MARQUEE_LOOP_MS = 30000;
 export const SEARCH_MIN_LENGTH = 2;
 
 export const RECENT_SEARCH_LIMIT = 6;
+
+export const SEARCH_DEBOUNCE_MS = 250;
+
+export const SEARCH_RESULT_PAGE_SIZE = 6;

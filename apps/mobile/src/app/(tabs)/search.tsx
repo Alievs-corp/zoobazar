@@ -1,20 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { CloseCircle, SearchNormal1 } from 'iconsax-react-nativejs';
 import { useCategories, useProducts, useTrending } from '../../api/queries';
-import { Chip } from '../../components/button';
+import { Chip, PillButton } from '../../components/button';
 import { FadeIn, Skeleton } from '../../components/motion';
 import { ProductTile } from '../../components/product-tile';
 import { EmptyState } from '../../components/states';
 import { Label, Title } from '../../components/text';
 import { TextField } from '../../components/text-field';
-import { SEARCH_MIN_LENGTH } from '../../content/constants';
+import { SEARCH_DEBOUNCE_MS, SEARCH_RESULT_PAGE_SIZE } from '../../content/constants';
 import { useT } from '../../lib/i18n';
 import { forgetSearches, readRecent, rememberSearch } from '../../lib/recent-searches';
+import { isSearchable, matchCategories, normalizeSearchTerm } from '../../lib/search';
+import { useDebouncedValue } from '../../lib/use-debounced-value';
 import { colors, radius, size, spacing } from '../../theme';
 
-const DEBOUNCE_MS = 250;
 const GAP = spacing[3];
 
 export default function SearchScreen() {
@@ -23,7 +24,6 @@ export default function SearchScreen() {
   const { width } = useWindowDimensions();
   const input = useRef<TextInput>(null);
   const [text, setText] = useState('');
-  const [term, setTerm] = useState('');
   const [recent, setRecent] = useState<readonly string[]>(() => readRecent());
   const trending = useTrending();
   const { categories } = useCategories();
@@ -35,26 +35,32 @@ export default function SearchScreen() {
     }, []),
   );
 
-  useEffect(() => {
-    const timer = setTimeout(() => setTerm(text.trim()), DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [text]);
+  const [submitted, setSubmitted] = useState<string | null>(null);
+  const debounced = useDebouncedValue(normalizeSearchTerm(text), SEARCH_DEBOUNCE_MS);
+  const term = submitted ?? debounced;
 
-  const active = term.length >= SEARCH_MIN_LENGTH;
-  const query = useMemo(() => ({ q: term }), [term]);
-  const { products, isLoading } = useProducts(query, active);
+  const active = isSearchable(term);
+  const query = useMemo(() => ({ q: term, size: SEARCH_RESULT_PAGE_SIZE }), [term]);
+  const { products, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useProducts(query, active);
 
-  const matchingCategories = useMemo(
-    () => (active ? categories.filter((category) => category.name.toLowerCase().includes(term.toLowerCase())) : []),
-    [active, categories, term],
-  );
+  const matchingCategories = useMemo(() => matchCategories(categories, term), [categories, term]);
 
   const tileWidth = Math.floor((width - spacing[4] * 2 - GAP) / 2);
 
-  const submit = (value: string) => {
+  const changeText = (value: string) => {
     setText(value);
-    setTerm(value.trim());
-    setRecent(rememberSearch(value));
+    setSubmitted(null);
+  };
+
+  const submit = (value: string) => {
+    const clean = normalizeSearchTerm(value);
+    setText(clean);
+    setSubmitted(clean);
+    if (isSearchable(clean)) setRecent(rememberSearch(clean));
+  };
+
+  const rememberTerm = () => {
+    if (active) setRecent(rememberSearch(term));
   };
 
   const clearRecent = () => {
@@ -63,12 +69,17 @@ export default function SearchScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      contentContainerStyle={styles.content}
+    >
       <View>
         <TextField
           ref={input}
           value={text}
-          onChangeText={setText}
+          onChangeText={changeText}
           placeholder={t('placeholder')}
           returnKeyType="search"
           onSubmitEditing={() => submit(text)}
@@ -78,7 +89,7 @@ export default function SearchScreen() {
           {text === '' ? (
             <SearchNormal1 size={size.iconMd} color={colors.stone} variant="Linear" />
           ) : (
-            <Pressable accessibilityRole="button" accessibilityLabel={t('clear')} onPress={() => setText('')}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('clear')} onPress={() => changeText('')}>
               <CloseCircle size={size.iconMd} color={colors.stone} variant="Bold" />
             </Pressable>
           )}
@@ -95,7 +106,10 @@ export default function SearchScreen() {
                   <Chip
                     key={category.id}
                     label={category.name}
-                    onPress={() => router.navigate({ pathname: '/shop', params: { pet: category.petType ?? 'ALL' } })}
+                    onPress={() => {
+                      rememberTerm();
+                      router.navigate({ pathname: '/shop', params: { pet: category.petType ?? 'ALL' } });
+                    }}
                   />
                 ))}
               </View>
@@ -112,11 +126,29 @@ export default function SearchScreen() {
             ) : products.length === 0 ? (
               <EmptyState title={t('noResults')} detail={t('noResultsDetail')} />
             ) : (
-              <FadeIn style={styles.grid}>
-                {products.map((product) => (
-                  <ProductTile key={product.id} product={product} width={tileWidth} variant="grid" />
-                ))}
-              </FadeIn>
+              <View style={styles.group}>
+                <FadeIn style={styles.grid}>
+                  {products.map((product) => (
+                    <ProductTile
+                      key={product.id}
+                      product={product}
+                      width={tileWidth}
+                      variant="grid"
+                      onOpen={rememberTerm}
+                    />
+                  ))}
+                </FadeIn>
+                {hasNextPage ? (
+                  <PillButton
+                    label={t('showMore')}
+                    variant="outline"
+                    busy={isFetchingNextPage}
+                    onPress={() => {
+                      if (!isFetchingNextPage) fetchNextPage();
+                    }}
+                  />
+                ) : null}
+              </View>
             )}
           </View>
         </View>

@@ -21,9 +21,10 @@ export interface ProductTileProps {
   readonly product: ProductSummary;
   readonly width: number;
   readonly variant: 'shelf' | 'grid';
+  readonly onOpen?: () => void;
 }
 
-export function ProductTile({ product, width, variant }: ProductTileProps) {
+export function ProductTile({ product, width, variant, onOpen }: ProductTileProps) {
   const t = useT();
   const router = useRouter();
   const add = useCart((state) => state.add);
@@ -36,7 +37,10 @@ export function ProductTile({ product, width, variant }: ProductTileProps) {
       ? t('home.startingAt', { price: formatMoney(product.price) })
       : formatMoney(product.price);
 
-  const open = () => router.push({ pathname: '/product/[slug]', params: { slug: product.slug } });
+  const open = () => {
+    onOpen?.();
+    router.push({ pathname: '/product/[slug]', params: { slug: product.slug } });
+  };
 
   const quickAdd = () => {
     add(lineFromSummary(product), 1);
