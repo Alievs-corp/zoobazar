@@ -7,6 +7,7 @@ import { useT } from '../lib/i18n';
 import { productSearchParams } from '../lib/catalog-filters';
 import { applyHomeContent, parseAnnouncement, parseHomeBlocks } from '../lib/home-content';
 import { useLocale } from '../lib/locale';
+import { withBackdrop, withPageBackdrops } from './backdrop';
 import { apiRequest } from './client';
 import type {
   Category,
@@ -51,7 +52,7 @@ export function useHomeContent() {
     queries: (blocks.shelves ?? []).map((spec) => ({
       queryKey: queryKeys.shelf(spec.query, locale),
       queryFn: () =>
-        apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(spec.query, 0) }),
+        apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(spec.query, 0) }).then(withPageBackdrops),
     })),
   });
 
@@ -105,7 +106,7 @@ export function useProducts(query: ProductQuery, enabled: boolean = true) {
     enabled,
     initialPageParam: 0,
     queryFn: ({ pageParam }) =>
-      apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(query, pageParam) }),
+      apiRequest<Page<ProductSummary>>('/products', { query: productSearchParams(query, pageParam) }).then(withPageBackdrops),
     getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
   });
 
@@ -132,7 +133,7 @@ export function useProduct(slug: string) {
   const locale = useLocale();
   const query = useQuery({
     queryKey: queryKeys.product(slug, locale),
-    queryFn: () => apiRequest<ProductDetail>(`/products/${encodeURIComponent(slug)}`),
+    queryFn: () => apiRequest<ProductDetail>(`/products/${encodeURIComponent(slug)}`).then(withBackdrop),
   });
   const product: ProductDetail | null = query.data ?? (query.isError ? findMockProduct(slug) : null);
   return { product, isLoading: query.isPending };

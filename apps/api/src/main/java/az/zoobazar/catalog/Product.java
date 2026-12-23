@@ -18,9 +18,11 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -97,6 +99,12 @@ public class Product extends BaseEntity {
     public void removeVariant(ProductVariant variant) {
         variants.remove(variant);
         recalculateMinPrice();
+    }
+
+    public Optional<ProductVariant> defaultVariant() {
+        return variants.stream()
+                .filter(ProductVariant::isActive)
+                .min(Comparator.comparing(ProductVariant::getPrice).thenComparing(ProductVariant::getSku));
     }
 
     public void recalculateMinPrice() {
