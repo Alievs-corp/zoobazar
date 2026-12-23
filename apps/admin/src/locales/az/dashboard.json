@@ -1,0 +1,26 @@
+{
+  "title": "İdarə paneli",
+  "subtitle": "Seçilmiş dövrdə mağazanın vəziyyəti",
+  "stats": {
+    "revenue": "Gəlir",
+    "orders": "Sifarişlər",
+    "customers": "Müştərilər",
+    "averageOrder": "Orta sifariş"
+  },
+  "charts": { "sales": "Satışlar", "topProducts": "Ən çox satılan məhsullar (ədəd)" },
+  "lowStock": {
+    "title": "Azalan stok",
+    "product": "Məhsul",
+    "sku": "SKU",
+    "stock": "Stok",
+    "empty": "Bütün variantların stoku kifayətdir"
+  },
+  "recentOrders": {
+    "title": "Son sifarişlər",
+    "viewAll": "Hamısına bax",
+    "number": "Sifariş",
+    "customer": "Müştəri",
+    "status": "Status",
+    "total": "Cəmi"
+  }
+}

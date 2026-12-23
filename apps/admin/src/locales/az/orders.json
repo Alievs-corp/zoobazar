@@ -1,0 +1,42 @@
+{
+  "title": "Sifarişlər",
+  "subtitle": "Müştəri sifarişlərini izləyin və icra edin",
+  "searchPlaceholder": "Nömrə və ya müştəri üzrə axtar",
+  "allStatuses": "Bütün statuslar",
+  "columns": {
+    "number": "Sifariş",
+    "customer": "Müştəri",
+    "status": "Status",
+    "payment": "Ödəniş",
+    "items": "Məhsul sayı",
+    "total": "Cəmi",
+    "createdAt": "Tarix"
+  },
+  "emptyTitle": "Sifariş tapılmadı",
+  "emptyDescription": "Müştərilər sifariş verdikcə burada görünəcək.",
+  "statusUpdated": "Sifariş statusu yeniləndi",
+  "statusUpdateFailed": "Statusu yeniləmək mümkün olmadı",
+  "detail": {
+    "title": "Sifariş",
+    "items": "Məhsullar",
+    "product": "Məhsul",
+    "vendor": "Satıcı",
+    "unitPrice": "Vahid qiymət",
+    "quantity": "Say",
+    "lineTotal": "Cəmi",
+    "subtotal": "Aralıq cəm",
+    "discount": "Endirim",
+    "deliveryFee": "Çatdırılma",
+    "total": "Yekun",
+    "customer": "Müştəri və çatdırılma",
+    "status": "Status",
+    "changeStatus": "Statusu dəyiş",
+    "apply": "Tətbiq et",
+    "finalStatus": "Sifariş yekun vəziyyətdədir.",
+    "timeline": "Gedişat",
+    "confirmTitle": "Sifariş statusunu dəyiş",
+    "confirmDescription": "Sifariş bu statusa keçiriləcək: {{status}}.",
+    "back": "Sifarişlərə qayıt",
+    "loadFailed": "Sifarişi yükləmək mümkün olmadı"
+  }
+}

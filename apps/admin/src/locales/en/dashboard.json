@@ -1,0 +1,26 @@
+{
+  "title": "Dashboard",
+  "subtitle": "How the shop is doing in the selected period",
+  "stats": {
+    "revenue": "Revenue",
+    "orders": "Orders",
+    "customers": "Customers",
+    "averageOrder": "Average order"
+  },
+  "charts": { "sales": "Sales", "topProducts": "Top products (units)" },
+  "lowStock": {
+    "title": "Low stock",
+    "product": "Product",
+    "sku": "SKU",
+    "stock": "Stock",
+    "empty": "All variants are well stocked"
+  },
+  "recentOrders": {
+    "title": "Recent orders",
+    "viewAll": "View all",
+    "number": "Order",
+    "customer": "Customer",
+    "status": "Status",
+    "total": "Total"
+  }
+}
