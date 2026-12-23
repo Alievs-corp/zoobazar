@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ContentService {
 
-    private static final List<ContentType> HOME_TYPES = List.of(ContentType.HERO, ContentType.SHELF, ContentType.MARQUEE);
+    private static final List<ContentType> HOME_TYPES = List.of(ContentType.HERO, ContentType.SHELF, ContentType.MARQUEE, ContentType.FOOTER);
 
     private final ContentBlockRepository blocks;
     private final ObjectMapper mapper;
