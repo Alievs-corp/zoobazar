@@ -1,0 +1,41 @@
+{
+  "label": "Əsas naviqasiya",
+  "expand": "Yan paneli aç",
+  "collapse": "Yan paneli yığ",
+  "openMenu": "Menyunu aç",
+  "groups": {
+    "overview": "Ümumi",
+    "sales": "Satış",
+    "catalogue": "Kataloq",
+    "people": "İnsanlar",
+    "marketing": "Marketinq",
+    "operations": "Əməliyyatlar",
+    "system": "Sistem"
+  },
+  "items": {
+    "dashboard": "İdarə paneli",
+    "orders": "Sifarişlər",
+    "subOrders": "Alt sifarişlər",
+    "payments": "Ödənişlər",
+    "payouts": "Ödəmələr",
+    "refunds": "Geri qaytarmalar",
+    "products": "Məhsullar",
+    "categories": "Kateqoriyalar",
+    "brands": "Brendlər",
+    "inventory": "Anbar",
+    "customers": "Müştərilər",
+    "vendors": "Satıcılar",
+    "reviews": "Rəylər",
+    "coupons": "Kuponlar",
+    "content": "Kontent",
+    "contentHome": "Ana səhifə qurucusu",
+    "contentAnnouncement": "Elan",
+    "contentPages": "Səhifələr",
+    "notifications": "Bildirişlər",
+    "deliveryZones": "Çatdırılma zonaları",
+    "reports": "Hesabatlar",
+    "staff": "Əməkdaşlar və rollar",
+    "settings": "Parametrlər",
+    "auditLog": "Audit jurnalı"
+  }
+}

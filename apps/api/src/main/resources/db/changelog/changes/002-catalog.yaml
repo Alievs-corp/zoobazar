@@ -1,0 +1,420 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-vendors
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: vendors
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_vendors
+              - column:
+                  name: owner_id
+                  type: uuid
+              - column:
+                  name: name
+                  type: varchar(160)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: logo_url
+                  type: varchar(500)
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: "PENDING"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: commission_rate
+                  type: decimal(5,2)
+                  defaultValueNumeric: 10.00
+                  constraints:
+                    nullable: false
+              - column:
+                  name: contact_phone
+                  type: varchar(20)
+              - column:
+                  name: contact_email
+                  type: varchar(255)
+              - column:
+                  name: bank_details_ref
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: vendors
+            columnNames: slug
+            constraintName: uq_vendors_slug
+        - addForeignKeyConstraint:
+            baseTableName: vendors
+            baseColumnNames: owner_id
+            constraintName: fk_vendors_owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            indexName: uq_vendors_owner
+            tableName: vendors
+            unique: true
+            columns:
+              - column:
+                  name: owner_id
+  - changeSet:
+      id: 002-categories
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: categories
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_categories
+              - column:
+                  name: parent_id
+                  type: uuid
+              - column:
+                  name: name
+                  type: varchar(160)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image_url
+                  type: varchar(500)
+              - column:
+                  name: sort_order
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: pet_type
+                  type: varchar(20)
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: categories
+            columnNames: slug
+            constraintName: uq_categories_slug
+        - addForeignKeyConstraint:
+            baseTableName: categories
+            baseColumnNames: parent_id
+            constraintName: fk_categories_parent_id
+            referencedTableName: categories
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_categories_parent
+            tableName: categories
+            unique: false
+            columns:
+              - column:
+                  name: parent_id
+  - changeSet:
+      id: 002-brands
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: brands
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_brands
+              - column:
+                  name: name
+                  type: varchar(160)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: logo_url
+                  type: varchar(500)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: brands
+            columnNames: slug
+            constraintName: uq_brands_slug
+  - changeSet:
+      id: 002-products
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: products
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_products
+              - column:
+                  name: vendor_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: brand_id
+                  type: uuid
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(280)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(4000)
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: "DRAFT"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: pet_type
+                  type: varchar(20)
+              - column:
+                  name: images
+                  type: text
+              - column:
+                  name: attributes
+                  type: text
+              - column:
+                  name: rating
+                  type: decimal(3,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rating_count
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: min_price
+                  type: decimal(12,2)
+                  defaultValueNumeric: 0.00
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: products
+            columnNames: slug
+            constraintName: uq_products_slug
+        - addForeignKeyConstraint:
+            baseTableName: products
+            baseColumnNames: vendor_id
+            constraintName: fk_products_vendor_id
+            referencedTableName: vendors
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - addForeignKeyConstraint:
+            baseTableName: products
+            baseColumnNames: category_id
+            constraintName: fk_products_category_id
+            referencedTableName: categories
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - addForeignKeyConstraint:
+            baseTableName: products
+            baseColumnNames: brand_id
+            constraintName: fk_products_brand_id
+            referencedTableName: brands
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            indexName: idx_products_vendor
+            tableName: products
+            unique: false
+            columns:
+              - column:
+                  name: vendor_id
+        - createIndex:
+            indexName: idx_products_category
+            tableName: products
+            unique: false
+            columns:
+              - column:
+                  name: category_id
+        - createIndex:
+            indexName: idx_products_brand
+            tableName: products
+            unique: false
+            columns:
+              - column:
+                  name: brand_id
+        - createIndex:
+            indexName: idx_products_status_price
+            tableName: products
+            unique: false
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: min_price
+        - createIndex:
+            indexName: idx_products_pet_type
+            tableName: products
+            unique: false
+            columns:
+              - column:
+                  name: pet_type
+  - changeSet:
+      id: 002-product_variants
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: product_variants
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_product_variants
+              - column:
+                  name: product_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sku
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(160)
+              - column:
+                  name: price
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: compare_at_price
+                  type: decimal(12,2)
+              - column:
+                  name: stock
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: weight
+                  type: decimal(8,3)
+              - column:
+                  name: barcode
+                  type: varchar(64)
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: product_variants
+            columnNames: sku
+            constraintName: uq_product_variants_sku
+        - addForeignKeyConstraint:
+            baseTableName: product_variants
+            baseColumnNames: product_id
+            constraintName: fk_product_variants_product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_variants_product
+            tableName: product_variants
+            unique: false
+            columns:
+              - column:
+                  name: product_id

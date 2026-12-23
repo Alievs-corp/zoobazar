@@ -1,0 +1,41 @@
+{
+  "label": "Main navigation",
+  "expand": "Expand sidebar",
+  "collapse": "Collapse sidebar",
+  "openMenu": "Open menu",
+  "groups": {
+    "overview": "Overview",
+    "sales": "Sales",
+    "catalogue": "Catalogue",
+    "people": "People",
+    "marketing": "Marketing",
+    "operations": "Operations",
+    "system": "System"
+  },
+  "items": {
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "subOrders": "Sub-orders",
+    "payments": "Payments",
+    "payouts": "Payouts",
+    "refunds": "Refunds",
+    "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
+    "inventory": "Inventory",
+    "customers": "Customers",
+    "vendors": "Vendors",
+    "reviews": "Reviews",
+    "coupons": "Coupons",
+    "content": "Content",
+    "contentHome": "Home builder",
+    "contentAnnouncement": "Announcement",
+    "contentPages": "Pages",
+    "notifications": "Notifications",
+    "deliveryZones": "Delivery zones",
+    "reports": "Reports",
+    "staff": "Staff and roles",
+    "settings": "Settings",
+    "auditLog": "Audit log"
+  }
+}

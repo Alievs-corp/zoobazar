@@ -1,0 +1,115 @@
+{
+  "app": { "name": "ZooBazar" },
+  "actions": {
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et",
+    "delete": "Sil",
+    "confirm": "Təsdiqlə",
+    "close": "Bağla",
+    "retry": "Yenidən cəhd et",
+    "signOut": "Çıxış"
+  },
+  "states": {
+    "errorTitle": "Xəta baş verdi",
+    "errorDescription": "Məlumatları yükləmək mümkün olmadı.",
+    "emptyTitle": "Hələ heç nə yoxdur",
+    "emptyDescription": "Seçilmiş filtrlərə uyğun qeyd tapılmadı."
+  },
+  "table": {
+    "searchPlaceholder": "Axtar",
+    "selected_one": "{{count}} seçildi",
+    "selected_other": "{{count}} seçildi",
+    "columns": "Sütunlar",
+    "toggleColumns": "Sütunları göstər/gizlət",
+    "exportCsv": "CSV ixrac",
+    "selectAll": "Bütün sətirləri seç",
+    "selectRow": "Sətri seç",
+    "showing": "{{total}} nəticədən {{from}}-{{to}} göstərilir",
+    "rowsPerPage": "Səhifədə sətir",
+    "previous": "Əvvəlki səhifə",
+    "next": "Növbəti səhifə",
+    "pageOf": "Səhifə {{page}} / {{total}}"
+  },
+  "breadcrumbs": { "label": "Naviqasiya yolu", "new": "Yeni", "import": "İdxal", "details": "Ətraflı" },
+  "topbar": {
+    "searchPlaceholder": "Məhsul və ya sifariş axtar",
+    "language": "Dil",
+    "notifications": "Bildirişlər",
+    "noNotifications": "Yeni bildiriş yoxdur",
+    "userMenu": "İstifadəçi menyusu"
+  },
+  "roles": { "ADMIN": "Administrator", "STAFF": "Əməkdaş", "VENDOR": "Satıcı", "USER": "Alıcı" },
+  "locales": { "az": "Azərbaycanca", "en": "İngiliscə", "ru": "Rusca" },
+  "validation": {
+    "required": "Bu sahə məcburidir",
+    "email": "Düzgün e-poçt ünvanı daxil edin",
+    "phone": "Ölkə kodu ilə telefon nömrəsi daxil edin",
+    "otp": "Mesajdakı kodu daxil edin",
+    "money": "12.50 kimi məbləğ daxil edin",
+    "number": "Rəqəm daxil edin",
+    "integer": "Tam ədəd daxil edin",
+    "min0": "Mənfi ola bilməz",
+    "slug": "Kiçik hərflər, rəqəmlər və defis istifadə edin",
+    "variantRequired": "Ən azı bir variant əlavə edin",
+    "url": "https:// ilə başlayan ünvan daxil edin",
+    "tooLong": "Bu mətn çox uzundur",
+    "tooMany": "Bu siyahı çox uzundur",
+    "shelfSize": "1-dən 20-dək seçin",
+    "marqueeEmpty": "Qara və ya mavi zolağa mətn əlavə edin",
+    "endsAfterStart": "Bitmə vaxtı başlamadan sonra olmalıdır",
+    "slugTaken": "Bu slug artıq başqa məhsulda istifadə olunur",
+    "skuTaken": "Variantın SKU-su artıq başqa məhsulda istifadə olunur",
+    "notFound": "Artıq mövcud deyil; başqasını seçin",
+    "tooSmall": "Dəyər çox kiçikdir",
+    "tooLarge": "Dəyər çox böyükdür",
+    "vendorRequired": "Satıcı seçin"
+  },
+  "richText": { "toolbar": "Mətn formatı", "bold": "B", "italic": "I", "list": "Siyahı" },
+  "imageUploader": {
+    "tooLarge": "Şəkillər 5 MB-dan böyük olmamalıdır",
+    "failed": "Yükləmə alınmadı",
+    "remove": "Şəkli sil",
+    "uploading": "Yüklənir",
+    "add": "Şəkil əlavə et"
+  },
+  "dateRange": { "from": "Başlanğıc", "to": "Son" },
+  "productStatus": { "DRAFT": "Qaralama", "ACTIVE": "Aktiv", "ARCHIVED": "Arxivlənib" },
+  "orderStatus": {
+    "PENDING_PAYMENT": "Ödəniş gözlənilir",
+    "PAID": "Ödənilib",
+    "PROCESSING": "Hazırlanır",
+    "SHIPPED": "Göndərilib",
+    "DELIVERED": "Çatdırılıb",
+    "COMPLETED": "Tamamlanıb",
+    "CANCELLED": "Ləğv edilib",
+    "REFUND_REQUESTED": "Geri qaytarma tələbi",
+    "REFUNDED": "Geri qaytarılıb"
+  },
+  "paymentStatus": {
+    "CREATED": "Yaradılıb",
+    "PENDING": "Gözləyir",
+    "SUCCEEDED": "Uğurlu",
+    "FAILED": "Uğursuz",
+    "EXPIRED": "Vaxtı bitib"
+  },
+  "subOrderStatus": {
+    "NEW": "Yeni",
+    "ACCEPTED": "Qəbul edilib",
+    "PACKED": "Qablaşdırılıb",
+    "SHIPPED": "Göndərilib",
+    "DELIVERED": "Çatdırılıb",
+    "REJECTED": "Rədd edilib"
+  },
+  "petType": {
+    "DOG": "İtlər",
+    "CAT": "Pişiklər",
+    "BIRD": "Quşlar",
+    "FISH": "Balıqlar",
+    "SMALL_PET": "Xırda heyvanlar",
+    "REPTILE": "Sürünənlər"
+  },
+  "modules": {
+    "columns": { "id": "ID", "name": "Ad", "status": "Status", "createdAt": "Yaradılıb" },
+    "scaffoldNote": "{{endpoint}} ünvanına bağlı şablon"
+  }
+}

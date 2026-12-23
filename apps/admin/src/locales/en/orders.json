@@ -1,0 +1,42 @@
+{
+  "title": "Orders",
+  "subtitle": "Track and fulfil customer orders",
+  "searchPlaceholder": "Search by number or customer",
+  "allStatuses": "All statuses",
+  "columns": {
+    "number": "Order",
+    "customer": "Customer",
+    "status": "Status",
+    "payment": "Payment",
+    "items": "Items",
+    "total": "Total",
+    "createdAt": "Placed"
+  },
+  "emptyTitle": "No orders found",
+  "emptyDescription": "Orders will appear here as customers check out.",
+  "statusUpdated": "Order status updated",
+  "statusUpdateFailed": "Could not update the status",
+  "detail": {
+    "title": "Order",
+    "items": "Items",
+    "product": "Product",
+    "vendor": "Vendor",
+    "unitPrice": "Unit price",
+    "quantity": "Qty",
+    "lineTotal": "Line total",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "deliveryFee": "Delivery",
+    "total": "Total",
+    "customer": "Customer and delivery",
+    "status": "Status",
+    "changeStatus": "Change status",
+    "apply": "Apply",
+    "finalStatus": "This order is in a final state.",
+    "timeline": "Timeline",
+    "confirmTitle": "Change order status",
+    "confirmDescription": "The order will be moved to: {{status}}.",
+    "back": "Back to orders",
+    "loadFailed": "The order could not be loaded"
+  }
+}
