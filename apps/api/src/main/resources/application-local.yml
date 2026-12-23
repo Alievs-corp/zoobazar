@@ -1,0 +1,10 @@
+logging:
+  level:
+    az.zoobazar: DEBUG
+
+app:
+  payment:
+    epoint:
+      sandbox: true
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8081,http://localhost:19006}

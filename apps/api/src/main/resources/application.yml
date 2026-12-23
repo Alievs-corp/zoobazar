@@ -1,0 +1,69 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+  shutdown: graceful
+
+spring:
+  application:
+    name: zoobazar-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/zoobazar}
+    username: ${DB_USERNAME:zoobazar}
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-ttl: 1h
+    refresh-ttl: 30d
+  otp:
+    ttl: 5m
+    max-attempts: 5
+    max-requests: 3
+    request-window: 10m
+    length: 6
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  payment:
+    unpaid-ttl: 15m
+    epoint:
+      public-key: ${EPOINT_PUBLIC_KEY:}
+      private-key: ${EPOINT_PRIVATE_KEY:}
+      base-url: ${EPOINT_BASE_URL:https://epoint.az}
+      result-url: ${EPOINT_RESULT_URL:}
+      success-url: ${EPOINT_SUCCESS_URL:}
+      error-url: ${EPOINT_ERROR_URL:}
+  admin:
+    phone: ${ADMIN_PHONE:}
+    name: ${ADMIN_NAME:Administrator}

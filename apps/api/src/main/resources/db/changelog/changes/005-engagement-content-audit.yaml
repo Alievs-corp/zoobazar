@@ -1,0 +1,419 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-reviews
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: reviews
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_reviews
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rating
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: varchar(2000)
+              - column:
+                  name: images
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: "PENDING"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: reviews
+            columnNames: user_id, product_id
+            constraintName: uq_reviews_user_product
+        - addForeignKeyConstraint:
+            baseTableName: reviews
+            baseColumnNames: user_id
+            constraintName: fk_reviews_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: reviews
+            baseColumnNames: product_id
+            constraintName: fk_reviews_product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_reviews_product_status
+            tableName: reviews
+            unique: false
+            columns:
+              - column:
+                  name: product_id
+              - column:
+                  name: status
+  - changeSet:
+      id: 005-payouts
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: payouts
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_payouts
+              - column:
+                  name: vendor_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: period_start
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: period_end
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  defaultValue: "PENDING"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reference
+                  type: varchar(120)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: payouts
+            baseColumnNames: vendor_id
+            constraintName: fk_payouts_vendor_id
+            referencedTableName: vendors
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - createIndex:
+            indexName: idx_payouts_vendor
+            tableName: payouts
+            unique: false
+            columns:
+              - column:
+                  name: vendor_id
+  - changeSet:
+      id: 005-content_blocks
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: content_blocks
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_content_blocks
+              - column:
+                  name: block_key
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payload
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sort_order
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: starts_at
+                  type: timestamp with time zone
+              - column:
+                  name: ends_at
+                  type: timestamp with time zone
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: content_blocks
+            columnNames: block_key
+            constraintName: uq_content_blocks_block_key
+        - createIndex:
+            indexName: idx_content_blocks_type_active
+            tableName: content_blocks
+            unique: false
+            columns:
+              - column:
+                  name: type
+              - column:
+                  name: active
+  - changeSet:
+      id: 005-notifications
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: notifications
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_notifications
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: body
+                  type: varchar(1000)
+              - column:
+                  name: data
+                  type: text
+              - column:
+                  name: read_at
+                  type: timestamp with time zone
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: notifications
+            baseColumnNames: user_id
+            constraintName: fk_notifications_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_notifications_user_created
+            tableName: notifications
+            unique: false
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: created_at
+  - changeSet:
+      id: 005-device_tokens
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: device_tokens
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_device_tokens
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: token
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: platform
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: device_tokens
+            columnNames: token
+            constraintName: uq_device_tokens_token
+        - addForeignKeyConstraint:
+            baseTableName: device_tokens
+            baseColumnNames: user_id
+            constraintName: fk_device_tokens_user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_device_tokens_user
+            tableName: device_tokens
+            unique: false
+            columns:
+              - column:
+                  name: user_id
+  - changeSet:
+      id: 005-audit_logs
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: audit_logs
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_audit_logs
+              - column:
+                  name: actor_id
+                  type: uuid
+              - column:
+                  name: actor_role
+                  type: varchar(20)
+              - column:
+                  name: action
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: entity
+                  type: varchar(80)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: entity_id
+                  type: uuid
+              - column:
+                  name: before_json
+                  type: text
+              - column:
+                  name: after_json
+                  type: text
+              - column:
+                  name: ip
+                  type: varchar(64)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: audit_logs
+            baseColumnNames: actor_id
+            constraintName: fk_audit_logs_actor_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            indexName: idx_audit_entity
+            tableName: audit_logs
+            unique: false
+            columns:
+              - column:
+                  name: entity
+              - column:
+                  name: entity_id
+        - createIndex:
+            indexName: idx_audit_actor
+            tableName: audit_logs
+            unique: false
+            columns:
+              - column:
+                  name: actor_id
+        - createIndex:
+            indexName: idx_audit_created
+            tableName: audit_logs
+            unique: false
+            columns:
+              - column:
+                  name: created_at
