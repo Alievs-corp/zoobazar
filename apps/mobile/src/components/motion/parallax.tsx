@@ -10,9 +10,9 @@ import { useReducedMotion } from './use-reduced-motion';
 
 export const PARALLAX_FACTOR = 0.5;
 
-export function parallaxOffset(scrollY: number, factor: number = PARALLAX_FACTOR): number {
+export function parallaxOffset(scrollY: number, factor?: number): number {
   'worklet';
-  return scrollY > 0 ? scrollY * factor : 0;
+  return scrollY > 0 ? scrollY * (factor ?? PARALLAX_FACTOR) : 0;
 }
 
 const ScrollOffsetContext = createContext<SharedValue<number> | null>(null);
