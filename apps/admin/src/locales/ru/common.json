@@ -1,0 +1,117 @@
+{
+  "app": { "name": "ZooBazar" },
+  "actions": {
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "retry": "Повторить",
+    "signOut": "Выйти"
+  },
+  "states": {
+    "errorTitle": "Что-то пошло не так",
+    "errorDescription": "Не удалось загрузить данные.",
+    "emptyTitle": "Пока ничего нет",
+    "emptyDescription": "Нет записей, подходящих под текущие фильтры."
+  },
+  "table": {
+    "searchPlaceholder": "Поиск",
+    "selected_one": "Выбрано: {{count}}",
+    "selected_few": "Выбрано: {{count}}",
+    "selected_many": "Выбрано: {{count}}",
+    "selected_other": "Выбрано: {{count}}",
+    "columns": "Столбцы",
+    "toggleColumns": "Показать или скрыть столбцы",
+    "exportCsv": "Экспорт CSV",
+    "selectAll": "Выбрать все строки",
+    "selectRow": "Выбрать строку",
+    "showing": "Показано {{from}}-{{to}} из {{total}}",
+    "rowsPerPage": "Строк на странице",
+    "previous": "Предыдущая страница",
+    "next": "Следующая страница",
+    "pageOf": "Страница {{page}} из {{total}}"
+  },
+  "breadcrumbs": { "label": "Хлебные крошки", "new": "Новый", "import": "Импорт", "details": "Подробнее" },
+  "topbar": {
+    "searchPlaceholder": "Поиск товаров или заказов",
+    "language": "Язык",
+    "notifications": "Уведомления",
+    "noNotifications": "Новых уведомлений нет",
+    "userMenu": "Меню пользователя"
+  },
+  "roles": { "ADMIN": "Администратор", "STAFF": "Сотрудник", "VENDOR": "Продавец", "USER": "Покупатель" },
+  "locales": { "az": "Азербайджанский", "en": "Английский", "ru": "Русский" },
+  "validation": {
+    "required": "Обязательное поле",
+    "email": "Введите корректный адрес почты",
+    "phone": "Введите номер телефона с кодом страны",
+    "otp": "Введите код из сообщения",
+    "money": "Введите сумму, например 12.50",
+    "number": "Введите число",
+    "integer": "Введите целое число",
+    "min0": "Не может быть отрицательным",
+    "slug": "Используйте строчные буквы, цифры и дефисы",
+    "variantRequired": "Добавьте хотя бы один вариант",
+    "url": "Введите адрес, начинающийся с https://",
+    "tooLong": "Слишком длинный текст",
+    "tooMany": "Слишком длинный список",
+    "shelfSize": "Выберите от 1 до 20",
+    "marqueeEmpty": "Добавьте текст в чёрную или синюю ленту",
+    "endsAfterStart": "Окончание должно быть позже начала",
+    "slugTaken": "Этот slug уже используется другим товаром",
+    "skuTaken": "SKU варианта уже используется другим товаром",
+    "notFound": "Больше не существует; выберите другое",
+    "tooSmall": "Слишком маленькое значение",
+    "tooLarge": "Слишком большое значение",
+    "vendorRequired": "Выберите продавца"
+  },
+  "richText": { "toolbar": "Форматирование текста", "bold": "Ж", "italic": "К", "list": "Список" },
+  "imageUploader": {
+    "tooLarge": "Размер изображения не более 5 МБ",
+    "failed": "Не удалось загрузить",
+    "remove": "Удалить изображение",
+    "uploading": "Загрузка",
+    "add": "Добавить изображения"
+  },
+  "dateRange": { "from": "С", "to": "По" },
+  "productStatus": { "DRAFT": "Черновик", "ACTIVE": "Активен", "ARCHIVED": "В архиве" },
+  "orderStatus": {
+    "PENDING_PAYMENT": "Ожидает оплаты",
+    "PAID": "Оплачен",
+    "PROCESSING": "В обработке",
+    "SHIPPED": "Отправлен",
+    "DELIVERED": "Доставлен",
+    "COMPLETED": "Завершен",
+    "CANCELLED": "Отменен",
+    "REFUND_REQUESTED": "Запрошен возврат",
+    "REFUNDED": "Возвращен"
+  },
+  "paymentStatus": {
+    "CREATED": "Создан",
+    "PENDING": "Ожидает",
+    "SUCCEEDED": "Успешно",
+    "FAILED": "Ошибка",
+    "EXPIRED": "Истек"
+  },
+  "subOrderStatus": {
+    "NEW": "Новый",
+    "ACCEPTED": "Принят",
+    "PACKED": "Упакован",
+    "SHIPPED": "Отправлен",
+    "DELIVERED": "Доставлен",
+    "REJECTED": "Отклонен"
+  },
+  "petType": {
+    "DOG": "Собаки",
+    "CAT": "Кошки",
+    "BIRD": "Птицы",
+    "FISH": "Рыбы",
+    "SMALL_PET": "Мелкие животные",
+    "REPTILE": "Рептилии"
+  },
+  "modules": {
+    "columns": { "id": "ID", "name": "Название", "status": "Статус", "createdAt": "Создано" },
+    "scaffoldNote": "Заготовка, подключенная к {{endpoint}}"
+  }
+}

@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@zoobazar/design-tokens/theme.css";
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-family: var(--font-body);
+  }
+  body {
+    background-color: var(--color-surface-alt);
+    color: var(--color-ink);
+    margin: 0;
+  }
+}

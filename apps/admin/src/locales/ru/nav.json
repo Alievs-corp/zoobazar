@@ -1,0 +1,41 @@
+{
+  "label": "Основная навигация",
+  "expand": "Развернуть меню",
+  "collapse": "Свернуть меню",
+  "openMenu": "Открыть меню",
+  "groups": {
+    "overview": "Обзор",
+    "sales": "Продажи",
+    "catalogue": "Каталог",
+    "people": "Люди",
+    "marketing": "Маркетинг",
+    "operations": "Операции",
+    "system": "Система"
+  },
+  "items": {
+    "dashboard": "Панель",
+    "orders": "Заказы",
+    "subOrders": "Подзаказы",
+    "payments": "Платежи",
+    "payouts": "Выплаты",
+    "refunds": "Возвраты",
+    "products": "Товары",
+    "categories": "Категории",
+    "brands": "Бренды",
+    "inventory": "Склад",
+    "customers": "Покупатели",
+    "vendors": "Продавцы",
+    "reviews": "Отзывы",
+    "coupons": "Купоны",
+    "content": "Контент",
+    "contentHome": "Конструктор главной",
+    "contentAnnouncement": "Объявление",
+    "contentPages": "Страницы",
+    "notifications": "Уведомления",
+    "deliveryZones": "Зоны доставки",
+    "reports": "Отчеты",
+    "staff": "Сотрудники и роли",
+    "settings": "Настройки",
+    "auditLog": "Журнал аудита"
+  }
+}
