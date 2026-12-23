@@ -47,6 +47,7 @@ const config: ExpoConfig = {
       'expo-splash-screen',
       {
         backgroundColor: colors.orange500,
+        image: './assets/splash-placeholder.png',
         imageWidth: 200,
       },
     ],
