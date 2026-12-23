@@ -164,6 +164,32 @@ class ProductImportServiceTest {
     }
 
     @Test
+    void refusesAmbiguousMoneyInsteadOfReadingThousandsAsDecimals() {
+        ImportReport report = run(
+                false,
+                HEADER,
+                "a,Ad,,,dog-food,,,,,A-1,,\"1,250\",,1",
+                "b,Ad,,,dog-food,,,,,B-1,,5,12.505,1");
+
+        assertThat(describe(report)).containsExactly("2 price INVALID", "3 compare_at_price INVALID");
+        verify(products, never()).create(any(), any());
+    }
+
+    @Test
+    void refusesSlugsThatWouldMergeDifferentProducts() {
+        ImportReport report = run(
+                false,
+                HEADER,
+                "корм,Ad,,,dog-food,,,,,A-1,,5,,1",
+                "лежанка,Ad,,,dog-food,,,,,B-1,,5,,1",
+                "сухой-1,Ad,,,dog-food,,,,,C-1,,5,,1",
+                "---,Ad,,,dog-food,,,,,D-1,,5,,1");
+
+        assertThat(describe(report)).containsExactly("2 slug INVALID", "3 slug INVALID", "4 slug INVALID", "5 slug INVALID");
+        verify(products, never()).create(any(), any());
+    }
+
+    @Test
     void checksTheHeaderFirst() {
         ImportReport report = run(false, "slug,name_az,colour,colour", "toy,Oyuncaq,red,red");
 
