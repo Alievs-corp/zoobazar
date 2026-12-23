@@ -19,7 +19,10 @@ import az.zoobazar.catalog.ProductRepository;
 import az.zoobazar.catalog.ProductStatus;
 import az.zoobazar.catalog.ProductVariant;
 import az.zoobazar.catalog.ProductVariantRepository;
+import az.zoobazar.catalog.admin.AdminProductRequests.ProductDescription;
+import az.zoobazar.catalog.admin.AdminProductRequests.ProductName;
 import az.zoobazar.catalog.admin.AdminProductRequests.ProductRequest;
+import az.zoobazar.catalog.admin.AdminProductRequests.VariantName;
 import az.zoobazar.catalog.admin.AdminProductRequests.VariantRequest;
 import az.zoobazar.common.ApiException;
 import az.zoobazar.security.AuthenticatedUser;
@@ -28,6 +31,7 @@ import az.zoobazar.vendor.Vendor;
 import az.zoobazar.vendor.VendorRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -79,17 +83,17 @@ class AdminProductServiceTest {
 
     private ProductRequest request(UUID vendorId) {
         return new ProductRequest(
-                "Kibble",
+                new ProductName("Kibble", "Kibble EN", null),
                 null,
                 category.getId(),
                 null,
                 vendorId,
-                "desc",
+                new ProductDescription("desc", null, "описание"),
                 null,
                 ProductStatus.ACTIVE,
                 List.of("img.webp"),
                 null,
-                List.of(new VariantRequest("SKU-1", "1 kg", new BigDecimal("9.90"), null, 4, null, null, true)));
+                List.of(new VariantRequest("SKU-1", new VariantName("1 kg", null, null), new BigDecimal("9.90"), null, 4, null, null, true)));
     }
 
     private Product existingProduct(Vendor vendor) {
@@ -120,6 +124,24 @@ class AdminProductServiceTest {
         assertThat(created.minPrice()).isEqualByComparingTo("9.90");
         assertThat(created.variants()).hasSize(1);
         verify(audit).record(eq("PRODUCT_CREATE"), eq("Product"), any(UUID.class), isNull(), any(ProductDetail.class));
+    }
+
+    @Test
+    void storesEveryLanguageAndKeepsAzerbaijaniAsThePrimaryName() {
+        AuthenticatedUser admin = new AuthenticatedUser(UUID.randomUUID(), Role.ADMIN);
+        when(categories.findById(category.getId())).thenReturn(Optional.of(category));
+        when(vendors.findById(vendorA.getId())).thenReturn(Optional.of(vendorA));
+        when(products.existsBySlug("kibble")).thenReturn(false);
+        when(variants.existsBySku("SKU-1")).thenReturn(false);
+        when(products.save(any(Product.class))).thenAnswer(i -> i.getArgument(0));
+
+        ProductDetail created = service.create(admin, request(vendorA.getId()));
+
+        assertThat(created.name()).isEqualTo("Kibble");
+        assertThat(created.nameTranslations()).containsExactly(Map.entry("az", "Kibble"), Map.entry("en", "Kibble EN"));
+        assertThat(created.description()).isEqualTo("desc");
+        assertThat(created.descriptionTranslations()).containsExactly(Map.entry("az", "desc"), Map.entry("ru", "описание"));
+        assertThat(created.variants().get(0).nameTranslations()).containsExactly(Map.entry("az", "1 kg"));
     }
 
     @Test

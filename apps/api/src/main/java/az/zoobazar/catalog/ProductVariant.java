@@ -1,13 +1,17 @@
 package az.zoobazar.catalog;
 
 import az.zoobazar.common.BaseEntity;
+import az.zoobazar.common.JsonConverters;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -26,6 +30,10 @@ public class ProductVariant extends BaseEntity {
 
     @Column(length = 160)
     private String name;
+
+    @Convert(converter = JsonConverters.StringMap.class)
+    @Column(name = "name_i18n", columnDefinition = "text")
+    private Map<String, String> nameTranslations = new LinkedHashMap<>();
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;

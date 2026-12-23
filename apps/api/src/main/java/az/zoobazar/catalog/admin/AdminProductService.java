@@ -80,7 +80,7 @@ public class AdminProductService {
         product.setVendor(resolveVendor(actor, request));
         applyFields(product, request);
         product.setSlug(Slugs.unique(
-                request.slug() == null || request.slug().isBlank() ? request.name() : request.slug(),
+                request.slug() == null || request.slug().isBlank() ? request.name().primary() : request.slug(),
                 products::existsBySlug));
         product.setStatus(request.status() == null ? ProductStatus.DRAFT : request.status());
         for (VariantRequest variantRequest : request.variants()) {
@@ -180,7 +180,8 @@ public class AdminProductService {
 
     private void applyVariant(ProductVariant variant, VariantRequest request) {
         variant.setSku(request.sku().trim());
-        variant.setName(request.name());
+        variant.setName(request.name() == null ? null : request.name().primary());
+        variant.setNameTranslations(request.name() == null ? new LinkedHashMap<>() : request.name().translations());
         variant.setPrice(request.price());
         variant.setCompareAtPrice(request.compareAtPrice());
         variant.setStock(request.stock());
@@ -190,8 +191,11 @@ public class AdminProductService {
     }
 
     private void applyFields(Product product, ProductRequest request) {
-        product.setName(request.name().trim());
-        product.setDescription(request.description());
+        product.setName(request.name().primary());
+        product.setNameTranslations(request.name().translations());
+        product.setDescription(request.description() == null ? null : request.description().primary());
+        product.setDescriptionTranslations(
+                request.description() == null ? new LinkedHashMap<>() : request.description().translations());
         product.setPetType(request.petType());
         product.setCategory(categories.findById(request.categoryId())
                 .orElseThrow(() -> ApiException.badRequest("Category not found")));

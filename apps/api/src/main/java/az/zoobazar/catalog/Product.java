@@ -45,11 +45,19 @@ public class Product extends BaseEntity {
     @Column(nullable = false, length = 255)
     private String name;
 
+    @Convert(converter = JsonConverters.StringMap.class)
+    @Column(name = "name_i18n", columnDefinition = "text")
+    private Map<String, String> nameTranslations = new LinkedHashMap<>();
+
     @Column(nullable = false, unique = true, length = 280)
     private String slug;
 
     @Column(length = 4000)
     private String description;
+
+    @Convert(converter = JsonConverters.StringMap.class)
+    @Column(name = "description_i18n", columnDefinition = "text")
+    private Map<String, String> descriptionTranslations = new LinkedHashMap<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

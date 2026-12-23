@@ -1,6 +1,7 @@
 package az.zoobazar.catalog;
 
 import az.zoobazar.common.Money;
+import az.zoobazar.common.Translations;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -56,7 +57,7 @@ public final class CatalogDtos {
             return new ProductSummary(
                     p.getId(),
                     p.getSlug(),
-                    p.getName(),
+                    Translations.forRequest(p.getNameTranslations(), p.getName()),
                     p.getBrand() == null
                             ? null
                             : new NamedRef(p.getBrand().getId(), p.getBrand().getName(), p.getBrand().getSlug()),
@@ -74,6 +75,7 @@ public final class CatalogDtos {
             UUID id,
             String sku,
             String name,
+            Map<String, String> nameTranslations,
             BigDecimal price,
             BigDecimal compareAtPrice,
             int stock,
@@ -85,7 +87,8 @@ public final class CatalogDtos {
             return new VariantResponse(
                     v.getId(),
                     v.getSku(),
-                    v.getName(),
+                    Translations.forRequest(v.getNameTranslations(), v.getName()),
+                    Translations.withFallback(v.getNameTranslations(), v.getName()),
                     Money.of(v.getPrice()),
                     v.getCompareAtPrice() == null ? null : Money.of(v.getCompareAtPrice()),
                     v.getStock(),
@@ -99,7 +102,9 @@ public final class CatalogDtos {
             UUID id,
             String slug,
             String name,
+            Map<String, String> nameTranslations,
             String description,
+            Map<String, String> descriptionTranslations,
             ProductStatus status,
             PetType petType,
             List<String> images,
@@ -116,8 +121,10 @@ public final class CatalogDtos {
             return new ProductDetail(
                     p.getId(),
                     p.getSlug(),
-                    p.getName(),
-                    p.getDescription(),
+                    Translations.forRequest(p.getNameTranslations(), p.getName()),
+                    Translations.withFallback(p.getNameTranslations(), p.getName()),
+                    Translations.forRequest(p.getDescriptionTranslations(), p.getDescription()),
+                    Translations.withFallback(p.getDescriptionTranslations(), p.getDescription()),
                     p.getStatus(),
                     p.getPetType(),
                     List.copyOf(p.getImages()),
