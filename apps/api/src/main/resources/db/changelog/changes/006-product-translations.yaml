@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-product-translations
+      author: zoobazar
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: name_i18n
+                  type: text
+              - column:
+                  name: description_i18n
+                  type: text
+        - addColumn:
+            tableName: product_variants
+            columns:
+              - column:
+                  name: name_i18n
+                  type: text
