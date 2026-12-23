@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-category-names-brand-order
+      author: zoobazar
+      changes:
+        - addColumn:
+            tableName: categories
+            columns:
+              - column:
+                  name: name_i18n
+                  type: text
+        - addColumn:
+            tableName: brands
+            columns:
+              - column:
+                  name: sort_order
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

@@ -5,10 +5,13 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import az.zoobazar.catalog.CatalogDtos.CategoryResponse;
+import az.zoobazar.catalog.admin.AdminBrandController;
+import az.zoobazar.catalog.admin.AdminBrandService;
+import az.zoobazar.catalog.admin.AdminCatalogDtos.AdminCategory;
 import az.zoobazar.catalog.admin.AdminCategoryController;
 import az.zoobazar.catalog.admin.AdminCategoryService;
 import az.zoobazar.catalog.admin.AdminProductController;
@@ -21,6 +24,7 @@ import az.zoobazar.user.MeController;
 import az.zoobazar.user.User;
 import az.zoobazar.user.UserService;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,7 +36,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
-@WebMvcTest(controllers = {AdminCategoryController.class, AdminProductController.class, MeController.class})
+@WebMvcTest(controllers = {
+        AdminCategoryController.class, AdminBrandController.class, AdminProductController.class, MeController.class})
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, JwtService.class, AppConfig.class, GlobalExceptionHandler.class})
 @TestPropertySource(properties = "app.jwt.secret=" + TestProps.SECRET)
 class AdminPermissionTest {
@@ -45,6 +50,9 @@ class AdminPermissionTest {
 
     @MockBean
     private AdminCategoryService categories;
+
+    @MockBean
+    private AdminBrandService brands;
 
     @MockBean
     private AdminProductService products;
@@ -60,7 +68,7 @@ class AdminPermissionTest {
         when(products.list(any(), any(), any(), any(), anyInt(), anyInt()))
                 .thenReturn(new PageResponse<>(List.of(), 0, 20, 0, 0));
         when(categories.create(any()))
-                .thenReturn(new CategoryResponse(UUID.randomUUID(), null, "Dogs", "dogs", null, null, 0, true, List.of()));
+                .thenReturn(new AdminCategory(UUID.randomUUID(), null, "Dogs", Map.of("az", "Dogs"), "dogs", null, null, 0, true, 0));
         when(users.get(any())).thenReturn(new User());
     }
 
@@ -99,7 +107,7 @@ class AdminPermissionTest {
         mvc.perform(post("/admin/categories")
                         .header("Authorization", bearer(Role.VENDOR))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\":\"Dogs\"}"))
+                        .content("{\"name\":{\"az\":\"Dogs\"}}"))
                 .andExpect(status().isForbidden());
     }
 
@@ -109,10 +117,43 @@ class AdminPermissionTest {
             mvc.perform(post("/admin/categories")
                             .header("Authorization", bearer(role))
                             .contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"name\":\"Dogs\"}"))
+                            .content("{\"name\":{\"az\":\"Dogs\"}}"))
                     .andExpect(status().isCreated())
                     .andExpect(jsonPath("$.data.slug").value("dogs"));
         }
+    }
+
+    @Test
+    void vendorCanReadButNotReorderBrandsOrCategories() throws Exception {
+        mvc.perform(get("/admin/brands").header("Authorization", bearer(Role.VENDOR))).andExpect(status().isOk());
+        mvc.perform(put("/admin/brands/order")
+                        .header("Authorization", bearer(Role.VENDOR))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"ids\":[\"" + UUID.randomUUID() + "\"]}"))
+                .andExpect(status().isForbidden());
+        mvc.perform(put("/admin/categories/order")
+                        .header("Authorization", bearer(Role.VENDOR))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"id\":\"" + UUID.randomUUID() + "\",\"sortOrder\":0}]}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void staffCanReorderCategories() throws Exception {
+        mvc.perform(put("/admin/categories/order")
+                        .header("Authorization", bearer(Role.STAFF))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"id\":\"" + UUID.randomUUID() + "\",\"sortOrder\":0}]}"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void categoryWithoutAzerbaijaniNameIsRejected() throws Exception {
+        mvc.perform(post("/admin/categories")
+                        .header("Authorization", bearer(Role.ADMIN))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":{\"en\":\"Dogs\"}}"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

@@ -16,4 +16,8 @@ public interface CategoryRepository extends JpaRepository<Category, UUID> {
     List<Category> findByActiveTrueOrderBySortOrderAscNameAsc();
 
     List<Category> findAllByOrderBySortOrderAscNameAsc();
+
+    List<Category> findByParentIdOrderBySortOrderAscNameAsc(UUID parentId);
+
+    List<Category> findByParentIsNullOrderBySortOrderAscNameAsc();
 }

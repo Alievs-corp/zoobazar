@@ -1,6 +1,7 @@
 package az.zoobazar.catalog.admin;
 
-import az.zoobazar.catalog.CatalogDtos.CategoryResponse;
+import az.zoobazar.catalog.admin.AdminCatalogDtos.AdminCategory;
+import az.zoobazar.catalog.admin.CatalogOrderRequests.CategoryOrderRequest;
 import az.zoobazar.common.ApiResponse;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -29,25 +30,31 @@ public class AdminCategoryController {
     }
 
     @GetMapping
-    public ApiResponse<List<CategoryResponse>> list() {
+    public ApiResponse<List<AdminCategory>> list() {
         return ApiResponse.ok(service.list());
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<CategoryResponse> get(@PathVariable UUID id) {
+    public ApiResponse<AdminCategory> get(@PathVariable UUID id) {
         return ApiResponse.ok(service.get(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('STAFF','ADMIN')")
-    public ApiResponse<CategoryResponse> create(@Valid @RequestBody AdminCategoryRequest request) {
+    public ApiResponse<AdminCategory> create(@Valid @RequestBody AdminCategoryRequest request) {
         return ApiResponse.ok(service.create(request));
+    }
+
+    @PutMapping("/order")
+    @PreAuthorize("hasAnyRole('STAFF','ADMIN')")
+    public ApiResponse<List<AdminCategory>> reorder(@Valid @RequestBody CategoryOrderRequest request) {
+        return ApiResponse.ok(service.reorder(request));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('STAFF','ADMIN')")
-    public ApiResponse<CategoryResponse> update(@PathVariable UUID id, @Valid @RequestBody AdminCategoryRequest request) {
+    public ApiResponse<AdminCategory> update(@PathVariable UUID id, @Valid @RequestBody AdminCategoryRequest request) {
         return ApiResponse.ok(service.update(id, request));
     }
 
