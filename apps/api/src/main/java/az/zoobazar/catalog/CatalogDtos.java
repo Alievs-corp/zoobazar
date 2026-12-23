@@ -44,6 +44,19 @@ public final class CatalogDtos {
         }
     }
 
+    private record DefaultOffer(UUID variantId, String variantName, BigDecimal price, BigDecimal compareAtPrice) {
+
+        private static DefaultOffer of(Product p) {
+            return p.defaultVariant()
+                    .map(v -> new DefaultOffer(
+                            v.getId(),
+                            Translations.forRequest(v.getNameTranslations(), v.getName()),
+                            Money.of(v.getPrice()),
+                            v.getCompareAtPrice() == null ? null : Money.of(v.getCompareAtPrice())))
+                    .orElseGet(() -> new DefaultOffer(null, null, Money.of(p.getMinPrice()), null));
+        }
+    }
+
     public record ProductSummary(
             UUID id,
             String slug,
@@ -55,9 +68,15 @@ public final class CatalogDtos {
             BigDecimal minPrice,
             double rating,
             int ratingCount,
-            ProductStatus status) {
+            ProductStatus status,
+            UUID categoryId,
+            UUID defaultVariantId,
+            String defaultVariantName,
+            BigDecimal price,
+            BigDecimal compareAtPrice) {
 
         public static ProductSummary from(Product p) {
+            DefaultOffer offer = DefaultOffer.of(p);
             return new ProductSummary(
                     p.getId(),
                     p.getSlug(),
@@ -71,7 +90,12 @@ public final class CatalogDtos {
                     Money.of(p.getMinPrice()),
                     p.getRating().doubleValue(),
                     p.getRatingCount(),
-                    p.getStatus());
+                    p.getStatus(),
+                    p.getCategory().getId(),
+                    offer.variantId(),
+                    offer.variantName(),
+                    offer.price(),
+                    offer.compareAtPrice());
         }
     }
 
@@ -119,9 +143,16 @@ public final class CatalogDtos {
             double rating,
             int ratingCount,
             BigDecimal minPrice,
-            List<VariantResponse> variants) {
+            List<VariantResponse> variants,
+            String imageUrl,
+            UUID categoryId,
+            UUID defaultVariantId,
+            String defaultVariantName,
+            BigDecimal price,
+            BigDecimal compareAtPrice) {
 
         public static ProductDetail from(Product p, boolean onlyActiveVariants) {
+            DefaultOffer offer = DefaultOffer.of(p);
             return new ProductDetail(
                     p.getId(),
                     p.getSlug(),
@@ -144,7 +175,13 @@ public final class CatalogDtos {
                     p.getVariants().stream()
                             .filter(v -> !onlyActiveVariants || v.isActive())
                             .map(VariantResponse::from)
-                            .toList());
+                            .toList(),
+                    p.getImages().isEmpty() ? null : p.getImages().get(0),
+                    p.getCategory().getId(),
+                    offer.variantId(),
+                    offer.variantName(),
+                    offer.price(),
+                    offer.compareAtPrice());
         }
     }
 }
