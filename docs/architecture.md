@@ -81,7 +81,7 @@ Base path `/api/v1`. Envelope `{ success, message, data }`. Paginated lists retu
 | Area | Endpoints |
 |---|---|
 | Auth | `POST /auth/otp/request`, `POST /auth/otp/verify`, `POST /auth/refresh`, `POST /auth/logout` |
-| Content | `GET /content/home`, `GET /content/pages/{slug}`, `GET /content/announcement` |
+| Content | `GET /content/home`, `GET /content/pages/{slug}`, `GET /content/announcement` (payloads in [content-blocks.md](content-blocks.md)) |
 | Catalogue | `GET /categories`, `GET /products` (q, category, petType, brand, price range, sort, page), `GET /products/{slug}`, `GET /products/{id}/reviews`, `GET /search/suggest`, `GET /search/trending` |
 | Cart | `GET /cart`, `POST /cart/items`, `PATCH /cart/items/{id}`, `DELETE /cart/items/{id}`, `POST /cart/coupon`, `DELETE /cart/coupon` |
 | Wishlist | `GET /wishlist`, `PUT /wishlist/{productId}`, `DELETE /wishlist/{productId}` |

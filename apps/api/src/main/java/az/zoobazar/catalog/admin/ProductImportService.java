@@ -30,6 +30,7 @@ import jakarta.validation.constraints.Size;
 import java.lang.annotation.Annotation;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -72,6 +73,8 @@ public class ProductImportService {
             Map.entry("stock", "stock"), Map.entry("weight", "weight"), Map.entry("barcode", "barcode"));
 
     private static final Pattern VARIANT_PATH = Pattern.compile("variants\\[(\\d+)]\\.(.+)");
+    private static final Pattern MONEY = Pattern.compile("-?\\d{1,10}([.,]\\d{1,2})?");
+    private static final Pattern WEIGHT = Pattern.compile("-?\\d{1,9}([.,]\\d{1,3})?");
     private static final String IMAGE_SEPARATOR = "\\|";
 
     private final AdminProductService products;
@@ -227,9 +230,19 @@ public class ProductImportService {
                 errors.add(row.number(), "slug", "REQUIRED", "slug is required; rows with the same slug form one product");
                 continue;
             }
+            if (!keepsEveryCharacter(slug)) {
+                errors.add(row.number(), "slug", "INVALID", "slug must use Latin letters and digits");
+                continue;
+            }
             groups.computeIfAbsent(Slugs.of(slug), key -> new Group(key, new ArrayList<>())).rows().add(row);
         }
         return List.copyOf(groups.values());
+    }
+
+    private static boolean keepsEveryCharacter(String slug) {
+        String folded = Normalizer.normalize(slug.replaceAll("[əƏıİ]", "a"), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return folded.codePoints().anyMatch(Character::isLetterOrDigit)
+                && folded.codePoints().filter(Character::isLetterOrDigit).allMatch(point -> point < 128);
     }
 
     private Optional<Planned> plan(Group group, UUID vendorId, Set<String> skus, Errors errors) {
@@ -282,10 +295,10 @@ public class ProductImportService {
             variants.add(new VariantRequest(
                     sku,
                     new VariantName(blank(row.get("variant_az")), blank(row.get("variant_en")), blank(row.get("variant_ru"))),
-                    parseDecimal(row, "price", errors),
-                    parseDecimal(row, "compare_at_price", errors),
+                    parseDecimal(row, "price", MONEY, errors),
+                    parseDecimal(row, "compare_at_price", MONEY, errors),
                     parseInteger(row, "stock", errors),
-                    parseDecimal(row, "weight", errors),
+                    parseDecimal(row, "weight", WEIGHT, errors),
                     blank(row.get("barcode")),
                     true));
         }
@@ -358,18 +371,16 @@ public class ProductImportService {
         }
     }
 
-    private static BigDecimal parseDecimal(Row row, String column, Errors errors) {
+    private static BigDecimal parseDecimal(Row row, String column, Pattern format, Errors errors) {
         String value = row.get(column).replace(" ", "");
         if (value.isEmpty()) {
             return null;
         }
-        String normalized = value.contains(",") && !value.contains(".") ? value.replace(',', '.') : value;
-        try {
-            return new BigDecimal(normalized);
-        } catch (NumberFormatException e) {
+        if (!format.matcher(value).matches()) {
             errors.add(row.number(), column, "INVALID", column + " must be a number like 12.50");
             return null;
         }
+        return new BigDecimal(value.replace(',', '.'));
     }
 
     private static Integer parseInteger(Row row, String column, Errors errors) {
