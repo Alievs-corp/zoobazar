@@ -65,7 +65,7 @@ function OrderCard({ order, onRefill }: { readonly order: OrderSummary; readonly
         style={styles.cardBody}
       >
         <View style={styles.cardHead}>
-          <CardTitle>{number}</CardTitle>
+          <CardTitle style={styles.number}>{number}</CardTitle>
           <StatusChip status={order.status} />
         </View>
         <Meta>{tOrders('placed', { date: formatDate(order.createdAt, locale) })}</Meta>
@@ -219,5 +219,6 @@ const styles = StyleSheet.create({
   orders: { gap: spacing[3], marginTop: spacing[4] },
   card: { backgroundColor: colors.white, borderRadius: radius.xl, padding: spacing[4], gap: spacing[3], ...shadow.card },
   cardBody: { gap: spacing[2] },
-  cardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  cardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing[2] },
+  number: { flexShrink: 1 },
 });
