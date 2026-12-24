@@ -48,6 +48,7 @@ export default function CheckoutScreen() {
   const [showMissing, setShowMissing] = useState(false);
   const [payment, setPayment] = useState<OpenPayment | null>(null);
   const submitting = useRef(false);
+  const form = useRef<ScrollView>(null);
 
   const ordering = signedIn && payment === null;
   const addressQuery = useAddresses(ordering);
@@ -180,6 +181,7 @@ export default function CheckoutScreen() {
     if (submitting.current) return;
     if (attempt === null && missing.length > 0) {
       setShowMissing(true);
+      form.current?.scrollTo({ y: 0, animated: false });
       return;
     }
     submitting.current = true;
@@ -198,7 +200,7 @@ export default function CheckoutScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: t('title') }} />
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={form} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <AddressStep
           addresses={addresses}
           selectedId={addressId}

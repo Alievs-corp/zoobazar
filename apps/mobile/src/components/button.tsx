@@ -74,7 +74,9 @@ export function PillButton({
   if (!animated) {
     return (
       <Pressable {...common}>
-        <View style={surface}>{body}</View>
+        <View collapsable={false} style={surface}>
+          {body}
+        </View>
       </Pressable>
     );
   }
