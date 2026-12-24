@@ -1,0 +1,83 @@
+{
+  "saved": "Saved",
+  "saveFailed": "Could not save",
+  "deleted": "Deleted",
+  "deleteFailed": "Could not delete",
+  "deleteDescription": "\"{{name}}\" will be deleted. This cannot be undone.",
+  "reorderFailed": "The new order was not saved",
+  "reorderLocked": "Clear the search, filters and sorting to change the order.",
+  "noMatches": "Nothing matches the search and filters.",
+  "productCount_one": "{{count}} product",
+  "productCount_other": "{{count}} products",
+  "actions": {
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "edit": "Edit {{name}}",
+    "delete": "Delete {{name}}",
+    "expand": "Expand {{name}}",
+    "collapse": "Collapse {{name}}"
+  },
+  "visibility": {
+    "label": "Visibility",
+    "all": "All categories",
+    "active": "Shown",
+    "hidden": "Hidden",
+    "badge": "Hidden"
+  },
+  "form": {
+    "name": "Name",
+    "slug": "Slug",
+    "slugHint": "Leave empty to make it from the name",
+    "parent": "Parent category",
+    "topLevel": "Top level",
+    "petType": "Pet type",
+    "anyPet": "Any pet",
+    "image": "Image address",
+    "logo": "Logo address",
+    "imageHint": "An address starting with https://",
+    "active": "Shown in the app"
+  },
+  "petTypes": {
+    "DOG": "Dogs",
+    "CAT": "Cats",
+    "BIRD": "Birds",
+    "FISH": "Fish",
+    "SMALL_PET": "Small pets",
+    "REPTILE": "Reptiles",
+    "OTHER": "Other"
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "The category tree shoppers see in the app",
+    "add": "Add category",
+    "addChild": "Add a subcategory to {{name}}",
+    "new": "New category",
+    "edit": "Edit category",
+    "formHint": "The Azerbaijani name is required. Other languages fall back to it.",
+    "search": "Search categories",
+    "empty": "No categories yet.",
+    "reorderHint": "Drag a category between others to reorder it, or onto one to put it inside.",
+    "deleteTitle": "Delete category",
+    "hasChildren": "{{name}} has subcategories. Move or delete them first.",
+    "hasProducts_one": "{{name}} has {{count}} product. Move it to another category first.",
+    "hasProducts_other": "{{name}} has {{count}} products. Move them to another category first.",
+    "conflictProducts": "This category has products. Move them to another category first.",
+    "conflictChildren": "This category has subcategories. Move or delete them first."
+  },
+  "brands": {
+    "title": "Brands",
+    "subtitle": "Brands and the order they are listed in",
+    "add": "Add brand",
+    "new": "New brand",
+    "edit": "Edit brand",
+    "formHint": "The name is the same in every language.",
+    "search": "Search brands",
+    "reorderHint": "Drag a brand to change its place in the list.",
+    "deleteTitle": "Delete brand",
+    "hasProducts_one": "{{name}} has {{count}} product. Give it another brand first.",
+    "hasProducts_other": "{{name}} has {{count}} products. Give them another brand first.",
+    "conflictProducts": "This brand has products. Give them another brand first.",
+    "columns": { "order": "Order", "name": "Brand", "products": "Products" },
+    "filter": { "all": "All brands", "with": "With products", "without": "Without products" }
+  }
+}
