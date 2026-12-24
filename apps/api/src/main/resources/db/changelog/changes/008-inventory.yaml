@@ -1,0 +1,87 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-variant-low-stock-threshold
+      author: zoobazar
+      changes:
+        - addColumn:
+            tableName: product_variants
+            columns:
+              - column:
+                  name: low_stock_threshold
+                  type: int
+                  defaultValueNumeric: 5
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 008-stock-adjustments
+      author: zoobazar
+      changes:
+        - createTable:
+            tableName: stock_adjustments
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_stock_adjustments
+              - column:
+                  name: variant_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: actor_id
+                  type: uuid
+              - column:
+                  name: delta
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: stock_after
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reason
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: note
+                  type: varchar(500)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: stock_adjustments
+            baseColumnNames: variant_id
+            constraintName: fk_stock_adjustments_variant_id
+            referencedTableName: product_variants
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: stock_adjustments
+            baseColumnNames: actor_id
+            constraintName: fk_stock_adjustments_actor_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: SET NULL
+        - createIndex:
+            indexName: idx_stock_adjustments_variant_created
+            tableName: stock_adjustments
+            unique: false
+            columns:
+              - column:
+                  name: variant_id
+              - column:
+                  name: created_at

@@ -13,3 +13,5 @@ databaseChangeLog:
       file: db/changelog/changes/006-product-translations.yaml
   - include:
       file: db/changelog/changes/007-category-names-brand-order.yaml
+  - include:
+      file: db/changelog/changes/008-inventory.yaml

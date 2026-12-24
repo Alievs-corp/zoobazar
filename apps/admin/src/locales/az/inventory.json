@@ -1,0 +1,58 @@
+{
+  "title": "Anbar",
+  "subtitle": "Hər variantın qalığı, dəyişikliklər və az qalma xəbərdarlıqları",
+  "searchPlaceholder": "Məhsul, SKU və ya barkod axtar",
+  "saved": "Yadda saxlanıldı",
+  "saveFailed": "Yadda saxlamaq mümkün olmadı",
+  "alert": "Bəzi məhsullar tükənir:",
+  "lowCount_one": "{{count}} az qalıb",
+  "lowCount_other": "{{count}} az qalıb",
+  "outCount_one": "{{count}} bitib",
+  "outCount_other": "{{count}} bitib",
+  "columns": {
+    "product": "Məhsul",
+    "sku": "SKU",
+    "vendor": "Satıcı",
+    "stock": "Qalıq",
+    "threshold": "Xəbərdarlıq həddi",
+    "level": "Status"
+  },
+  "levels": { "label": "Qalıq səviyyəsi", "all": "Bütün qalıqlar", "OK": "Var", "LOW": "Az qalıb", "OUT": "Bitib" },
+  "actions": {
+    "adjust": "Qalığı dəyiş: {{sku}}",
+    "threshold": "Xəbərdarlıq həddini dəyiş: {{sku}}",
+    "history": "Qalıq tarixçəsi: {{sku}}"
+  },
+  "adjust": {
+    "title": "Qalığı dəyiş",
+    "direction": "Dəyişiklik",
+    "add": "Əlavə et",
+    "remove": "Çıxar",
+    "quantity": "Say",
+    "result": "Qalıq",
+    "reason": "Səbəb",
+    "chooseReason": "Səbəb seçin",
+    "note": "Qeyd",
+    "noteHint": "Səbəb \"Digər\" olduqda məcburidir"
+  },
+  "threshold": { "title": "Az qalma xəbərdarlığı", "hint": "Qalıq bu saya çatanda və ya ondan az olanda variant \"Az qalıb\" sayılır" },
+  "history": {
+    "title": "Qalıq tarixçəsi",
+    "note": "Paneldə edilən dəyişikliklər. Sifarişlərin götürdüyü qalıq burada göstərilmir.",
+    "empty": "Hələ dəyişiklik yoxdur.",
+    "date": "Tarix",
+    "change": "Dəyişiklik",
+    "after": "Sonrakı qalıq",
+    "actor": "Kim dəyişib",
+    "unknown": "Naməlum"
+  },
+  "reasons": {
+    "RECEIVED": "Mal qəbulu",
+    "RETURNED": "Müştəri qaytarması",
+    "DAMAGED": "Zədələnib",
+    "LOST": "İtib",
+    "CORRECTION": "Sayım düzəlişi",
+    "OTHER": "Digər",
+    "PRODUCT_EDIT": "Məhsul formasında dəyişib"
+  }
+}

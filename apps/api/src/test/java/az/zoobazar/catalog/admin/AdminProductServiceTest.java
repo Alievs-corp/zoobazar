@@ -7,6 +7,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 import az.zoobazar.audit.AuditService;
@@ -27,6 +28,8 @@ import az.zoobazar.catalog.admin.AdminProductRequests.VariantRequest;
 import az.zoobazar.common.ApiException;
 import az.zoobazar.security.AuthenticatedUser;
 import az.zoobazar.security.Role;
+import az.zoobazar.stock.StockHistory;
+import az.zoobazar.stock.StockReason;
 import az.zoobazar.vendor.Vendor;
 import az.zoobazar.vendor.VendorRepository;
 import java.math.BigDecimal;
@@ -62,6 +65,9 @@ class AdminProductServiceTest {
     @Mock
     private AuditService audit;
 
+    @Mock
+    private StockHistory stockHistory;
+
     private AdminProductService service;
     private Category category;
     private Vendor vendorA;
@@ -69,7 +75,7 @@ class AdminProductServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new AdminProductService(products, variants, categories, brands, vendors, audit);
+        service = new AdminProductService(products, variants, categories, brands, vendors, audit, stockHistory);
         category = new Category();
         category.setName("Dogs");
         category.setSlug("dogs");
@@ -207,5 +213,24 @@ class AdminProductServiceTest {
 
         assertThatThrownBy(() -> service.deleteVariant(admin, product.getId(), variantId))
                 .isInstanceOfSatisfying(ApiException.class, e -> assertThat(e.getStatus()).isEqualTo(HttpStatus.CONFLICT));
+    }
+
+    @Test
+    void changingStockInTheProductFormEntersTheStockHistory() {
+        AuthenticatedUser admin = new AuthenticatedUser(UUID.randomUUID(), Role.ADMIN);
+        Product product = existingProduct(vendorA);
+        ProductVariant variant = product.getVariants().get(0);
+        variant.setStock(10);
+        when(products.findWithDetailsById(product.getId())).thenReturn(Optional.of(product));
+
+        service.updateVariant(admin, product.getId(), variant.getId(), variantWithStock(4));
+        service.updateVariant(admin, product.getId(), variant.getId(), variantWithStock(4));
+
+        verify(stockHistory).record(admin, variant, -6, StockReason.PRODUCT_EDIT, null);
+        verifyNoMoreInteractions(stockHistory);
+    }
+
+    private VariantRequest variantWithStock(int stock) {
+        return new VariantRequest("SKU-1", null, new BigDecimal("9.90"), null, stock, null, null, true);
     }
 }

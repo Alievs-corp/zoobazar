@@ -40,7 +40,8 @@ All IDs are UUID. All timestamps UTC ISO-8601. All money is a string, currency `
 - `Category` (parent, name, slug, image, sortOrder, petType)
 - `Brand`
 - `Product` (vendor, category, brand, name, slug, description, status, petType, images, attributes, rating)
-- `ProductVariant` (product, sku, name, price, compareAtPrice, stock, weight, barcode)
+- `ProductVariant` (product, sku, name, price, compareAtPrice, stock, lowStockThreshold, weight, barcode)
+- `StockAdjustment` (variant, actor, delta, stockAfter, reason, note): changes made in the panel; order reservations and releases are not in it
 - `Cart`, `CartItem` (variant, quantity, price snapshot)
 - `Wishlist`
 - `Order` (user, number, status, address snapshot, subtotal, discount, deliveryFee, total, paymentStatus, couponCode)
@@ -96,6 +97,7 @@ Base path `/api/v1`. Envelope `{ success, message, data }`. Paginated lists retu
 |---|---|
 | Dashboard | `GET /admin/dashboard/summary`, `/sales`, `/top-products`, `/low-stock` |
 | Catalogue | CRUD `/admin/products`, `/admin/products/{id}/variants`, `/admin/categories`, `/admin/brands`, bulk import `POST /admin/products/import`, media `POST /admin/media` |
+| Inventory | `GET /admin/inventory`, `GET /admin/inventory/summary`, `GET/POST /admin/inventory/{variantId}/adjustments`, `PUT /admin/inventory/{variantId}/threshold` |
 | Orders | `GET /admin/orders`, `GET /admin/orders/{id}`, `PATCH /admin/orders/{id}/status`, `POST /admin/orders/{id}/refund`, `GET /admin/sub-orders`, `PATCH /admin/sub-orders/{id}/status` |
 | Customers | `GET /admin/users`, `GET /admin/users/{id}`, `PATCH /admin/users/{id}/status` |
 | Vendors | CRUD `/admin/vendors`, `POST /admin/vendors/{id}/approve`, `/suspend` |
