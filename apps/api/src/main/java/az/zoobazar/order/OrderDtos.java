@@ -1,5 +1,6 @@
 package az.zoobazar.order;
 
+import az.zoobazar.catalog.Product;
 import az.zoobazar.common.Money;
 import az.zoobazar.payment.PaymentMethod;
 import java.math.BigDecimal;
@@ -35,6 +36,32 @@ public final class OrderDtos {
         }
     }
 
+    public record OrderedItem(
+            UUID id,
+            UUID variantId,
+            UUID productId,
+            String slug,
+            String name,
+            String variantName,
+            String imageUrl,
+            BigDecimal unitPrice,
+            int quantity) {
+
+        static OrderedItem from(OrderItem i) {
+            Product product = i.getVariant() == null ? null : i.getVariant().getProduct();
+            return new OrderedItem(
+                    i.getId(),
+                    i.getVariant() == null ? null : i.getVariant().getId(),
+                    product == null ? null : product.getId(),
+                    product == null ? null : product.getSlug(),
+                    i.getProductName(),
+                    i.getVariantName(),
+                    product == null || product.getImages().isEmpty() ? null : product.getImages().get(0),
+                    i.getUnitPrice(),
+                    i.getQuantity());
+        }
+    }
+
     public record SubOrderResponse(
             UUID id, UUID vendorId, String vendorName, SubOrderStatus status, BigDecimal subtotal, List<OrderItemResponse> items) {
 
@@ -57,9 +84,10 @@ public final class OrderDtos {
             PaymentMethod paymentMethod,
             BigDecimal total,
             String currency,
+            long itemCount,
             Instant createdAt) {
 
-        public static OrderSummary from(Order o) {
+        public static OrderSummary from(Order o, long itemCount) {
             return new OrderSummary(
                     o.getId(),
                     o.getNumber(),
@@ -68,6 +96,7 @@ public final class OrderDtos {
                     o.getPaymentMethod(),
                     o.getTotal(),
                     Money.CURRENCY,
+                    itemCount,
                     o.getCreatedAt());
         }
     }
@@ -87,9 +116,15 @@ public final class OrderDtos {
             String couponCode,
             Instant expiresAt,
             Instant createdAt,
+            long itemCount,
+            List<OrderedItem> items,
             List<SubOrderResponse> subOrders) {
 
         public static OrderResponse from(Order o) {
+            List<OrderedItem> items = o.getSubOrders().stream()
+                    .flatMap(s -> s.getItems().stream())
+                    .map(OrderedItem::from)
+                    .toList();
             return new OrderResponse(
                     o.getId(),
                     o.getNumber(),
@@ -105,6 +140,8 @@ public final class OrderDtos {
                     o.getCouponCode(),
                     o.getExpiresAt(),
                     o.getCreatedAt(),
+                    items.stream().mapToLong(OrderedItem::quantity).sum(),
+                    items,
                     o.getSubOrders().stream().map(SubOrderResponse::from).toList());
         }
     }

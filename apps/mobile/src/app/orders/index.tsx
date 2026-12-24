@@ -28,7 +28,7 @@ function Row({ order }: { readonly order: OrderSummary }) {
       style={styles.card}
     >
       <View style={styles.cardHead}>
-        <CardTitle>{t('number', { number: order.number })}</CardTitle>
+        <CardTitle style={styles.number}>{t('number', { number: order.number })}</CardTitle>
         <StatusChip status={order.status} />
       </View>
       <Meta>{t('placed', { date: formatDate(order.createdAt, locale) })}</Meta>
@@ -78,5 +78,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.white },
   list: { padding: spacing[4], gap: spacing[3] },
   card: { backgroundColor: colors.white, borderRadius: radius.xl, padding: spacing[4], gap: spacing[2], ...shadow.card },
-  cardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  cardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing[2] },
+  number: { flexShrink: 1 },
 });

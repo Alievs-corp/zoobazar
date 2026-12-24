@@ -1,0 +1,83 @@
+{
+  "saved": "Yadda saxlanıldı",
+  "saveFailed": "Yadda saxlamaq mümkün olmadı",
+  "deleted": "Silindi",
+  "deleteFailed": "Silmək mümkün olmadı",
+  "deleteDescription": "\"{{name}}\" silinəcək. Bunu geri qaytarmaq olmaz.",
+  "reorderFailed": "Yeni sıra yadda saxlanılmadı",
+  "reorderLocked": "Sıranı dəyişmək üçün axtarışı, filtrləri və çeşidləməni təmizləyin.",
+  "noMatches": "Axtarış və filtrlərə uyğun heç nə yoxdur.",
+  "productCount_one": "{{count}} məhsul",
+  "productCount_other": "{{count}} məhsul",
+  "actions": {
+    "moveUp": "Yuxarı apar: {{name}}",
+    "moveDown": "Aşağı apar: {{name}}",
+    "edit": "Redaktə et: {{name}}",
+    "delete": "Sil: {{name}}",
+    "expand": "Aç: {{name}}",
+    "collapse": "Yığ: {{name}}"
+  },
+  "visibility": {
+    "label": "Görünmə",
+    "all": "Bütün kateqoriyalar",
+    "active": "Görünən",
+    "hidden": "Gizli",
+    "badge": "Gizli"
+  },
+  "form": {
+    "name": "Ad",
+    "slug": "Slug",
+    "slugHint": "Addan yaradılması üçün boş saxlayın",
+    "parent": "Üst kateqoriya",
+    "topLevel": "Ən üst səviyyə",
+    "petType": "Heyvan növü",
+    "anyPet": "İstənilən heyvan",
+    "image": "Şəklin ünvanı",
+    "logo": "Loqonun ünvanı",
+    "imageHint": "https:// ilə başlayan ünvan",
+    "active": "Tətbiqdə görünür"
+  },
+  "petTypes": {
+    "DOG": "İtlər",
+    "CAT": "Pişiklər",
+    "BIRD": "Quşlar",
+    "FISH": "Balıqlar",
+    "SMALL_PET": "Xırda heyvanlar",
+    "REPTILE": "Sürünənlər",
+    "OTHER": "Digər"
+  },
+  "categories": {
+    "title": "Kateqoriyalar",
+    "subtitle": "Alıcıların tətbiqdə gördüyü kateqoriya ağacı",
+    "add": "Kateqoriya əlavə et",
+    "addChild": "Alt kateqoriya əlavə et: {{name}}",
+    "new": "Yeni kateqoriya",
+    "edit": "Kateqoriyanı redaktə et",
+    "formHint": "Azərbaycanca ad məcburidir. Digər dillər boş olsa, o göstərilir.",
+    "search": "Kateqoriya axtar",
+    "empty": "Hələ kateqoriya yoxdur.",
+    "reorderHint": "Sıranı dəyişmək üçün kateqoriyanı digərlərinin arasına, içinə salmaq üçün isə üzərinə sürüşdürün.",
+    "deleteTitle": "Kateqoriyanı sil",
+    "hasChildren": "{{name}}: alt kateqoriyalar var. Əvvəlcə onları köçürün və ya silin.",
+    "hasProducts_one": "{{name}}: {{count}} məhsul var. Əvvəlcə onu başqa kateqoriyaya köçürün.",
+    "hasProducts_other": "{{name}}: {{count}} məhsul var. Əvvəlcə onları başqa kateqoriyaya köçürün.",
+    "conflictProducts": "Bu kateqoriyada məhsullar var. Əvvəlcə onları başqa kateqoriyaya köçürün.",
+    "conflictChildren": "Bu kateqoriyanın alt kateqoriyaları var. Əvvəlcə onları köçürün və ya silin."
+  },
+  "brands": {
+    "title": "Brendlər",
+    "subtitle": "Brendlər və onların siyahıdakı sırası",
+    "add": "Brend əlavə et",
+    "new": "Yeni brend",
+    "edit": "Brendi redaktə et",
+    "formHint": "Ad bütün dillərdə eynidir.",
+    "search": "Brend axtar",
+    "reorderHint": "Siyahıdakı yerini dəyişmək üçün brendi sürüşdürün.",
+    "deleteTitle": "Brendi sil",
+    "hasProducts_one": "{{name}}: {{count}} məhsul var. Əvvəlcə ona başqa brend seçin.",
+    "hasProducts_other": "{{name}}: {{count}} məhsul var. Əvvəlcə onlara başqa brend seçin.",
+    "conflictProducts": "Bu brendin məhsulları var. Əvvəlcə onlara başqa brend seçin.",
+    "columns": { "order": "Sıra", "name": "Brend", "products": "Məhsullar" },
+    "filter": { "all": "Bütün brendlər", "with": "Məhsulu olan", "without": "Məhsulu olmayan" }
+  }
+}

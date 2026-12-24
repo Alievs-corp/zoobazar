@@ -40,6 +40,11 @@ describe('cart math', () => {
     expect(lines[0]?.quantity).toBe(3);
   });
 
+  it('takes the newest price when the same variant is added again', () => {
+    const lines = addLine(addLine([], SALMON, 1), { ...SALMON, unitPrice: '7.50' }, 1);
+    expect(lines).toEqual([{ ...SALMON, unitPrice: '7.50', quantity: 2 }]);
+  });
+
   it('totals with exact decimal arithmetic', () => {
     const lines = addLine(addLine([], SALMON, 3), BEEF, 2);
     expect(cartTotals(lines)).toEqual({ count: 5, subtotal: '58.50' });

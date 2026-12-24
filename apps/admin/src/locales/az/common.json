@@ -57,6 +57,7 @@
     "shelfSize": "1-dən 20-dək seçin",
     "marqueeEmpty": "Qara və ya mavi zolağa mətn əlavə edin",
     "endsAfterStart": "Bitmə vaxtı başlamadan sonra olmalıdır",
+    "slugInUse": "Bu slug artıq istifadə olunur",
     "slugTaken": "Bu slug artıq başqa məhsulda istifadə olunur",
     "skuTaken": "Variantın SKU-su artıq başqa məhsulda istifadə olunur",
     "notFound": "Artıq mövcud deyil; başqasını seçin",

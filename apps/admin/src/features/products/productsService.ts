@@ -1,9 +1,10 @@
 import apiClient from '@/services/apiClient'
 import { ADMIN } from '@/services/endpoints'
 import { mocksForced, withMockFallback } from '@/services/mockFallback'
-import { mockBrands, mockCategories, mockImportReport, mockProduct, mockProductsPage, mockVendors } from '@/mocks/products'
+import { catalogueService } from '@/features/catalogue/catalogueService'
+import { mockImportReport, mockProduct, mockProductsPage, mockVendors } from '@/mocks/products'
 import type { Page, PageQuery } from '@/types/api'
-import type { Brand, Category, Product, ProductInput, ProductStatus, VendorOption } from '@/types/catalog'
+import type { Product, ProductInput, ProductStatus, VendorOption } from '@/types/catalog'
 import { fromApiProduct, toApiProduct, toApiVariant, type ApiProductDetail } from './productApi'
 import { planVariantSync } from './productForm'
 import type { ImportReport } from './productImport'
@@ -61,15 +62,8 @@ export const productsService = {
   async remove(id: string): Promise<void> {
     await apiClient.delete(ADMIN.products.detail(id))
   },
-  categories(): Promise<Category[]> {
-    return withMockFallback(
-      async () => (await apiClient.get<Category[]>(ADMIN.categories.list)).data,
-      mockCategories,
-    )
-  },
-  brands(): Promise<Brand[]> {
-    return withMockFallback(async () => (await apiClient.get<Brand[]>(ADMIN.brands.list)).data, mockBrands)
-  },
+  categories: catalogueService.categories,
+  brands: catalogueService.brands,
   vendors(): Promise<VendorOption[]> {
     return withMockFallback(async () => vendorRows((await apiClient.get<unknown>(ADMIN.vendors.list)).data), mockVendors)
   },

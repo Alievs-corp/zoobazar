@@ -25,10 +25,12 @@ export const ADMIN = {
   categories: {
     list: '/admin/categories',
     detail: (id: string) => `/admin/categories/${id}`,
+    order: '/admin/categories/order',
   },
   brands: {
     list: '/admin/brands',
     detail: (id: string) => `/admin/brands/${id}`,
+    order: '/admin/brands/order',
   },
   media: '/admin/media',
   orders: {
