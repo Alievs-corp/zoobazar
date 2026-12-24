@@ -1,24 +1,42 @@
 import { paginate, sortBy } from './paginate'
 import type { Page } from '@/types/api'
-import type { Brand, Category, PetType, Product, ProductStatus, VendorOption } from '@/types/catalog'
+import type { Brand, Category, CategoryPetType, PetType, Product, ProductStatus, VendorOption } from '@/types/catalog'
 import type { ImportReport } from '@/features/products/productImport'
 import type { ProductListQuery } from '@/features/products/productsService'
 
+const CATEGORY_ID = '00000000-0000-4000-8000-00000000030'
+
 export function mockCategories(): Category[] {
-  const rows: Array<[string, string, string, string]> = [
-    ['Dog food', 'Dog food', 'Корм для собак', '1'],
-    ['Cat food', 'Cat food', 'Корм для кошек', '2'],
-    ['Toys', 'Toys', 'Игрушки', '3'],
-    ['Aquarium', 'Aquarium', 'Аквариум', '4'],
-    ['Accessories', 'Accessories', 'Аксессуары', '5'],
+  const rows: Array<[string, string, string, string, string | null, CategoryPetType | null, number]> = [
+    ['1', 'İt yemi', 'Dog food', 'Корм для собак', null, 'DOG', 3],
+    ['2', 'Pişik yemi', 'Cat food', 'Корм для кошек', null, 'CAT', 3],
+    ['3', 'Oyuncaqlar', 'Toys', 'Игрушки', null, null, 2],
+    ['4', 'Akvarium', 'Aquarium', 'Аквариум', null, 'FISH', 2],
+    ['5', 'Aksesuarlar', 'Accessories', 'Аксессуары', null, 'OTHER', 2],
+    ['6', 'Quru yem', 'Dry food', 'Сухой корм', '1', 'DOG', 0],
+    ['7', 'Konserv', 'Wet food', 'Консервы', '1', 'DOG', 0],
   ]
-  return rows.map(([az, en, ru, n]) => ({ id: `00000000-0000-4000-8000-00000000030${n}`, name: { az, en, ru } }))
+  return rows.map(([n, az, en, ru, parent, petType, productCount], index) => ({
+    id: CATEGORY_ID + n,
+    parentId: parent === null ? null : CATEGORY_ID + parent,
+    name: { az, en, ru },
+    slug: en.toLowerCase().replace(/ /g, '-'),
+    imageUrl: null,
+    petType,
+    sortOrder: index,
+    active: n !== '7',
+    productCount,
+  }))
 }
 
 export function mockBrands(): Brand[] {
-  return ['Royal Canin', 'Whiskas', 'Pro Plan', 'Kong', 'Tetra'].map((name, index) => ({
+  return ['Royal Canin', 'Whiskas', 'Pro Plan', 'Kong', 'Tetra', 'Acana'].map((name, index) => ({
     id: `00000000-0000-4000-8000-00000000040${index}`,
     name,
+    slug: name.toLowerCase().replace(/ /g, '-'),
+    logoUrl: null,
+    sortOrder: index,
+    productCount: name === 'Acana' ? 0 : 2,
   }))
 }
 
@@ -26,8 +44,8 @@ const STATUSES: ProductStatus[] = ['ACTIVE', 'ACTIVE', 'DRAFT', 'ACTIVE', 'ARCHI
 const PET_TYPES: PetType[] = ['DOG', 'CAT', 'DOG', 'CAT', 'FISH']
 
 function buildProducts(): Product[] {
-  const categories = mockCategories()
-  const brands = mockBrands()
+  const categories = mockCategories().filter((category) => category.parentId === null)
+  const brands = mockBrands().filter((brand) => brand.productCount > 0)
   const names = [
     'Royal Canin Medium Adult',
     'Whiskas Pouch Chicken',
