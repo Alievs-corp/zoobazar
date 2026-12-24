@@ -59,6 +59,7 @@
     "shelfSize": "Choose from 1 to 20",
     "marqueeEmpty": "Add text to the black or the blue strip",
     "endsAfterStart": "The end must be after the start",
+    "slugInUse": "This slug is already used",
     "slugTaken": "This slug is already used by another product",
     "skuTaken": "A variant SKU is already used by another product",
     "notFound": "It no longer exists; choose another",

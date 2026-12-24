@@ -91,6 +91,8 @@ Base path `/api/v1`. Envelope `{ success, message, data }`. Paginated lists retu
 | Account | `GET /me`, `PATCH /me`, `GET/POST/PATCH/DELETE /me/addresses`, `POST /me/device-tokens`, `GET /notifications` |
 | Reviews | `POST /products/{id}/reviews` |
 
+Reorder: `POST /orders/{id}/reorder` returns the ordered items with the old price, the current price, the stock and an availability (`AVAILABLE`, `OUT_OF_STOCK`, `UNAVAILABLE`). It does not change the server cart: the cart on the phone is the source of truth and is synced before pricing, so the app merges the items itself. `GET /reorder/products` lists the last purchase of each variant.
+
 ### Admin and vendor (`/admin/*`, role-scoped)
 
 | Area | Endpoints |

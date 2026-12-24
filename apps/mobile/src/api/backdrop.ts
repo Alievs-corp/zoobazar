@@ -18,3 +18,9 @@ export function withBackdrop<T extends Backdropped>(product: T): T {
 export function withPageBackdrops<T extends Backdropped>(page: Page<T>): Page<T> {
   return { ...page, content: page.content.map(withBackdrop) };
 }
+
+export function withItemBackdrop<T extends { readonly productId: string | null; readonly name: string; readonly backdrop: BackdropKey }>(
+  item: T,
+): T {
+  return isBackdropKey(item.backdrop) ? item : { ...item, backdrop: backdropFor(item.productId ?? item.name) };
+}

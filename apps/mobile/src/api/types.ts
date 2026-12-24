@@ -178,11 +178,11 @@ export type PaymentMethod = 'CARD' | 'CASH_ON_DELIVERY';
 
 export interface OrderItem {
   readonly id: Uuid;
-  readonly productId: Uuid;
-  readonly variantId: Uuid;
-  readonly slug: string;
+  readonly productId: Uuid | null;
+  readonly variantId: Uuid | null;
+  readonly slug: string | null;
   readonly name: string;
-  readonly variantName: string;
+  readonly variantName: string | null;
   readonly unitPrice: Money;
   readonly quantity: number;
   readonly backdrop: BackdropKey;
@@ -206,8 +206,25 @@ export interface OrderDetail extends OrderSummary {
   readonly items: readonly OrderItem[];
 }
 
+export type ReorderAvailability = 'AVAILABLE' | 'OUT_OF_STOCK' | 'UNAVAILABLE';
+
+export interface ReorderLine {
+  readonly variantId: Uuid | null;
+  readonly productId: Uuid | null;
+  readonly slug: string | null;
+  readonly name: string;
+  readonly variantName: string | null;
+  readonly imageUrl: string | null;
+  readonly backdrop: BackdropKey;
+  readonly quantity: number;
+  readonly previousPrice: Money;
+  readonly price: Money | null;
+  readonly stock: number;
+  readonly availability: ReorderAvailability;
+}
+
 export interface ReorderProduct {
-  readonly product: ProductSummary;
+  readonly item: ReorderLine;
   readonly lastOrderedAt: IsoDateTime;
 }
 

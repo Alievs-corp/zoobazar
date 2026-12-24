@@ -1,5 +1,7 @@
 {
-  "brand": { "name": "ZooBazar" },
+  "brand": {
+    "name": "ZooBazar"
+  },
   "common": {
     "loading": "Loading",
     "retry": "Try again",
@@ -36,7 +38,11 @@
     "signOut": "Sign out",
     "signIn": "Sign in"
   },
-  "language": { "az": "Azərbaycan", "en": "English", "ru": "Русский" },
+  "language": {
+    "az": "Azərbaycan",
+    "en": "English",
+    "ru": "Русский"
+  },
   "home": {
     "shopNow": "Shop Now",
     "newStuff": "New Stuff in Town",
@@ -251,7 +257,26 @@
     "empty": "Nothing to reorder yet",
     "emptyDetail": "Products you buy will show up here.",
     "lastOrdered": "Last ordered {date}",
-    "added": "Added to cart"
+    "pastOrders": "Past orders",
+    "allOrders": "All orders",
+    "addedCount": "Added to cart: {count}",
+    "nothingAdded": "Nothing was added to the cart",
+    "priceChanged": "{name}: the price is now {to}, it was {from}",
+    "limited": "{name}: added {added} of {wanted}, that is the most we can add",
+    "alreadyInCart": "{name}: your cart already holds all we can add",
+    "notAdded": "{name}: not available, not added",
+    "goToCart": "Go to cart",
+    "previousPrice": "Last price: {price}",
+    "availability": {
+      "OUT_OF_STOCK": "Out of stock",
+      "UNAVAILABLE": "No longer sold"
+    },
+    "failed": "We could not load this order. Try again.",
+    "loadFailed": "We could not load your purchases",
+    "loadFailedDetail": "Check your connection and try again.",
+    "retry": "Try again",
+    "signIn": "Sign in",
+    "signInDetail": "Sign in to see what you bought and order it again."
   },
   "search": {
     "title": "Search",
