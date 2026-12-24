@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowDown2,
@@ -53,6 +53,7 @@ export interface DataTableProps<T> {
   selectedIds?: string[]
   onSelectionChange?: (ids: string[]) => void
   onRowClick?: (row: T) => void
+  rowProps?: (row: T) => HTMLAttributes<HTMLTableRowElement> & { 'data-name'?: string }
   exportFileName?: string
   emptyTitle?: string
   emptyDescription?: string
@@ -82,6 +83,7 @@ export default function DataTable<T>({
   selectedIds = [],
   onSelectionChange,
   onRowClick,
+  rowProps,
   exportFileName = 'export',
   emptyTitle,
   emptyDescription,
@@ -260,11 +262,13 @@ export default function DataTable<T>({
             rows.map((row) => {
               const id = getRowId(row)
               const selected = selectedIds.includes(id)
+              const extra = rowProps?.(row)
               return (
                 <TableRow
                   key={id}
+                  {...extra}
                   data-state={selected ? 'selected' : undefined}
-                  className={cn(isLoading && 'opacity-60', onRowClick && 'cursor-pointer')}
+                  className={cn(isLoading && 'opacity-60', onRowClick && 'cursor-pointer', extra?.className)}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                 >
                   {selectable && (

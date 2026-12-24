@@ -15,6 +15,8 @@ import OrdersPage from '@/features/orders/OrdersPage'
 import OrderDetailPage from '@/features/orders/OrderDetailPage'
 import ModulePage from '@/features/modules/ModulePage'
 import { MODULES } from '@/features/modules/modules'
+import CategoriesPage from '@/features/catalogue/CategoriesPage'
+import BrandsPage from '@/features/catalogue/BrandsPage'
 import ContentBuilderPage from '@/features/content/ContentBuilderPage'
 import type { Section } from '@/utils/permissions'
 
@@ -74,6 +76,22 @@ function AppRoutes() {
         element={
           <Guarded section="products">
             <ProductFormPage />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/categories"
+        element={
+          <Guarded section="categories">
+            <CategoriesPage />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/brands"
+        element={
+          <Guarded section="brands">
+            <BrandsPage />
           </Guarded>
         }
       />

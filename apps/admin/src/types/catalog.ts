@@ -54,14 +54,51 @@ export interface ProductInput {
   variants: ProductVariant[]
 }
 
+export const CATEGORY_PET_TYPES = [...PET_TYPES, 'OTHER'] as const
+export type CategoryPetType = (typeof CATEGORY_PET_TYPES)[number]
+
 export interface Category {
   id: Uuid
+  parentId: Uuid | null
   name: LocalizedText
+  slug: string
+  imageUrl: string | null
+  petType: CategoryPetType | null
+  sortOrder: number
+  active: boolean
+  productCount: number
+}
+
+export interface CategoryInput {
+  name: { az: string; en: string | null; ru: string | null }
+  slug: string | null
+  parentId: Uuid | null
+  imageUrl: string | null
+  petType: CategoryPetType | null
+  sortOrder: number
+  active: boolean
+}
+
+export interface CategoryPosition {
+  id: Uuid
+  parentId: Uuid | null
+  sortOrder: number
 }
 
 export interface Brand {
   id: Uuid
   name: string
+  slug: string
+  logoUrl: string | null
+  sortOrder: number
+  productCount: number
+}
+
+export interface BrandInput {
+  name: string
+  slug: string | null
+  logoUrl: string | null
+  sortOrder: number
 }
 
 export interface VendorOption {
