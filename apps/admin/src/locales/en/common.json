@@ -49,6 +49,8 @@
     "number": "Enter a number",
     "integer": "Enter a whole number",
     "min0": "Must not be negative",
+    "min1": "Must be at least 1",
+    "notEnoughStock": "There is not that much in stock",
     "slug": "Use lowercase letters, digits and hyphens",
     "variantRequired": "Add at least one variant",
     "url": "Enter an address starting with https://",

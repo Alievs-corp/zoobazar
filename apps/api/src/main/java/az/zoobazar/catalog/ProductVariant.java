@@ -44,6 +44,9 @@ public class ProductVariant extends BaseEntity {
     @Column(nullable = false)
     private int stock;
 
+    @Column(name = "low_stock_threshold", nullable = false)
+    private int lowStockThreshold = 5;
+
     @Column(precision = 8, scale = 3)
     private BigDecimal weight;
 

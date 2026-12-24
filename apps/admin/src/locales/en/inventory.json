@@ -1,0 +1,58 @@
+{
+  "title": "Inventory",
+  "subtitle": "Stock of every variant, changes and low-stock alerts",
+  "searchPlaceholder": "Search by product, SKU or barcode",
+  "saved": "Saved",
+  "saveFailed": "Could not save",
+  "alert": "Some products are running out:",
+  "lowCount_one": "{{count}} low",
+  "lowCount_other": "{{count}} low",
+  "outCount_one": "{{count}} out of stock",
+  "outCount_other": "{{count}} out of stock",
+  "columns": {
+    "product": "Product",
+    "sku": "SKU",
+    "vendor": "Vendor",
+    "stock": "Stock",
+    "threshold": "Alert level",
+    "level": "Status"
+  },
+  "levels": { "label": "Stock level", "all": "All stock", "OK": "In stock", "LOW": "Low", "OUT": "Out of stock" },
+  "actions": {
+    "adjust": "Adjust stock of {{sku}}",
+    "threshold": "Change the alert level of {{sku}}",
+    "history": "Stock history of {{sku}}"
+  },
+  "adjust": {
+    "title": "Adjust stock",
+    "direction": "Change",
+    "add": "Add",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "result": "Stock",
+    "reason": "Reason",
+    "chooseReason": "Choose a reason",
+    "note": "Note",
+    "noteHint": "Required when the reason is \"Other\""
+  },
+  "threshold": { "title": "Low-stock alert", "hint": "The variant is marked low at this stock or below" },
+  "history": {
+    "title": "Stock history",
+    "note": "Changes made in the panel. Stock taken by orders is not listed here.",
+    "empty": "No changes yet.",
+    "date": "Date",
+    "change": "Change",
+    "after": "Stock after",
+    "actor": "Changed by",
+    "unknown": "Unknown"
+  },
+  "reasons": {
+    "RECEIVED": "Goods received",
+    "RETURNED": "Customer return",
+    "DAMAGED": "Damaged",
+    "LOST": "Lost",
+    "CORRECTION": "Stock count correction",
+    "OTHER": "Other",
+    "PRODUCT_EDIT": "Edited in the product form"
+  }
+}

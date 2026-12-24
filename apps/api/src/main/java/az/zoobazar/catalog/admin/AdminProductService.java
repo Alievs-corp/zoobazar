@@ -22,6 +22,8 @@ import az.zoobazar.common.PageResponse;
 import az.zoobazar.common.Slugs;
 import az.zoobazar.security.AuthenticatedUser;
 import az.zoobazar.security.Role;
+import az.zoobazar.stock.StockHistory;
+import az.zoobazar.stock.StockReason;
 import az.zoobazar.vendor.Vendor;
 import az.zoobazar.vendor.VendorRepository;
 import java.util.ArrayList;
@@ -40,6 +42,7 @@ public class AdminProductService {
     private final BrandRepository brands;
     private final VendorRepository vendors;
     private final AuditService audit;
+    private final StockHistory stockHistory;
 
     public AdminProductService(
             ProductRepository products,
@@ -47,13 +50,15 @@ public class AdminProductService {
             CategoryRepository categories,
             BrandRepository brands,
             VendorRepository vendors,
-            AuditService audit) {
+            AuditService audit,
+            StockHistory stockHistory) {
         this.products = products;
         this.variants = variants;
         this.categories = categories;
         this.brands = brands;
         this.vendors = vendors;
         this.audit = audit;
+        this.stockHistory = stockHistory;
     }
 
     @Transactional(readOnly = true)
@@ -147,6 +152,10 @@ public class AdminProductService {
         products.flush();
         VariantResponse after = VariantResponse.from(variant);
         audit.record("VARIANT_UPDATE", "ProductVariant", variantId, before, after);
+        int delta = after.stock() - before.stock();
+        if (delta != 0) {
+            stockHistory.record(actor, variant, delta, StockReason.PRODUCT_EDIT, null);
+        }
         return after;
     }
 

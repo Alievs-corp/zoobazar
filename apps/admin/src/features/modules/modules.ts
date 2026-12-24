@@ -11,7 +11,6 @@ export interface ModuleDefinition {
 
 export const MODULES: ModuleDefinition[] = [
   { key: 'subOrders', section: 'subOrders', path: '/sub-orders', titleKey: 'nav:items.subOrders', endpoint: ADMIN.subOrders.list },
-  { key: 'inventory', section: 'inventory', path: '/inventory', titleKey: 'nav:items.inventory', endpoint: ADMIN.inventory },
   { key: 'customers', section: 'customers', path: '/customers', titleKey: 'nav:items.customers', endpoint: ADMIN.users.list },
   { key: 'vendors', section: 'vendors', path: '/vendors', titleKey: 'nav:items.vendors', endpoint: ADMIN.vendors.list },
   { key: 'payments', section: 'payments', path: '/payments', titleKey: 'nav:items.payments', endpoint: ADMIN.payments.list },

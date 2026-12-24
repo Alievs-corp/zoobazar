@@ -89,6 +89,11 @@ export const ADMIN = {
   },
   settings: '/admin/settings',
   auditLogs: '/admin/audit-logs',
-  inventory: '/admin/inventory',
+  inventory: {
+    list: '/admin/inventory',
+    summary: '/admin/inventory/summary',
+    adjustments: (id: string) => `/admin/inventory/${id}/adjustments`,
+    threshold: (id: string) => `/admin/inventory/${id}/threshold`,
+  },
   refunds: '/admin/refunds',
 } as const

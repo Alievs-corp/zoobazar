@@ -11,6 +11,7 @@ import DashboardPage from '@/pages/DashboardPage'
 import ProductsPage from '@/features/products/ProductsPage'
 import ProductFormPage from '@/features/products/ProductFormPage'
 import ProductImportPage from '@/features/products/ProductImportPage'
+import InventoryPage from '@/features/inventory/InventoryPage'
 import OrdersPage from '@/features/orders/OrdersPage'
 import OrderDetailPage from '@/features/orders/OrderDetailPage'
 import ModulePage from '@/features/modules/ModulePage'
@@ -76,6 +77,14 @@ function AppRoutes() {
         element={
           <Guarded section="products">
             <ProductFormPage />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/inventory"
+        element={
+          <Guarded section="inventory">
+            <InventoryPage />
           </Guarded>
         }
       />

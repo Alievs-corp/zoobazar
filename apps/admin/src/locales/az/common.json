@@ -49,6 +49,8 @@
     "number": "Rəqəm daxil edin",
     "integer": "Tam ədəd daxil edin",
     "min0": "Mənfi ola bilməz",
+    "min1": "Ən azı 1 olmalıdır",
+    "notEnoughStock": "Anbarda bu qədər yoxdur",
     "slug": "Kiçik hərflər, rəqəmlər və defis istifadə edin",
     "variantRequired": "Ən azı bir variant əlavə edin",
     "url": "https:// ilə başlayan ünvan daxil edin",
