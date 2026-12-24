@@ -176,6 +176,39 @@ export type OrderStatus =
 
 export type PaymentMethod = 'CARD' | 'CASH_ON_DELIVERY';
 
+export type OrderPaymentStatus = 'UNPAID' | 'PAID' | 'FAILED' | 'EXPIRED' | 'REFUNDED';
+
+export interface Address {
+  readonly id: Uuid;
+  readonly label: string | null;
+  readonly city: string;
+  readonly district: string | null;
+  readonly street: string;
+  readonly building: string | null;
+  readonly apartment: string | null;
+  readonly defaultAddress: boolean;
+}
+
+export interface CheckoutQuote {
+  readonly subtotal: Money;
+  readonly discount: Money;
+  readonly deliveryFee: Money;
+  readonly total: Money;
+  readonly couponCode: string | null;
+  readonly couponError: string | null;
+  readonly itemCount: number;
+  readonly issues: readonly string[];
+}
+
+export interface CheckoutResult {
+  readonly orderId: Uuid;
+  readonly orderNumber: string;
+  readonly paymentStatus: OrderPaymentStatus;
+  readonly method: PaymentMethod;
+  readonly paymentUrl: string | null;
+  readonly total: Money;
+}
+
 export interface OrderItem {
   readonly id: Uuid;
   readonly productId: Uuid;

@@ -18,6 +18,7 @@ export interface CartState {
   setQuantity: (variantId: string, quantity: number) => void;
   remove: (variantId: string) => void;
   clear: () => void;
+  restore: (lines: readonly CartLine[], couponCode: string | null) => void;
   setCoupon: (code: string | null) => void;
 }
 
@@ -31,6 +32,7 @@ export const useCart = create<CartState>()(
         set((state) => ({ lines: setLineQuantity(state.lines, variantId, quantity) })),
       remove: (variantId) => set((state) => ({ lines: removeLine(state.lines, variantId) })),
       clear: () => set({ lines: [], couponCode: null }),
+      restore: (lines, couponCode) => set({ lines, couponCode }),
       setCoupon: (code) => set({ couponCode: code }),
     }),
     {

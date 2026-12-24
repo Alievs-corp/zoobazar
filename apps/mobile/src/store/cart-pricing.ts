@@ -3,26 +3,13 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { apiRequest } from '../api/client';
 import type { ServerCart } from '../api/types';
 import { CART_SYNC_DEBOUNCE_MS } from '../content/constants';
-import { cartSignature, syncServerCart } from '../lib/cart-sync';
+import { cartSignature, syncPricedCart } from '../lib/cart-sync';
 import { CouponFlowError, couponProblemFromText, runCouponStage, type CouponProblem } from '../lib/coupon-errors';
 import { useSignedIn } from '../lib/session';
 import { useDebouncedValue } from '../lib/use-debounced-value';
-import type { CartLine } from './cart-math';
 import { useCart } from './cart';
 
 export const cartPricingKey = (signature: string, couponCode: string) => ['cart', 'priced', signature, couponCode] as const;
-
-function sameCode(a: string | null, b: string): boolean {
-  return a !== null && a.toLowerCase() === b.toLowerCase();
-}
-
-async function pricedCart(lines: readonly CartLine[], couponCode: string): Promise<ServerCart> {
-  const cart = await runCouponStage('sync', () => syncServerCart(lines));
-  if (sameCode(cart.couponCode, couponCode)) return cart;
-  return runCouponStage('coupon', () =>
-    apiRequest<ServerCart>('/cart/coupon', { method: 'POST', body: { code: couponCode } }),
-  );
-}
 
 function problemOf(cause: unknown): CouponProblem | null {
   if (cause === null || cause === undefined) return null;
@@ -59,11 +46,11 @@ export function useCartPricing(): CartPricing {
     enabled,
     placeholderData: keepPreviousData,
     retry: false,
-    queryFn: () => pricedCart(latestLines.current, couponCode ?? ''),
+    queryFn: () => syncPricedCart(latestLines.current, couponCode ?? ''),
   });
 
   const applyMutation = useMutation({
-    mutationFn: (code: string) => pricedCart(latestLines.current, code),
+    mutationFn: (code: string) => syncPricedCart(latestLines.current, code),
     onMutate: () => setActionProblem(null),
     onSuccess: (cart, code) => {
       const applied = cart.couponCode ?? code;
