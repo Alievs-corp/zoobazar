@@ -87,6 +87,19 @@ describe('syncServerCart', () => {
     global.fetch = realFetch;
   });
 
+  it('adds a line once when two syncs start together', async () => {
+    let quantity = 0;
+    global.fetch = jest.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      if (init?.method === 'POST') quantity += 2;
+      const data = cart(quantity === 0 ? [] : [item('i-a', 'a', quantity)]);
+      return new Response(JSON.stringify({ success: true, message: 'ok', data }), { status: 200 });
+    }) as typeof fetch;
+
+    await Promise.all([syncServerCart([line('a', 2)]), syncServerCart([line('a', 2)])]);
+
+    expect(quantity).toBe(2);
+  });
+
   it('sends each step in order and returns the last cart', async () => {
     const responses = [
       cart([item('i-a', 'a', 1), item('i-b', 'b', 1)]),

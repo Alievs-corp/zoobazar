@@ -18,6 +18,7 @@ export interface RequestOptions {
   readonly method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   readonly query?: Readonly<Record<string, QueryValue>>;
   readonly body?: unknown;
+  readonly headers?: Readonly<Record<string, string>>;
   readonly token?: string | null;
   readonly signal?: AbortSignal;
 }
@@ -48,6 +49,7 @@ export async function sendRequest<T>(path: string, options: RequestOptions = {})
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'Accept-Language': currentLocale(),
+    ...options.headers,
   };
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   if (options.token !== undefined && options.token !== null) headers.Authorization = `Bearer ${options.token}`;

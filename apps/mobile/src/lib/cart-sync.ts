@@ -1,6 +1,7 @@
 import { apiRequest } from '../api/client';
 import type { ServerCart, ServerCartItem, Uuid } from '../api/types';
 import type { CartLine } from '../store/cart-math';
+import { runCouponStage } from './coupon-errors';
 
 export type CartSyncStep =
   | { readonly kind: 'remove'; readonly itemId: Uuid }
@@ -51,7 +52,29 @@ function sendStep(step: CartSyncStep): Promise<ServerCart> {
   }
 }
 
-export async function syncServerCart(lines: readonly CartLine[]): Promise<ServerCart> {
+let lastSync: Promise<unknown> = Promise.resolve();
+
+export function syncServerCart(lines: readonly CartLine[]): Promise<ServerCart> {
+  const sync = lastSync.then(() => matchServerCart(lines));
+  lastSync = sync.catch(() => undefined);
+  return sync;
+}
+
+function sameCode(a: string | null, b: string | null): boolean {
+  return (a ?? '').toLowerCase() === (b ?? '').toLowerCase();
+}
+
+export async function syncPricedCart(lines: readonly CartLine[], couponCode: string | null): Promise<ServerCart> {
+  const cart = await runCouponStage('sync', () => syncServerCart(lines));
+  if (sameCode(cart.couponCode, couponCode)) return cart;
+  return runCouponStage('coupon', () =>
+    couponCode === null
+      ? apiRequest<ServerCart>('/cart/coupon', { method: 'DELETE' })
+      : apiRequest<ServerCart>('/cart/coupon', { method: 'POST', body: { code: couponCode } }),
+  );
+}
+
+async function matchServerCart(lines: readonly CartLine[]): Promise<ServerCart> {
   let cart = await apiRequest<ServerCart>('/cart');
   for (const step of planCartSync(lines, cart.items)) {
     cart = await sendStep(step);

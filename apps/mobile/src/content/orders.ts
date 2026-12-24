@@ -60,8 +60,8 @@ export const MOCK_ORDERS: readonly OrderDetail[] = [
   buildOrder(1, 'COMPLETED', '2026-11-20T09:05:00Z', [5]),
 ];
 
-export function findMockOrder(id: string): OrderDetail {
-  return MOCK_ORDERS.find((order) => order.id === id) ?? (MOCK_ORDERS[0] as OrderDetail);
+export function findMockOrder(id: string): OrderDetail | null {
+  return MOCK_ORDERS.find((order) => order.id === id) ?? null;
 }
 
 export const MOCK_TRENDING: readonly string[] = ['salmon', 'beef', 'treats', 'tuna', 'hay'];
