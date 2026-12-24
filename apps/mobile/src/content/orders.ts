@@ -1,4 +1,4 @@
-import type { OrderDetail, OrderItem, OrderStatus, PaymentMethod, ReorderProduct } from '../api/types';
+import type { OrderDetail, OrderItem, OrderStatus, PaymentMethod } from '../api/types';
 import { multiplyMoney, sumMoney } from '../lib/money';
 import { MOCK_PRODUCTS } from './products';
 
@@ -63,23 +63,5 @@ export const MOCK_ORDERS: readonly OrderDetail[] = [
 export function findMockOrder(id: string): OrderDetail {
   return MOCK_ORDERS.find((order) => order.id === id) ?? (MOCK_ORDERS[0] as OrderDetail);
 }
-
-export const MOCK_REORDER: readonly ReorderProduct[] = MOCK_PRODUCTS.slice(0, 5).map((product, index) => ({
-  product: {
-    id: product.id,
-    slug: product.slug,
-    name: product.name,
-    imageUrl: product.imageUrl,
-    backdrop: product.backdrop,
-    petType: product.petType,
-    categoryId: product.categoryId,
-    defaultVariantId: product.defaultVariantId,
-    defaultVariantName: product.defaultVariantName,
-    price: product.price,
-    compareAtPrice: product.compareAtPrice,
-    rating: product.rating,
-  },
-  lastOrderedAt: `2026-11-${String(20 - index).padStart(2, '0')}T09:00:00Z`,
-}));
 
 export const MOCK_TRENDING: readonly string[] = ['salmon', 'beef', 'treats', 'tuna', 'hay'];

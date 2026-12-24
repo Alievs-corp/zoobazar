@@ -1,5 +1,7 @@
 {
-  "brand": { "name": "ZooBazar" },
+  "brand": {
+    "name": "ZooBazar"
+  },
   "common": {
     "loading": "Загрузка",
     "retry": "Повторить",
@@ -36,7 +38,11 @@
     "signOut": "Выйти",
     "signIn": "Войти"
   },
-  "language": { "az": "Azərbaycan", "en": "English", "ru": "Русский" },
+  "language": {
+    "az": "Azərbaycan",
+    "en": "English",
+    "ru": "Русский"
+  },
   "home": {
     "shopNow": "Купить",
     "newStuff": "Новинки в городе",
@@ -251,7 +257,26 @@
     "empty": "Пока нечего повторять",
     "emptyDetail": "Купленные товары появятся здесь.",
     "lastOrdered": "Последний заказ: {date}",
-    "added": "Добавлено в корзину"
+    "pastOrders": "Прошлые заказы",
+    "allOrders": "Все заказы",
+    "addedCount": "Добавлено в корзину: {count}",
+    "nothingAdded": "В корзину ничего не добавлено",
+    "priceChanged": "{name}: теперь цена {to}, была {from}",
+    "limited": "{name}: добавлено {added} из {wanted}, больше нельзя",
+    "alreadyInCart": "{name}: в корзине уже максимум",
+    "notAdded": "{name}: недоступно, не добавлено",
+    "goToCart": "В корзину",
+    "previousPrice": "Прошлая цена: {price}",
+    "availability": {
+      "OUT_OF_STOCK": "Нет в наличии",
+      "UNAVAILABLE": "Больше не продаётся"
+    },
+    "failed": "Не удалось загрузить заказ. Попробуйте ещё раз.",
+    "loadFailed": "Не удалось загрузить ваши покупки",
+    "loadFailedDetail": "Проверьте соединение и попробуйте ещё раз.",
+    "retry": "Повторить попытку",
+    "signIn": "Войти",
+    "signInDetail": "Войдите, чтобы увидеть покупки и заказать их снова."
   },
   "search": {
     "title": "Поиск",

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { useCancelOrder, useOrder } from '../../api/queries';
+import { useCancelOrder, useOrder, useReorderOrder } from '../../api/queries';
 import type { OrderDetail } from '../../api/types';
 import { PillButton } from '../../components/button';
 import { ImageBackdrop } from '../../components/image-backdrop';
 import { FadeIn, Skeleton } from '../../components/motion';
+import { ReorderResult } from '../../components/reorder-result';
 import { EmptyState } from '../../components/states';
 import { StatusChip } from '../../components/status-chip';
 import { BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
@@ -14,6 +15,8 @@ import { useT } from '../../lib/i18n';
 import { useLocale } from '../../lib/locale';
 import { formatMoney, multiplyMoney } from '../../lib/money';
 import { canCancel, timeline, type StepState } from '../../lib/orders';
+import { isPastOrder } from '../../lib/reorder';
+import { useRefillCart } from '../../store/reorder';
 import { colors, radius, spacing } from '../../theme';
 
 const THUMB = 56;
@@ -63,11 +66,31 @@ function CancelOrder({ order }: { readonly order: OrderDetail }) {
   );
 }
 
+function ReorderOrder({ order }: { readonly order: OrderDetail }) {
+  const t = useT('reorder');
+  const reorder = useReorderOrder(order.id);
+  const { result, refill } = useRefillCart();
+
+  if (!isPastOrder(order.status)) return null;
+
+  return (
+    <View style={styles.group}>
+      {result === null ? null : <ReorderResult plan={result} />}
+      {reorder.isError ? <Label tone="danger">{t('failed')}</Label> : null}
+      <PillButton
+        label={t('reorder')}
+        busy={reorder.isPending}
+        onPress={() => reorder.mutate(undefined, { onSuccess: refill })}
+      />
+    </View>
+  );
+}
+
 export default function OrderDetailScreen() {
   const t = useT('orders');
   const locale = useLocale();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { order, isLoading } = useOrder(id ?? '');
+  const { order, isFallback, isLoading } = useOrder(id ?? '');
 
   if (isLoading) {
     return (
@@ -119,7 +142,7 @@ export default function OrderDetailScreen() {
               <ImageBackdrop backdrop={item.backdrop} imageUrl={item.imageUrl} style={styles.thumb} />
               <View style={styles.itemBody}>
                 <CardTitle numberOfLines={2}>{item.name}</CardTitle>
-                <Meta>{`${item.variantName} x ${item.quantity}`}</Meta>
+                <Meta>{item.variantName === null ? `x ${item.quantity}` : `${item.variantName} x ${item.quantity}`}</Meta>
               </View>
               <BodyStrong>{formatMoney(multiplyMoney(item.unitPrice, item.quantity))}</BodyStrong>
             </View>
@@ -130,6 +153,7 @@ export default function OrderDetailScreen() {
           </View>
         </View>
 
+        {isFallback ? null : <ReorderOrder order={order} />}
         <CancelOrder order={order} />
       </ScrollView>
     </FadeIn>
