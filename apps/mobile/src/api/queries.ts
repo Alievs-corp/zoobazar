@@ -166,7 +166,12 @@ export function useOrder(id: string) {
     queryFn: () => apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}`).then(withOrderBackdrops),
   });
   const order: OrderDetail | null = query.data ?? (query.isError ? findMockOrder(id) : null);
-  return { order, isFallback: query.data === undefined, isLoading: query.isPending };
+  return {
+    order,
+    isFallback: query.data === undefined,
+    isLoading: query.isPending,
+    refresh: useCallback(() => void query.refetch(), [query.refetch]),
+  };
 }
 
 export function useCancelOrder(id: string) {

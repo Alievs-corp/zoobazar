@@ -7,7 +7,7 @@ import { PillButton } from '../../components/button';
 import { ImageBackdrop } from '../../components/image-backdrop';
 import { FadeIn, Skeleton } from '../../components/motion';
 import { ReorderResult } from '../../components/reorder-result';
-import { EmptyState } from '../../components/states';
+import { ErrorState } from '../../components/states';
 import { StatusChip } from '../../components/status-chip';
 import { BodyStrong, CardTitle, Label, Meta, Title } from '../../components/text';
 import { formatDate } from '../../lib/dates';
@@ -90,7 +90,7 @@ export default function OrderDetailScreen() {
   const t = useT('orders');
   const locale = useLocale();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { order, isFallback, isLoading } = useOrder(id ?? '');
+  const { order, isFallback, isLoading, refresh } = useOrder(id ?? '');
 
   if (isLoading) {
     return (
@@ -103,7 +103,13 @@ export default function OrderDetailScreen() {
   }
 
   if (order === null) {
-    return <EmptyState title={t('empty')} detail={t('emptyDetail')} />;
+    return (
+      <ErrorState
+        title={t('loadFailed')}
+        detail={t('loadFailedDetail')}
+        action={<PillButton label={t('retry')} onPress={refresh} />}
+      />
+    );
   }
 
   const steps = timeline(order.status, order.paymentMethod);
