@@ -1,13 +1,13 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { buildHomeFallback } from '../content/home-fallback';
-import { MOCK_ORDERS, MOCK_REORDER, MOCK_TRENDING, findMockOrder } from '../content/orders';
+import { MOCK_ORDERS, MOCK_TRENDING, findMockOrder } from '../content/orders';
 import { filterMockProducts, findMockProduct, mockCategories } from '../content/products';
 import { useT } from '../lib/i18n';
 import { productSearchParams } from '../lib/catalog-filters';
 import { applyHomeContent, parseAnnouncement, parseHomeBlocks } from '../lib/home-content';
 import { useLocale } from '../lib/locale';
-import { withBackdrop, withPageBackdrops } from './backdrop';
+import { withBackdrop, withItemBackdrop, withPageBackdrops } from './backdrop';
 import { apiRequest } from './client';
 import type {
   Category,
@@ -18,6 +18,7 @@ import type {
   ProductDetail,
   ProductQuery,
   ProductSummary,
+  ReorderLine,
   ReorderProduct,
   Shelf,
 } from './types';
@@ -31,7 +32,7 @@ export const queryKeys = {
   categories: (locale: string) => ['categories', locale] as const,
   orders: ['orders', 'list'] as const,
   order: (id: string) => ['orders', 'detail', id] as const,
-  reorder: ['orders', 'reorder'] as const,
+  reorder: (locale: string) => ['orders', 'reorder', locale] as const,
   trending: (locale: string) => ['search', 'trending', locale] as const,
 };
 
@@ -148,25 +149,31 @@ export function useOrders() {
     query.data?.content ?? (query.isError ? MOCK_ORDERS : []);
   return {
     orders,
+    isFallback: query.data === undefined,
     isLoading: query.isPending,
     isRefreshing: query.isRefetching,
-    refresh: () => void query.refetch(),
+    refresh: useCallback(() => void query.refetch(), [query.refetch]),
   };
+}
+
+function withOrderBackdrops(order: OrderDetail): OrderDetail {
+  return { ...order, items: order.items.map(withItemBackdrop) };
 }
 
 export function useOrder(id: string) {
   const query = useQuery({
     queryKey: queryKeys.order(id),
-    queryFn: () => apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}`),
+    queryFn: () => apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}`).then(withOrderBackdrops),
   });
   const order: OrderDetail | null = query.data ?? (query.isError ? findMockOrder(id) : null);
-  return { order, isLoading: query.isPending };
+  return { order, isFallback: query.data === undefined, isLoading: query.isPending };
 }
 
 export function useCancelOrder(id: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: () => apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
+    mutationFn: () =>
+      apiRequest<OrderDetail>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }).then(withOrderBackdrops),
     onSuccess: (order) => {
       client.setQueryData(queryKeys.order(id), order);
       void client.invalidateQueries({ queryKey: queryKeys.orders });
@@ -175,12 +182,30 @@ export function useCancelOrder(id: string) {
 }
 
 export function useReorderProducts() {
+  const locale = useLocale();
   const query = useQuery({
-    queryKey: queryKeys.reorder,
-    queryFn: () => apiRequest<readonly ReorderProduct[]>('/reorder/products'),
+    queryKey: queryKeys.reorder(locale),
+    queryFn: async () => {
+      const products = await apiRequest<readonly ReorderProduct[]>('/reorder/products');
+      return products.map((entry) => ({ ...entry, item: withItemBackdrop(entry.item) }));
+    },
   });
-  const items: readonly ReorderProduct[] = query.data ?? (query.isError ? MOCK_REORDER : []);
-  return { items, isLoading: query.isPending };
+  return {
+    items: query.data ?? [],
+    isLoading: query.isPending,
+    isError: query.isError && query.data === undefined,
+    isRefreshing: query.isRefetching,
+    refresh: useCallback(() => void query.refetch(), [query.refetch]),
+  };
+}
+
+export function useReorderOrder(id: string) {
+  return useMutation({
+    mutationFn: async () => {
+      const lines = await apiRequest<readonly ReorderLine[]>(`/orders/${encodeURIComponent(id)}/reorder`, { method: 'POST' });
+      return lines.map(withItemBackdrop);
+    },
+  });
 }
 
 export function useTrending() {

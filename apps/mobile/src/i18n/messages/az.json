@@ -1,5 +1,7 @@
 {
-  "brand": { "name": "ZooBazar" },
+  "brand": {
+    "name": "ZooBazar"
+  },
   "common": {
     "loading": "Yüklənir",
     "retry": "Yenidən cəhd et",
@@ -36,7 +38,11 @@
     "signOut": "Çıxış",
     "signIn": "Daxil ol"
   },
-  "language": { "az": "Azərbaycan", "en": "English", "ru": "Русский" },
+  "language": {
+    "az": "Azərbaycan",
+    "en": "English",
+    "ru": "Русский"
+  },
   "home": {
     "shopNow": "İndi al",
     "newStuff": "Şəhərdə yeniliklər",
@@ -251,7 +257,26 @@
     "empty": "Təkrarlanacaq heç nə yoxdur",
     "emptyDetail": "Aldığınız məhsullar burada görünəcək.",
     "lastOrdered": "Son sifariş: {date}",
-    "added": "Səbətə əlavə edildi"
+    "pastOrders": "Keçmiş sifarişlər",
+    "allOrders": "Bütün sifarişlər",
+    "addedCount": "Səbətə əlavə edildi: {count}",
+    "nothingAdded": "Səbətə heç nə əlavə edilmədi",
+    "priceChanged": "{name}: qiymət indi {to}, əvvəl {from} idi",
+    "limited": "{name}: {wanted} ədəddən {added} əlavə edildi, daha çox mümkün deyil",
+    "alreadyInCart": "{name}: mümkün olan say artıq səbətinizdədir",
+    "notAdded": "{name}: mövcud deyil, əlavə edilmədi",
+    "goToCart": "Səbətə keç",
+    "previousPrice": "Əvvəlki qiymət: {price}",
+    "availability": {
+      "OUT_OF_STOCK": "Anbarda yoxdur",
+      "UNAVAILABLE": "Artıq satılmır"
+    },
+    "failed": "Sifarişi yükləmək olmadı. Yenidən cəhd edin.",
+    "loadFailed": "Aldıqlarınızı yükləmək olmadı",
+    "loadFailedDetail": "İnternet bağlantısını yoxlayıb yenidən cəhd edin.",
+    "retry": "Yenidən cəhd et",
+    "signIn": "Daxil ol",
+    "signInDetail": "Aldıqlarınızı görmək və təkrar sifariş etmək üçün daxil olun."
   },
   "search": {
     "title": "Axtarış",

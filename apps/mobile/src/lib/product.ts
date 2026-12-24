@@ -1,6 +1,6 @@
 import type { ProductDetail, ProductSummary, ProductVariant } from '../api/types';
 
-export const MAX_LINE_QUANTITY = 99;
+export const MAX_LINE_QUANTITY = 20;
 export const RATING_SCALE = 5;
 export const RELATED_LIMIT = 6;
 

@@ -36,7 +36,7 @@ export function addLine(lines: readonly CartLine[], next: NewCartLine, quantity:
   const existing = lines.find((line) => line.variantId === next.variantId);
   if (existing === undefined) return [...lines, { ...next, quantity: amount }];
   return lines.map((line) =>
-    line.variantId === next.variantId ? { ...line, quantity: line.quantity + amount } : line,
+    line.variantId === next.variantId ? { ...next, quantity: line.quantity + amount } : line,
   );
 }
 
